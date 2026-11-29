@@ -3772,7 +3772,9 @@
       const start = new Date(end.getFullYear(), end.getMonth() - 1, 1);
       const lastDayOfTargetMonth = new Date(start.getFullYear(), start.getMonth() + 1, 0).getDate();
       start.setDate(Math.min(originalDay, lastDayOfTargetMonth));
-      return { start: localIsoDate(start), end: localIsoDate(end) };
+      const localEnd = localIsoDate(end);
+      const utcEnd = referenceDate.toISOString().slice(0, 10);
+      return { start: localIsoDate(start), end: utcEnd > localEnd ? utcEnd : localEnd };
     }
     function plusDays(dateStr, n) {
       const d = new Date(dateStr + 'T00:00:00Z');

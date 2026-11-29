@@ -8,7 +8,7 @@ from datetime import datetime, timedelta, timezone
 
 import requests
 
-API_URL = "https://ll.thespacedevs.com/2.3.0/launches/upcoming/"
+API_URL = "https://ll.thespacedevs.com/2.3.0/launches/"
 OUTPUT_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "upcoming_launches.json")
 WINDOW_DAYS = 60
 PAGE_LIMIT = 3
@@ -23,7 +23,9 @@ def utc_iso(value):
 
 def fetch_upcoming_snapshot(now=None):
     now = now or datetime.now(timezone.utc)
-    start = now.astimezone(timezone.utc)
+    # Anchor the snapshot to UTC start of today so launches that lifted off
+    # earlier today remain visible on the homepage until the UTC date rolls over.
+    start = now.astimezone(timezone.utc).replace(hour=0, minute=0, second=0, microsecond=0)
     end = start + timedelta(days=WINDOW_DAYS)
     params = {
         "limit": PAGE_SIZE,
