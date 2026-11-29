@@ -196,4 +196,53 @@ if (launchCorridorPairMatches(kuaizhou11, { lat: 40.5, lon: 90.0 }, { lat: 40.5,
   throw new Error('Opposite-direction corridor pair must not match');
 }
 
+const a6105 = {
+  country: 'CHINA',
+  notam_id: 'A6105/26',
+  qcode: 'QRDCA',
+  from_utc: '2026-11-29T03:46:00Z',
+  to_utc: '2026-11-29T04:15:00Z',
+  lat: '28.220833',
+  lon: '108.675',
+  polygon: JSON.stringify([
+    [28.45, 108.566667], [28.4, 108.883333],
+    [27.983333, 108.783333], [28.05, 108.466667],
+  ]),
+  raw: 'A6105/26 NOTAMN  Q)ZPKM/QRDCA/IV/BO/W/000/999/2813N10840E016  A)ZPKM B)2611290346 C)2611290415   E) A TEMPORARY DANGER AREA ESTABLISHED BOUNDED BY:  N282700E1083400-N282400E1085300-N275900E1084700-N280300E1082800,   BACK TO START.VERTICAL LIMITS:SFC-UNL.  AIRCRAFT ARE FORBIDDEN TO FLY INTO THE AREA.  F)SFC G)UNL    CREATED: 20 NOV 2026 11:28  SOURCE: ZBBBYNYX',
+};
+const a6106 = {
+  country: 'CHINA',
+  notam_id: 'A6106/26',
+  qcode: 'QRDCA',
+  from_utc: '2026-11-29T03:47:00Z',
+  to_utc: '2026-11-29T04:19:00Z',
+  lat: '27.570833',
+  lon: '108.525',
+  polygon: JSON.stringify([
+    [27.933333, 108.416667], [27.85, 108.783333],
+    [27.216667, 108.633333], [27.283333, 108.266667],
+  ]),
+  raw: 'A6106/26 NOTAMN  Q)ZPKM/QRDCA/IV/BO/W/000/999/2734N10831E022  A)ZPKM B)2611290347 C)2611290419   E) A TEMPORARY DANGER AREA ESTABLISHED BOUNDED BY:  N275600E1082500-N275100E1084700-N271300E1083800-N271700E1081600  BACK TO START.VERTICAL LIMITS:SFC-UNL.  AIRCRAFT ARE FORBIDDEN TO FLY INTO THE AREA.  F)SFC G)UNL    CREATED: 20 NOV 2026 11:29  SOURCE: ZBBBYNYX',
+};
+const longMarch6c = {
+  mission: 'Long March 6C | Unknown Payload',
+  vehicle: 'Long March 6C',
+  providerName: 'China Aerospace Science and Technology Corporation',
+  ts: Date.parse('2026-11-29T03:50:00Z'),
+  windowStartTs: Date.parse('2026-11-29T03:46:00Z'),
+  windowEndTs: Date.parse('2026-11-29T04:15:00Z'),
+  lat: 38.8583,
+  lon: 111.5802,
+};
+if (!warningRectanglePointsToLaunch(a6106, longMarch6c)) {
+  throw new Error('A6106/26 should pass single-rectangle matching for Long March 6C despite 4-minute downstream end lag');
+}
+if (!launchCorridorPairMatches(longMarch6c, a6105, a6106)) {
+  throw new Error('Adjacent corridor pair A6105/26 + A6106/26 (73.8 km apart) should align with Long March 6C');
+}
+const lm6cRelated = relatedWarningRowsForLaunch(longMarch6c, [a6105, a6106]).map(row => row.notam_id);
+if (lm6cRelated.length !== 2 || !lm6cRelated.includes('A6105/26') || !lm6cRelated.includes('A6106/26')) {
+  throw new Error(`Expected both A6105/26 and A6106/26 for Long March 6C, got ${JSON.stringify(lm6cRelated)}`);
+}
+
 console.log('test_index_china_fall_area_matching.js passed');

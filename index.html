@@ -2270,7 +2270,10 @@
       if (![fromTs, toTs, startTs, endTs].every(Number.isFinite) ||
           toTs <= fromTs || endTs <= startTs ||
           toTs - fromTs > 90 * minute || endTs - startTs > 90 * minute ||
-          Math.abs(fromTs - startTs) > 2 * minute || Math.abs(toTs - endTs) > 2 * minute) return false;
+          Math.abs(fromTs - startTs) > 5 * minute ||
+          toTs < endTs - 2 * minute || toTs > endTs + 15 * minute) return false;
+      const overlap = Math.min(toTs, endTs) - Math.max(fromTs, startTs);
+      if (overlap < Math.min(toTs - fromTs, endTs - startTs) * 0.75) return false;
 
       return warningRectangleGeometryPointsToLaunch(row, launch);
     }
@@ -2432,7 +2435,7 @@
 
       const segmentAngle = Math.acos(Math.max(-1, Math.min(1, dot(a, b))));
       const segmentKm = earthRadiusKm * segmentAngle;
-      if (segmentKm < 80 || segmentKm > 4500) return false;
+      if (segmentKm < 50 || segmentKm > 4500) return false;
 
       // A downrange chain leaves the site in one broad direction (initial
       // great-circle bearings from the pad within 45° of each other).
