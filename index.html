@@ -2215,6 +2215,21 @@
         const end = Date.UTC(endYear, monthNumbers[parts[3]], Number(parts[2]), 23, 59, 59);
         const launchDay = Date.UTC(launchDate.getUTCFullYear(), launchDate.getUTCMonth(), launchDate.getUTCDate());
         if (launchDay < start || launchDay > end) return false;
+      } else {
+        // Also enforce explicit day lists/ranges such as "01-05 0800-1600".
+        const stripped = schedule.replace(/\b\d{4}\s*(?:Z\s*)?(?:-|TO|\/)\s*\d{4}\s*Z?\b/g, ' ');
+        const dayRanges = [];
+        const dayPattern = /(?:^|[\s,])(\d{1,2})(?:\s*(?:-|THRU)\s*(\d{1,2}))?(?=$|[\s,])/g;
+        let dayMatch;
+        while ((dayMatch = dayPattern.exec(stripped))) {
+          const first = Number(dayMatch[1]);
+          const last = dayMatch[2] ? Number(dayMatch[2]) : first;
+          if (first >= 1 && first <= 31 && last >= first && last <= 31) dayRanges.push([first, last]);
+        }
+        if (dayRanges.length) {
+          const utcDay = launchDate.getUTCDate();
+          if (!dayRanges.some(([first, last]) => utcDay >= first && utcDay <= last)) return false;
+        }
       }
       const timeRanges = warningScheduleTimeRanges(row);
       if (!timeRanges.length) return true;
@@ -2251,6 +2266,10 @@
           /CIVIL\s+AVIATION\s+ADMINISTRATION\s+OF\s+CHINA/.test(raw);
         return isFallAreaDebris || isCaacAerospace;
       }
+      if (qcode === 'QRDCA') {
+        return /SPACE\s+DEBRIS\s+RETURN/.test(raw) &&
+          /(?:\bCAAC\b|CIVIL\s+AVIATION\s+ADMINISTRATION\s+OF\s+CHINA|CONDUCTED\s+BY\s+CHINA|CHINA\s+AEROSPACE)/.test(raw);
+      }
       return false;
     }
 
@@ -2261,14 +2280,23 @@
       const windowStartTs = Number(launch && launch.windowStartTs);
       const windowEndTs = Number(launch && launch.windowEndTs);
       const minute = 60 * 1000;
-      if (![fromTs, toTs, launchTs, windowStartTs, windowEndTs].every(Number.isFinite) ||
-          toTs <= fromTs || windowEndTs <= windowStartTs || toTs - fromTs > 90 * minute ||
-          launchTs < fromTs || launchTs > toTs ||
-          fromTs < windowStartTs - 5 * minute || fromTs > windowStartTs + 5 * minute ||
-          toTs < windowEndTs - 2 * minute || toTs > windowEndTs + 30 * minute) return false;
-      const windowDuration = windowEndTs - windowStartTs;
-      const overlap = Math.min(toTs, windowEndTs) - Math.max(fromTs, windowStartTs);
-      return overlap >= windowDuration * 0.75 && warningScheduleAllowsLaunch(row, launch);
+      if (![fromTs, toTs, launchTs].every(Number.isFinite) || toTs <= fromTs ||
+          launchTs < fromTs || launchTs > toTs) return false;
+      const duration = toTs - fromTs;
+      if (duration <= 90 * minute) {
+        if (![windowStartTs, windowEndTs].every(Number.isFinite) || windowEndTs <= windowStartTs ||
+            fromTs < windowStartTs - 5 * minute || fromTs > windowStartTs + 5 * minute ||
+            toTs < windowEndTs - 2 * minute || toTs > windowEndTs + 30 * minute) return false;
+        const windowDuration = windowEndTs - windowStartTs;
+        const overlap = Math.min(toTs, windowEndTs) - Math.max(fromTs, windowStartTs);
+        return overlap >= windowDuration * 0.75 && warningScheduleAllowsLaunch(row, launch);
+      }
+      // Multi-day oceanic debris-return windows (e.g. NTTT CAAC reentry notices)
+      // must carry an explicit D) daily schedule that allows this launch instant.
+      const maxMultiDayMs = 14 * 24 * 60 * minute;
+      return duration <= maxMultiDayMs &&
+        warningScheduleTimeRanges(row).length > 0 &&
+        warningScheduleAllowsLaunch(row, launch);
     }
 
     function warningRectanglePointsToLaunch(row, launch) {
@@ -2321,57 +2349,15 @@
       let corners;
       try { corners = JSON.parse(row.polygon || ''); } catch (error) { return false; }
       if (!Array.isArray(corners)) return false;
-      if (corners.length === 5 && JSON.stringify(corners[0]) === JSON.stringify(corners[4])) corners = corners.slice(0, 4);
-      if (corners.length !== 4 || !corners.every(point =>
-        Array.isArray(point) && point.length >= 2 && point.slice(0, 2).every(Number.isFinite))) return false;
-
-      const centerLat = corners.reduce((sum, point) => sum + point[0], 0) / 4;
-      const centerLon = corners.reduce((sum, point) => sum + point[1], 0) / 4;
-      const kmPerDegree = 111.195;
-      const longitudeScale = Math.cos(centerLat * Math.PI / 180);
-      if (longitudeScale < 0.2) return false;
-      const toLocal = point => [
-        (point[1] - centerLon) * kmPerDegree * longitudeScale,
-        (point[0] - centerLat) * kmPerDegree,
-      ];
-      const points = corners.map(toLocal);
-      const edges = points.map((point, index) => [
-        points[(index + 1) % 4][0] - point[0],
-        points[(index + 1) % 4][1] - point[1],
-      ]);
-      const lengths = edges.map(edge => Math.hypot(...edge));
-      if (lengths.some(length => length < 5)) return false;
-      const dot = (first, second) => first[0] * second[0] + first[1] * second[1];
-      for (let index = 0; index < 4; index++) {
-        const next = (index + 1) % 4;
-        if (Math.abs(dot(edges[index], edges[next]) / (lengths[index] * lengths[next])) > 0.25) return false;
+      if (corners.length > 4 && JSON.stringify(corners[0]) === JSON.stringify(corners[corners.length - 1])) {
+        corners = corners.slice(0, -1);
       }
-      const pairA = (lengths[0] + lengths[2]) / 2;
-      const pairB = (lengths[1] + lengths[3]) / 2;
-      const longIndex = pairA >= pairB ? 0 : 1;
-      const longLength = Math.max(pairA, pairB);
-      const shortLength = Math.min(pairA, pairB);
-      const minimumAspectRatio = isFlexibleLongRange ? 1 : 1.5;
-      const maximumLongLength = isChinaDebris ? 500 : 150;
-      if (longLength / shortLength < minimumAspectRatio || longLength > maximumLongLength || shortLength > 100 ||
-          Math.max(lengths[0], lengths[2]) / Math.min(lengths[0], lengths[2]) > 1.3 ||
-          Math.max(lengths[1], lengths[3]) / Math.min(lengths[1], lengths[3]) > 1.3) return false;
+      if (!corners.every(point =>
+        Array.isArray(point) && point.length >= 2 && point.slice(0, 2).every(Number.isFinite))) return false;
 
       const launchLat = Number.parseFloat(launch.lat);
       const launchLon = Number.parseFloat(launch.lon);
       if (![launchLat, launchLon].every(Number.isFinite)) return false;
-
-      // Evaluate downrange alignment on the sphere: across 1,000-3,000+ km
-      // (especially east-west trajectories spanning ~20° of longitude), a flat
-      // tangent-plane line introduces several degrees of false curvature error.
-      const center = [centerLat, centerLon];
-      const pad = [launchLat, launchLon];
-      const centerDistanceKm = launchDistanceKm(centerLat, centerLon, launchLat, launchLon);
-      if (isChinaDebris) {
-        if (centerDistanceKm < 300 || centerDistanceKm > 8500) return false;
-      } else {
-        if (centerDistanceKm <= longLength / 2 || centerDistanceKm > 3000) return false;
-      }
 
       const toRadians = value => value * Math.PI / 180;
       const initialBearing = (from, to) => {
@@ -2397,6 +2383,95 @@
         const difference = Math.abs(((first - second + 540) % 360) - 180);
         return Math.min(difference, 180 - difference);
       };
+
+      const centerLat = corners.reduce((sum, point) => sum + point[0], 0) / corners.length;
+      const centerLon = corners.reduce((sum, point) => sum + point[1], 0) / corners.length;
+      const kmPerDegree = 111.195;
+      const longitudeScale = Math.cos(centerLat * Math.PI / 180);
+      if (longitudeScale < 0.2) return false;
+      const toLocal = point => [
+        (point[1] - centerLon) * kmPerDegree * longitudeScale,
+        (point[0] - centerLat) * kmPerDegree,
+      ];
+      const center = [centerLat, centerLon];
+      const pad = [launchLat, launchLon];
+      const centerDistanceKm = launchDistanceKm(centerLat, centerLon, launchLat, launchLon);
+
+      // Oceanic debris-return polygons clipped by an FIR meridian (e.g. NTTT
+      // CAAC reentry areas) can have 5-8 vertices while still forming a clear
+      // elongated strip aligned with the great-circle arrival course.
+      if (corners.length !== 4) {
+        if (!isChinaDebris || corners.length < 5 || corners.length > 8) return false;
+        if (centerDistanceKm < 300 || centerDistanceKm > 16000) return false;
+        let longestEdgeIndex = -1;
+        let longestEdgeKm = 0;
+        for (let index = 0; index < corners.length; index++) {
+          const next = (index + 1) % corners.length;
+          const lengthKm = launchDistanceKm(corners[index][0], corners[index][1], corners[next][0], corners[next][1]);
+          if (lengthKm > longestEdgeKm) {
+            longestEdgeKm = lengthKm;
+            longestEdgeIndex = index;
+          }
+        }
+        if (longestEdgeIndex < 0 || longestEdgeKm < 150 || longestEdgeKm > 1500) return false;
+        const points = corners.map(toLocal);
+        const startPt = points[longestEdgeIndex];
+        const endPt = points[(longestEdgeIndex + 1) % points.length];
+        const dx = endPt[0] - startPt[0], dy = endPt[1] - startPt[1];
+        const axisLen = Math.hypot(dx, dy);
+        if (axisLen < 1) return false;
+        const ux = dx / axisLen, uy = dy / axisLen;
+        let minAlong = Infinity, maxAlong = -Infinity, minCross = Infinity, maxCross = -Infinity;
+        points.forEach(([px, py]) => {
+          const along = px * ux + py * uy;
+          const cross = -px * uy + py * ux;
+          if (along < minAlong) minAlong = along;
+          if (along > maxAlong) maxAlong = along;
+          if (cross < minCross) minCross = cross;
+          if (cross > maxCross) maxCross = cross;
+        });
+        const spanAlong = maxAlong - minAlong;
+        const spanCross = maxCross - minCross;
+        if (spanCross < 5 || spanAlong / spanCross < 2.0) return false;
+        const arrivalCourse = (initialBearing(center, pad) + 180) % 360;
+        const edgeBearing = initialBearing(
+          corners[longestEdgeIndex],
+          corners[(longestEdgeIndex + 1) % corners.length]
+        );
+        return lineAngleDifference(edgeBearing, arrivalCourse) <= 6;
+      }
+
+      const points = corners.map(toLocal);
+      const edges = points.map((point, index) => [
+        points[(index + 1) % 4][0] - point[0],
+        points[(index + 1) % 4][1] - point[1],
+      ]);
+      const lengths = edges.map(edge => Math.hypot(...edge));
+      if (lengths.some(length => length < 5)) return false;
+      const dot = (first, second) => first[0] * second[0] + first[1] * second[1];
+      for (let index = 0; index < 4; index++) {
+        const next = (index + 1) % 4;
+        if (Math.abs(dot(edges[index], edges[next]) / (lengths[index] * lengths[next])) > 0.25) return false;
+      }
+      const pairA = (lengths[0] + lengths[2]) / 2;
+      const pairB = (lengths[1] + lengths[3]) / 2;
+      const longIndex = pairA >= pairB ? 0 : 1;
+      const longLength = Math.max(pairA, pairB);
+      const shortLength = Math.min(pairA, pairB);
+      const minimumAspectRatio = isFlexibleLongRange ? 1 : 1.5;
+      const maximumLongLength = isChinaDebris ? 1500 : 150;
+      if (longLength / shortLength < minimumAspectRatio || longLength > maximumLongLength || shortLength > 100 ||
+          Math.max(lengths[0], lengths[2]) / Math.min(lengths[0], lengths[2]) > 1.3 ||
+          Math.max(lengths[1], lengths[3]) / Math.min(lengths[1], lengths[3]) > 1.3) return false;
+
+      // Evaluate downrange alignment on the sphere: across 1,000-3,000+ km
+      // (especially east-west trajectories spanning ~20° of longitude), a flat
+      // tangent-plane line introduces several degrees of false curvature error.
+      if (isChinaDebris) {
+        if (centerDistanceKm < 300 || centerDistanceKm > 16000) return false;
+      } else {
+        if (centerDistanceKm <= longLength / 2 || centerDistanceKm > 3000) return false;
+      }
 
       const arrivalCourse = (initialBearing(center, pad) + 180) % 360;
       const candidateEdgeIndexes = isFlexibleLongRange && longLength / shortLength < 1.5

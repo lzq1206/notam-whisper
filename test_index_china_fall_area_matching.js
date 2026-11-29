@@ -245,4 +245,33 @@ if (lm6cRelated.length !== 2 || !lm6cRelated.includes('A6105/26') || !lm6cRelate
   throw new Error(`Expected both A6105/26 and A6106/26 for Long March 6C, got ${JSON.stringify(lm6cRelated)}`);
 }
 
+const a1516 = {
+  country: 'GLOBAL',
+  notam_id: 'A1516/26',
+  qcode: 'QRDCA',
+  from_utc: '2026-12-01T08:00:00Z',
+  to_utc: '2026-12-05T16:00:00Z',
+  lat: '-27.673334',
+  lon: '-154.193333',
+  polygon: JSON.stringify([
+    [-25.216667, -157.0], [-28.9, -151.033333], [-29.616667, -151.666667],
+    [-28.166667, -154.266667], [-26.466667, -157.0],
+  ]),
+  raw: 'A1516/26 NOTAMN  Q) NTTT/QRDCA/IV/BO/W/000/999/2731S15414W230  A) NTTT  B) 2612010800 C) 2612051600  D) 01-05 0800-1600  E) TEMPORARY DANGER AREA DUE TO SPACE DEBRIS RETURN OF CAAC  SPACECRAFT IN TAHITI FIR WITHIN AN AREA BOUNDED BY FOLLOWING  POINTS:  2513S 15700W, 2854S 15102W, 2937S 15140W, 2810S 15416W,   2628S 15700W, 2513S 15700W   THIS ACTIVITY ALSO IMPACTS THE FOLLOWING FIR : NZZO     THE FRENCH VERSION OF THIS NOTAM IS C2852/26.  F) SFC G) UNL    CREATED: 23 NOV 2026 17:11  SOURCE: NTAAYNYX',
+};
+if (!warningRectanglePointsToLaunch(a1516, kuaizhou11)) {
+  throw new Error('A1516/26 should match Kuaizhou 11 via CAAC oceanic debris-return spherical axis check');
+}
+const kzAllRelated = relatedWarningRowsForLaunch(kuaizhou11, [a6234, a1516]).map(row => row.notam_id);
+if (kzAllRelated.length !== 2 || !kzAllRelated.includes('A6234/26') || !kzAllRelated.includes('A1516/26')) {
+  throw new Error(`Expected both A6234/26 and A1516/26 for Kuaizhou 11, got ${JSON.stringify(kzAllRelated)}`);
+}
+const outOfHoursKz11 = { ...kuaizhou11, ts: Date.parse('2026-12-02T17:00:00Z') };
+if (warningRectanglePointsToLaunch(a1516, outOfHoursKz11)) {
+  throw new Error('A1516/26 must not match outside its D) 0800-1600 schedule');
+}
+if (warningRectanglePointsToLaunch(a1516, { ...kuaizhou11, vehicle: 'Falcon 9', providerName: 'SpaceX' })) {
+  throw new Error('A1516/26 must not match a non-Chinese launch');
+}
+
 console.log('test_index_china_fall_area_matching.js passed');
