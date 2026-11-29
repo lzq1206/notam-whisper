@@ -1388,6 +1388,23 @@
         .filter(launch => isUpcomingLaunchInNotamRange(launch, range));
     }
 
+    const WORLD_WRAP_OFFSETS = [-360, 0, 360];
+
+    function launchMarkerList(launch) {
+      if (!launch) return [];
+      if (Array.isArray(launch.markers) && launch.markers.length) return launch.markers;
+      return launch.marker ? [launch.marker] : [];
+    }
+
+    function expandWorldWrapSegments(segments) {
+      if (!Array.isArray(segments) || segments.length === 0) return [];
+      return WORLD_WRAP_OFFSETS.flatMap(offset =>
+        offset === 0
+          ? segments
+          : segments.map(segment => segment.map(point => [point[0], point[1] + offset]))
+      );
+    }
+
     function launchPassesGlowOnlyFilter(launch) {
       return !glowOnlyLaunchToggleEl.checked || launch?.isLaunchGlow === true;
     }
@@ -1395,12 +1412,15 @@
     function syncUpcomingLaunchLayerToNotamRange() {
       const visible = new Set(upcomingLaunchesForNotamRange().filter(launchPassesGlowOnlyFilter));
       upcomingLaunches.forEach(launch => {
-        if (!launch.marker) return;
-        if (visible.has(launch)) {
-          if (!launchLayerGroup.hasLayer(launch.marker)) launch.marker.addTo(launchLayerGroup);
-        } else if (launchLayerGroup.hasLayer(launch.marker)) {
-          launchLayerGroup.removeLayer(launch.marker);
-        }
+        const markers = launchMarkerList(launch);
+        if (!markers.length) return;
+        markers.forEach(marker => {
+          if (visible.has(launch)) {
+            if (!launchLayerGroup.hasLayer(marker)) marker.addTo(launchLayerGroup);
+          } else if (launchLayerGroup.hasLayer(marker)) {
+            launchLayerGroup.removeLayer(marker);
+          }
+        });
       });
     }
 
@@ -2850,7 +2870,9 @@
 
     function refreshHistoricalLaunchPopupDetails() {
       pastLaunchMarkerRecords.forEach(record => {
-        if (record.launch && record.marker) record.marker.setPopupContent(historicalLaunchPopupMarkup(record.launch));
+        if (!record.launch) return;
+        const content = historicalLaunchPopupMarkup(record.launch);
+        launchMarkerList(record.launch).forEach(marker => marker.setPopupContent(content));
       });
       renderRows(currentDateFilteredRows);
     }
@@ -2938,29 +2960,33 @@
       launchDirectionLayer2D.clearLayers();
       if (is3D) return;
       selectedLaunchWarningSegments().forEach(({ points }) => {
-        // Split at the date line so no false line crosses the whole map.
+        // Split at the date line so no false line crosses the whole map, then
+        // replicate into adjacent world copies so both sides of ±180° stay visible.
         const segments = splitDatelineCoordinates(points, false, true);
-        segments.forEach((segment, index) => {
-          if (segment.length < 2) return;
-          L.polyline(segment, {
-            pane: 'launchDirectionPane', color: '#67e8f9', weight: 3,
-            opacity: 0.95, dashArray: '9 6', interactive: false
-          }).addTo(launchDirectionLayer2D);
-          if (index !== segments.length - 1) return;
-          const tip = map.latLngToLayerPoint(segment[segment.length - 1]);
-          const previous = map.latLngToLayerPoint(segment[segment.length - 2]);
-          const dx = tip.x - previous.x, dy = tip.y - previous.y;
-          const length = Math.hypot(dx, dy);
-          if (length < 1) return;
-          const ux = dx / length, uy = dy / length;
-          const left = L.point(tip.x - ux * 12 - uy * 5, tip.y - uy * 12 + ux * 5);
-          const right = L.point(tip.x - ux * 12 + uy * 5, tip.y - uy * 12 - ux * 5);
-          L.polygon([
-            map.layerPointToLatLng(tip), map.layerPointToLatLng(left), map.layerPointToLatLng(right)
-          ], {
-            pane: 'launchDirectionPane', color: '#67e8f9', weight: 1,
-            fillColor: '#67e8f9', fillOpacity: 0.95, interactive: false
-          }).addTo(launchDirectionLayer2D);
+        WORLD_WRAP_OFFSETS.forEach(lonOffset => {
+          segments.forEach((rawSegment, index) => {
+            if (rawSegment.length < 2) return;
+            const segment = lonOffset === 0 ? rawSegment : shiftLonPath(rawSegment, lonOffset);
+            L.polyline(segment, {
+              pane: 'launchDirectionPane', color: '#67e8f9', weight: 3,
+              opacity: 0.95, dashArray: '9 6', interactive: false
+            }).addTo(launchDirectionLayer2D);
+            if (index !== segments.length - 1) return;
+            const tip = map.latLngToLayerPoint(segment[segment.length - 1]);
+            const previous = map.latLngToLayerPoint(segment[segment.length - 2]);
+            const dx = tip.x - previous.x, dy = tip.y - previous.y;
+            const length = Math.hypot(dx, dy);
+            if (length < 1) return;
+            const ux = dx / length, uy = dy / length;
+            const left = L.point(tip.x - ux * 12 - uy * 5, tip.y - uy * 12 + ux * 5);
+            const right = L.point(tip.x - ux * 12 + uy * 5, tip.y - uy * 12 - ux * 5);
+            L.polygon([
+              map.layerPointToLatLng(tip), map.layerPointToLatLng(left), map.layerPointToLatLng(right)
+            ], {
+              pane: 'launchDirectionPane', color: '#67e8f9', weight: 1,
+              fillColor: '#67e8f9', fillOpacity: 0.95, interactive: false
+            }).addTo(launchDirectionLayer2D);
+          });
         });
       });
     }
@@ -3619,9 +3645,7 @@
             primarySegments.forEach(segPts => {
               if (segPts.length >= 2) primaryBounds.extend(segPts);
             });
-            const segments = isMaritime
-              ? primarySegments
-              : expandDatelineWorldCopies(primarySegments);
+            const segments = expandWorldWrapSegments(primarySegments);
             segments.forEach(segPts => {
               let shape;
               if (segPts.length >= 3 && !isRoute) {
@@ -3647,35 +3671,40 @@
             });
           });
         } else {
-          let shape;
-          if (isMaritime && !r.radius_nm) {
-            if (isGlow) {
-              L.circleMarker([lat, lon], { pane: warningPane, radius: 10, color: '#fff', opacity: 0.2, fill: false, interactive: false }).addTo(group);
-              L.circleMarker([lat, lon], { pane: warningPane, radius: 8, color: '#fff', opacity: 0.4, fill: false, interactive: false }).addTo(group);
+          WORLD_WRAP_OFFSETS.forEach(lonOffset => {
+            const wrappedLon = lon + lonOffset;
+            let shape;
+            if (isMaritime && !r.radius_nm) {
+              if (isGlow) {
+                L.circleMarker([lat, wrappedLon], { pane: warningPane, radius: 10, color: '#fff', opacity: 0.2, fill: false, interactive: false }).addTo(group);
+                L.circleMarker([lat, wrappedLon], { pane: warningPane, radius: 8, color: '#fff', opacity: 0.4, fill: false, interactive: false }).addTo(group);
+              }
+              shape = L.circleMarker([lat, wrappedLon], {
+                pane: warningPane, radius: 6, color, fillColor: color, fillOpacity: 0.8, weight: isGlow ? 3 * glowScale : 2
+              });
+            } else {
+              if (isGlow) {
+                L.circle([lat, wrappedLon], { pane: warningPane, radius: radiusNm * 1852 + 500 * glowScale, color: '#fff', fill: false, weight: 12 * glowScale, opacity: 0.1 * glowScale, interactive: false }).addTo(group);
+                L.circle([lat, wrappedLon], { pane: warningPane, radius: radiusNm * 1852 + 200 * glowScale, color: '#fff', fill: false, weight: 6 * glowScale, opacity: 0.3 * glowScale, interactive: false }).addTo(group);
+              }
+              shape = L.circle([lat, wrappedLon], {
+                ...pathOptions, radius: radiusNm * 1852
+              });
             }
-            shape = L.circleMarker([lat, lon], {
-              pane: warningPane, radius: 6, color, fillColor: color, fillOpacity: 0.8, weight: isGlow ? 3 * glowScale : 2
-            });
-          } else {
-            if (isGlow) {
-              L.circle([lat, lon], { pane: warningPane, radius: radiusNm * 1852 + 500 * glowScale, color: '#fff', fill: false, weight: 12 * glowScale, opacity: 0.1 * glowScale, interactive: false }).addTo(group);
-              L.circle([lat, lon], { pane: warningPane, radius: radiusNm * 1852 + 200 * glowScale, color: '#fff', fill: false, weight: 6 * glowScale, opacity: 0.3 * glowScale, interactive: false }).addTo(group);
+            shape.bindPopup(popup);
+            attachNotamClickForSolarOverlay(shape, r, lat, lon);
+            shape.addTo(group);
+            if (lonOffset === 0) {
+              try {
+                primaryBounds.extend(shape.getBounds());
+              } catch (boundsErr) {
+                // Some Leaflet path types need a map reference before computing
+                // their bounds; the warning centre remains a safe fit fallback.
+                primaryBounds.extend([lat, lon]);
+              }
             }
-            shape = L.circle([lat, lon], {
-              ...pathOptions, radius: radiusNm * 1852
-            });
-          }
-          shape.bindPopup(popup);
-          attachNotamClickForSolarOverlay(shape, r, lat, lon);
-          shape.addTo(group);
-          try {
-            primaryBounds.extend(shape.getBounds());
-          } catch (boundsErr) {
-            // Some Leaflet path types need a map reference before computing
-            // their bounds; the warning centre remains a safe fit fallback.
-            primaryBounds.extend([lat, lon]);
-          }
-          layers.push(shape);
+            layers.push(shape);
+          });
         }
       });
 
@@ -3684,60 +3713,65 @@
         const markerStyle = shenzhou23ReturnMarkerStyle(rows);
         const returnPopup = buildNotamPopup(shenzhou23ReturnNotam, rows);
         const trackLatLngs = SHENZHOU23_RETURN_TRAJECTORY.map(([, lon, lat]) => [lat, lon]);
-        const returnTrack = L.polyline(trackLatLngs, {
-          color: markerStyle.color,
-          weight: 3.5,
-          opacity: 0.96,
-          lineCap: 'round',
-          lineJoin: 'round',
-          className: 'shenzhou23-return-ground-track'
-        });
-        returnTrack.bindPopup(returnPopup);
-        returnTrack.addTo(group);
-        layers.push(returnTrack);
-        trackLatLngs.forEach(point => primaryBounds.extend(point));
-
         const blackoutLatLngs = SHENZHOU23_RETURN_TRAJECTORY
           .filter(([met]) => met >= SHENZHOU23_RETURN_MODEL.blackoutStartMet && met <= SHENZHOU23_RETURN_MODEL.blackoutEndMet)
           .map(([, lon, lat]) => [lat, lon]);
-        if (blackoutLatLngs.length >= 2) {
-          const blackoutGlow = L.polyline(blackoutLatLngs, {
-            color: '#ff2b2b', weight: 14, opacity: 0.42, interactive: false,
-            lineCap: 'round', lineJoin: 'round', className: 'shenzhou23-blackout-glow'
-          }).addTo(group);
-          const blackoutLine = L.polyline(blackoutLatLngs, {
-            color: '#ff2b2b', weight: 5, opacity: 1, interactive: false,
-            lineCap: 'round', lineJoin: 'round', className: 'shenzhou23-blackout-line'
-          }).addTo(group);
-          layers.push(blackoutGlow, blackoutLine);
-        }
-
-        SHENZHOU23_RETURN_EVENTS.forEach(event => {
-          const point = shenzhou23ReturnPointAtMet(event.met);
-          if (!point) return;
-          const isBlackoutBoundary = event.met === SHENZHOU23_RETURN_MODEL.blackoutStartMet || event.met === SHENZHOU23_RETURN_MODEL.blackoutEndMet;
-          const eventMarker = L.circleMarker([point[2], point[1]], {
-            radius: 5, color: '#fff', weight: 2,
-            fillColor: isBlackoutBoundary ? '#ff2b2b' : markerStyle.color,
-            fillOpacity: 1
-          });
-          eventMarker.bindTooltip(
-            event.elapsed + ' · ' + event.utc + ' UTC · ' + event.label,
-            { direction: 'top', offset: [0, -5], className: 'launch-label' }
-          );
-          eventMarker.addTo(group);
-          layers.push(eventMarker);
-          primaryBounds.extend([point[2], point[1]]);
-        });
-        const returnMarker = L.marker(
-          [SHENZHOU23_RETURN_SITE.lat, SHENZHOU23_RETURN_SITE.lon],
-          { icon: buildShenzhou23ReturnLeafletIcon(markerStyle.color, markerStyle.isNight), zIndexOffset: 5000 }
-        );
-        returnMarker.bindPopup(returnPopup);
-        returnMarker.bindTooltip(t('shenzhou23_return_site_label'), { direction: 'top', offset: [0, -16] });
-        returnMarker.addTo(group);
-        layers.push(returnMarker);
+        trackLatLngs.forEach(point => primaryBounds.extend(point));
         primaryBounds.extend([SHENZHOU23_RETURN_SITE.lat, SHENZHOU23_RETURN_SITE.lon]);
+
+        WORLD_WRAP_OFFSETS.forEach(lonOffset => {
+          const wrappedTrack = lonOffset === 0 ? trackLatLngs : shiftLonPath(trackLatLngs, lonOffset);
+          const returnTrack = L.polyline(wrappedTrack, {
+            color: markerStyle.color,
+            weight: 3.5,
+            opacity: 0.96,
+            lineCap: 'round',
+            lineJoin: 'round',
+            className: 'shenzhou23-return-ground-track'
+          });
+          returnTrack.bindPopup(returnPopup);
+          returnTrack.addTo(group);
+          layers.push(returnTrack);
+
+          if (blackoutLatLngs.length >= 2) {
+            const wrappedBlackout = lonOffset === 0 ? blackoutLatLngs : shiftLonPath(blackoutLatLngs, lonOffset);
+            const blackoutGlow = L.polyline(wrappedBlackout, {
+              color: '#ff2b2b', weight: 14, opacity: 0.42, interactive: false,
+              lineCap: 'round', lineJoin: 'round', className: 'shenzhou23-blackout-glow'
+            }).addTo(group);
+            const blackoutLine = L.polyline(wrappedBlackout, {
+              color: '#ff2b2b', weight: 5, opacity: 1, interactive: false,
+              lineCap: 'round', lineJoin: 'round', className: 'shenzhou23-blackout-line'
+            }).addTo(group);
+            layers.push(blackoutGlow, blackoutLine);
+          }
+
+          SHENZHOU23_RETURN_EVENTS.forEach(event => {
+            const point = shenzhou23ReturnPointAtMet(event.met);
+            if (!point) return;
+            const isBlackoutBoundary = event.met === SHENZHOU23_RETURN_MODEL.blackoutStartMet || event.met === SHENZHOU23_RETURN_MODEL.blackoutEndMet;
+            const eventMarker = L.circleMarker([point[2], point[1] + lonOffset], {
+              radius: 5, color: '#fff', weight: 2,
+              fillColor: isBlackoutBoundary ? '#ff2b2b' : markerStyle.color,
+              fillOpacity: 1
+            });
+            eventMarker.bindTooltip(
+              event.elapsed + ' · ' + event.utc + ' UTC · ' + event.label,
+              { direction: 'top', offset: [0, -5], className: 'launch-label' }
+            );
+            eventMarker.addTo(group);
+            layers.push(eventMarker);
+            if (lonOffset === 0) primaryBounds.extend([point[2], point[1]]);
+          });
+          const returnMarker = L.marker(
+            [SHENZHOU23_RETURN_SITE.lat, SHENZHOU23_RETURN_SITE.lon + lonOffset],
+            { icon: buildShenzhou23ReturnLeafletIcon(markerStyle.color, markerStyle.isNight), zIndexOffset: 5000 }
+          );
+          returnMarker.bindPopup(returnPopup);
+          returnMarker.bindTooltip(t('shenzhou23_return_site_label'), { direction: 'top', offset: [0, -16] });
+          returnMarker.addTo(group);
+          layers.push(returnMarker);
+        });
       }
 
       if (layers.length) {
@@ -4559,27 +4593,31 @@
       const visiblePastLaunches = visiblePastLaunchesForMap();
       const offsets = launchMarkerOffsetMap(visiblePastLaunches);
       pastLaunches.forEach(launch => {
-        if (!launch.marker) return;
+        const markers = launchMarkerList(launch);
+        if (!markers.length) return;
         const offset = offsets.get(launch) || [0, 0];
         launch.markerOffset = offset;
-        launch.marker.setIcon(buildUpcomingLaunchIcon(launch, '#22c55e'));
+        const icon = buildUpcomingLaunchIcon(launch, '#22c55e');
         const missionLabel = launch.mission || launch.payload || launch.vehicle || t('launch_unknown_mission');
-        if (offset[0] || offset[1]) {
-          const labelDirection = offset[0] < 0 ? 'left' : 'right';
-          const labelOffset = offset[0] < 0 ? [-14, 0] : [14, 0];
-          if (launch.marker.getTooltip()) {
-            launch.marker.setTooltipContent(missionLabel);
-          } else {
-            launch.marker.bindTooltip(missionLabel, {
-              permanent: true,
-              direction: labelDirection,
-              offset: labelOffset,
-              className: 'launch-label'
-            });
+        markers.forEach(marker => {
+          marker.setIcon(icon);
+          if (offset[0] || offset[1]) {
+            const labelDirection = offset[0] < 0 ? 'left' : 'right';
+            const labelOffset = offset[0] < 0 ? [-14, 0] : [14, 0];
+            if (marker.getTooltip()) {
+              marker.setTooltipContent(missionLabel);
+            } else {
+              marker.bindTooltip(missionLabel, {
+                permanent: true,
+                direction: labelDirection,
+                offset: labelOffset,
+                className: 'launch-label'
+              });
+            }
+          } else if (marker.getTooltip()) {
+            marker.unbindTooltip();
           }
-        } else if (launch.marker.getTooltip()) {
-          launch.marker.unbindTooltip();
-        }
+        });
       });
     }
 
@@ -4588,7 +4626,7 @@
       pastLaunchLayerGroup.clearLayers();
       pastLaunchMarkerRecords.forEach(record => {
         if (isPastLaunchInSelectedRange(record.ts) && launchPassesGlowOnlyFilter(record.launch)) {
-          record.marker.addTo(pastLaunchLayerGroup);
+          launchMarkerList(record.launch).forEach(marker => marker.addTo(pastLaunchLayerGroup));
         }
       });
     }
@@ -4661,9 +4699,10 @@
         const date = Number.isFinite(timestamp) ? new Date(timestamp) : null;
         const color = launchColor(date, now, minTs, maxTs);
         launch.color = color;
-        if (launch.marker && typeof launch.marker.setIcon === 'function') {
-          launch.marker.setIcon(buildUpcomingLaunchIcon(launch, color));
-        }
+        const icon = buildUpcomingLaunchIcon(launch, color);
+        launchMarkerList(launch).forEach(marker => {
+          if (typeof marker.setIcon === 'function') marker.setIcon(icon);
+        });
       });
     }
 
@@ -5193,7 +5232,7 @@
         pastLaunchLayerGroup.clearLayers();
         pastLaunchMarkerRecords = [];
 
-        // 2. Draw launch site markers (📡)
+        // 2. Draw launch site markers (📡) across adjacent world copies
         Object.entries(launchSites).forEach(([abbrev, site]) => {
           const siteIcon = L.divIcon({
             html: '<div style="font-size: 20px; line-height: 1;">📡</div>',
@@ -5201,9 +5240,11 @@
             iconSize: [24, 24],
             iconAnchor: [12, 12]
           });
-          const m = L.marker([site.lat, site.lon], { icon: siteIcon, zIndexOffset: 500 });
-          m.bindTooltip(site.name, { permanent: false, direction: 'top' });
-          m.addTo(launchLayerGroup);
+          WORLD_WRAP_OFFSETS.forEach(lonOffset => {
+            const m = L.marker([site.lat, site.lon + lonOffset], { icon: siteIcon, zIndexOffset: 500 });
+            m.bindTooltip(site.name, { permanent: false, direction: 'top' });
+            m.addTo(launchLayerGroup);
+          });
         });
 
         // 3. Use the already-running bounded primary query. Fallback feeds
@@ -5310,19 +5351,7 @@
               imageCredit
             };
             const lIcon = buildUpcomingLaunchIcon(launchRecord, color);
-            const lMarker = L.marker([lat, lon], { icon: lIcon, zIndexOffset: 2000 + idx });
-            launchRecord.marker = lMarker;
-            if (markerOffset[0] || markerOffset[1]) {
-              const labelDirection = markerOffset[0] < 0 ? 'left' : 'right';
-              const labelOffset = markerOffset[0] < 0 ? [-14, 0] : [14, 0];
-              lMarker.bindTooltip(missionName, {
-                permanent: true,
-                direction: labelDirection,
-                offset: labelOffset,
-                className: 'launch-label'
-              });
-            }
-            lMarker.bindPopup(() => {
+            const buildUpcomingPopup = () => {
               const relatedWarnings = relatedWarningRowsForLaunch(
                 launchRecord,
                 launchAssociationCandidateRows(filteredDataRows)
@@ -5346,9 +5375,25 @@
                 ${safeRllUrl ? `<a href="${escapeHtml(safeRllUrl)}" target="_blank" rel="noopener noreferrer" style="font-size:11px;">${t('launch_details_link')}</a><br/>` : ''}
                 <small style="color:#888;">${escapeHtml(sourceLabel)}${imageUrl ? ` · ${escapeHtml(imageCredit || 'The Space Devs image')}` : ''}</small>
               `;
-            }, { maxWidth: 340, className: 'launch-popup' });
-            lMarker.on('click', () => selectLaunchForSolarOverlay(launchRecord));
-            lMarker.addTo(launchLayerGroup);
+            };
+            launchRecord.markers = WORLD_WRAP_OFFSETS.map(lonOffset => {
+              const lMarker = L.marker([lat, lon + lonOffset], { icon: lIcon, zIndexOffset: 2000 + idx });
+              if (markerOffset[0] || markerOffset[1]) {
+                const labelDirection = markerOffset[0] < 0 ? 'left' : 'right';
+                const labelOffset = markerOffset[0] < 0 ? [-14, 0] : [14, 0];
+                lMarker.bindTooltip(missionName, {
+                  permanent: true,
+                  direction: labelDirection,
+                  offset: labelOffset,
+                  className: 'launch-label'
+                });
+              }
+              lMarker.bindPopup(buildUpcomingPopup, { maxWidth: 340, className: 'launch-popup' });
+              lMarker.on('click', () => selectLaunchForSolarOverlay(launchRecord));
+              lMarker.addTo(launchLayerGroup);
+              if (lonOffset === 0) launchRecord.marker = lMarker;
+              return lMarker;
+            });
             upcomingLaunches.push(launchRecord);
           });
           syncUpcomingLaunchLayerToNotamRange();
@@ -5400,14 +5445,17 @@
               isLaunchGlow: isRocketCloudVisible(d.toISOString(), d.toISOString(), lat, lon)
             };
             const pIcon = buildUpcomingLaunchIcon(historicalLaunch, '#22c55e');
-            const marker = L.marker([lat, lon], { icon: pIcon, zIndexOffset: 1000 });
-            marker.bindPopup(() => historicalLaunchPopupMarkup(historicalLaunch));
-            marker.on('click', () => {
-              selectLaunchForSolarOverlay(historicalLaunch);
-              void loadHistoricalNotamsForVisibleLaunches();
+            historicalLaunch.markers = WORLD_WRAP_OFFSETS.map(lonOffset => {
+              const marker = L.marker([lat, lon + lonOffset], { icon: pIcon, zIndexOffset: 1000 });
+              marker.bindPopup(() => historicalLaunchPopupMarkup(historicalLaunch));
+              marker.on('click', () => {
+                selectLaunchForSolarOverlay(historicalLaunch);
+                void loadHistoricalNotamsForVisibleLaunches();
+              });
+              if (lonOffset === 0) historicalLaunch.marker = marker;
+              return marker;
             });
-            historicalLaunch.marker = marker;
-            pastLaunchMarkerRecords.push({ marker, ts: d.getTime(), launch: historicalLaunch });
+            pastLaunchMarkerRecords.push({ marker: historicalLaunch.marker, ts: d.getTime(), launch: historicalLaunch });
             pastLaunches.push(historicalLaunch);
           });
         } catch (csvErr) {
