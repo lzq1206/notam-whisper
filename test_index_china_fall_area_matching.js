@@ -27,15 +27,24 @@ const signatures = [
   'function extractRowCoordinatesList(',
   'function launchDistanceKm(',
   'function launchProviderName(',
+  'function isChineseLaunch(',
+  'function isChinaAerospaceDebrisNotice(',
+  'function warningChinaDebrisWindowMatchesLaunch(',
   'function warningTimeMatchesLaunch(',
   'function launchWarningIsNearPad(',
   'function warningWindowMatchesLaunchSchedule(',
   'function warningNearLaunchPadMatches(',
+  'function warningScheduleTimeRanges(',
   'function warningScheduleAllowsLaunch(',
   'function warningRectanglePointsToLaunch(',
+  'function warningRectangleGeometryPointsToLaunch(',
   'function launchCorridorPairMatches(',
   'function warningRegionCenters(',
+  'function warningExplicitLaunchFamilyName(',
   'function warningExplicitLaunchFamilyMatches(',
+  'function warningLaunchAssociationClass(',
+  'function warningCorridorPairHasCompatibleEvidence(',
+  'function warningUnclassifiedQrdcaPairHasLaunchEvidence(',
   'function warningMultiRegionCorridorMatches(',
   'function launchWarningDirectionTargets(',
   'function relatedWarningRowsForLaunch(',
@@ -77,7 +86,7 @@ const longMarch12 = {
 };
 
 if (!warningRectanglePointsToLaunch(b5826, longMarch12)) {
-  throw new Error('B5826/26 should pass the narrow Chinese Long March fall-area geometry gate');
+  throw new Error('B5826/26 should pass the Chinese aerospace fall-area geometry gate');
 }
 const related = relatedWarningRowsForLaunch(longMarch12, [b5826]);
 if (related.length !== 1 || related[0] !== b5826) {
@@ -94,7 +103,11 @@ if (warningRectanglePointsToLaunch(b5826, wrongProvider)) {
 }
 const wrongVehicle = { ...longMarch12, vehicle: 'Falcon 9 Block 5' };
 if (warningRectanglePointsToLaunch(b5826, wrongVehicle)) {
-  throw new Error('B5826/26 must not match a non-Long-March launch vehicle');
+  throw new Error('B5826/26 must not match a non-Chinese launch vehicle');
+}
+const chineseCommercial = { ...longMarch12, mission: 'Zhuque-3 | Test', vehicle: 'Zhuque-3', providerName: 'LandSpace' };
+if (!warningRectanglePointsToLaunch(b5826, chineseCommercial)) {
+  throw new Error('B5826/26 should generalize to other verified Chinese launch vehicles/providers');
 }
 const maritime = { ...b5826, country: 'Maritime', source: 'MSI' };
 if (warningRectanglePointsToLaunch(maritime, longMarch12) || relatedWarningRowsForLaunch(longMarch12, [maritime]).length) {
@@ -141,6 +154,46 @@ if (relatedWarningRowsForLaunch(longMarch12, [a5624]).length !== 0) {
 }
 if (relatedWarningRowsForLaunch(longMarch2c, [b5826]).length !== 0) {
   throw new Error('B5826/26 must not cross-match the 16:00Z Long March 2C launch');
+}
+
+const a6234 = {
+  country: 'CHINA',
+  notam_id: 'A6234/26',
+  qcode: 'QRDCA',
+  from_utc: '2026-12-02T11:48:00Z',
+  to_utc: '2026-12-02T12:33:00Z',
+  lat: '36.345833',
+  lon: '122.254167',
+  polygon: JSON.stringify([
+    [36.366667, 121.566667], [36.733333, 121.733333],
+    [36.3, 122.95], [35.983333, 122.766667],
+  ]),
+  raw: 'A6234/26 NOTAMN  Q)ZSHA/QRDCA/IV/BO/W/000/999/3621N12215E034  A)ZSHA B)2612021148 C)2612021233   E) A TEMPORARY DANGER AREA ESTABLISHED BOUNDED BY:  N362200E1213400-N364400E1214400-N361800E1225700-N355900E1224600,   BACK TO START.VERTICAL LIMITS:SFC-UNL.  AIRCRAFT ARE FORBIDDEN TO FLY INTO THE AREA.  F)SFC G)UNL    CREATED: 27 NOV 2026 05:28  SOURCE: ZBBBYNYX',
+};
+const kuaizhou11 = {
+  mission: 'Kuaizhou 11 | Unknown Payload',
+  vehicle: 'Kuaizhou 11',
+  providerName: 'ExPace',
+  ts: Date.parse('2026-12-02T11:55:00Z'),
+  windowStartTs: Date.parse('2026-12-02T11:48:00Z'),
+  windowEndTs: Date.parse('2026-12-02T12:33:00Z'),
+  lat: 40.969117,
+  lon: 100.343333,
+};
+if (!warningRectanglePointsToLaunch(a6234, kuaizhou11)) {
+  throw new Error('A6234/26 should pass the spherical QRDCA great-circle gate for Kuaizhou 11');
+}
+if (relatedWarningRowsForLaunch(kuaizhou11, [a6234]).length !== 1) {
+  throw new Error('A6234/26 should associate with Kuaizhou 11');
+}
+if (!launchCorridorPairMatches(kuaizhou11, { lat: 39.55, lon: 111.7 }, { lat: 36.345833, lon: 122.254167 })) {
+  throw new Error('Spherical east-west corridor should align with Jiuquan');
+}
+if (!launchCorridorPairMatches({ lat: -39.261, lon: 177.865 }, { lat: -41.5, lon: -179.5 }, { lat: -44.5, lon: -175.0 })) {
+  throw new Error('Spherical anti-meridian corridor should align with Mahia');
+}
+if (launchCorridorPairMatches(kuaizhou11, { lat: 40.5, lon: 90.0 }, { lat: 40.5, lon: 110.0 })) {
+  throw new Error('Opposite-direction corridor pair must not match');
 }
 
 console.log('test_index_china_fall_area_matching.js passed');

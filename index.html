@@ -2204,26 +2204,37 @@
       );
     }
 
-    function isKineticaChinaAerospaceDebrisNotice(row, launch) {
-      if (!row || !launch || isMsiOrMaritime(row)) return false;
+    function isChineseLaunch(launch) {
+      if (!launch) return false;
+      const launchText = launch.vehicle
+        ? String(launch.vehicle).toUpperCase()
+        : [launch.mission, launch.name].filter(Boolean).join(' ').toUpperCase();
+      const provider = String(launchProviderName(launch)).toUpperCase();
+      const isChineseVehicle = /\b(?:LONG\s+MARCH|CZ\s*[-\u2010-\u2015]?\s*\d|KINETICA|LIJIAN|KUAIZHOU|CERES|PALLAS|ZHUQUE|GRAVITY|HYPERBOLA|SMART\s+DRAGON|JIELONG|TIANLONG|NEBULA)\b/i.test(launchText);
+      const isChineseProvider = /(?:CHINA\s+AEROSPACE|CASC|CASIC|EXPACE|CAS\s+SPACE|GALACTIC\s+ENERGY|LANDSPACE|SPACE\s+PIONEER|ORIENSPACE|I-SPACE|DEEP\s+BLUE\s+AEROSPACE|CHINA\s+ROCKET|CHINAROCKET)/i.test(provider);
+      return isChineseVehicle && isChineseProvider;
+    }
+
+    function isChinaAerospaceDebrisNotice(row, launch) {
+      if (!row || !launch || isMsiOrMaritime(row) || !isChineseLaunch(launch)) return false;
       const qcode = String(row.qcode || '').toUpperCase();
       const raw = String(row.raw || '').toUpperCase();
-      const launchText = [launch.vehicle, launch.mission, launch.name].filter(Boolean).join(' ').toUpperCase();
-      const provider = String(launchProviderName(launch)).toUpperCase();
-      if (!/CAS\s+SPACE/.test(provider) || !/KINETICA\s+1/.test(launchText)) return false;
-
       if (qcode === 'QRALW') {
         return /UNBURNED\s+DEBRIS\s+EXPECTED\s+TO\s+FALL/.test(raw) &&
           /AEROSPACE\s+FLT\s+ACT\s+BY\s+CHINA/.test(raw);
       }
       if (qcode === 'QWMLW') {
-        return /CHINESE\s+AEROSPACE\s+FLIGHT\s+ACTIVITIES/.test(raw) &&
-          /RECEIVED\s+FROM\s+CIVIL\s+AVIATION\s+ADMINISTRATION\s+OF\s+CHINA/.test(raw);
+        const isFallAreaDebris = /AEROSPACE\s+FLT\s+ACT/.test(raw) &&
+          /FALL\s+AREA\s+(?:OF|FOR)\s+UNBURNED\s+DEBRIS/.test(raw) &&
+          /(?:CONDUCTED\s+BY\s+CHINA|CHINA\s+AEROSPACE)/.test(raw);
+        const isCaacAerospace = /CHINESE\s+AEROSPACE(?:\s+FLIGHT)?\s+ACTIVITIES/.test(raw) &&
+          /CIVIL\s+AVIATION\s+ADMINISTRATION\s+OF\s+CHINA/.test(raw);
+        return isFallAreaDebris || isCaacAerospace;
       }
       return false;
     }
 
-    function warningKineticaDebrisWindowMatchesLaunch(row, launch) {
+    function warningChinaDebrisWindowMatchesLaunch(row, launch) {
       const fromTs = Date.parse(row && row.from_utc);
       const toTs = Date.parse(row && row.to_utc);
       const launchTs = Number(launch && launch.ts);
@@ -2234,7 +2245,7 @@
           toTs <= fromTs || windowEndTs <= windowStartTs || toTs - fromTs > 90 * minute ||
           launchTs < fromTs || launchTs > toTs ||
           fromTs < windowStartTs - 5 * minute || fromTs > windowStartTs + 5 * minute ||
-          toTs < windowEndTs || toTs > windowEndTs + 30 * minute) return false;
+          toTs < windowEndTs - 2 * minute || toTs > windowEndTs + 30 * minute) return false;
       const windowDuration = windowEndTs - windowStartTs;
       const overlap = Math.min(toTs, windowEndTs) - Math.max(fromTs, windowStartTs);
       return overlap >= windowDuration * 0.75 && warningScheduleAllowsLaunch(row, launch);
@@ -2242,35 +2253,15 @@
 
     function warningRectanglePointsToLaunch(row, launch) {
       // Only infer a single downrange aviation warning when its short hazard
-      // window and elongated rectangular axis both identify the same launch.
-      // QWMLW fall-area notices use a separate, deliberately narrow gate:
-      // B5826/26 is an aviation debris-fall rectangle for Chinese aerospace
-      // activity, but it is well beyond the ordinary local/QRDCA distance.
+      // window and rectangular axis both identify the same launch along the
+      // spherical great-circle arrival course.
       if (isMsiOrMaritime(row)) return false;
       const qcode = String(row.qcode || '').toUpperCase();
-      const raw = String(row.raw || '').toUpperCase();
-      const launchText = launch?.vehicle
-        ? String(launch.vehicle).toUpperCase()
-        : [launch?.mission, launch?.name].filter(Boolean).join(' ').toUpperCase();
-      const provider = String(launchProviderName(launch)).toUpperCase();
-      const isKineticaChinaDebris = isKineticaChinaAerospaceDebrisNotice(row, launch);
-      if (isKineticaChinaDebris) {
-        return warningKineticaDebrisWindowMatchesLaunch(row, launch) &&
+      if (isChinaAerospaceDebrisNotice(row, launch)) {
+        return warningChinaDebrisWindowMatchesLaunch(row, launch) &&
           warningRectangleGeometryPointsToLaunch(row, launch);
       }
-      const isChineseLongMarchProvider = /LONG\s+MARCH/.test(launchText) &&
-        /(?:CHINA\s+AEROSPACE|CASC)/.test(provider);
-      const isChineseLongMarchFallArea = qcode === 'QWMLW' &&
-        /AEROSPACE\s+FLT\s+ACT/.test(raw) &&
-        /FALL\s+AREA\s+OF\s+UNBURNED\s+DEBRIS/.test(raw) &&
-        /(?:CONDUCTED\s+BY\s+CHINA|CHINA\s+AEROSPACE)/.test(raw) &&
-        isChineseLongMarchProvider;
-      // A Chinese Long March QRDCA is also allowed to use the maneuver-aware
-      // long-range branch: A5624/26 is nearly square, so it has no unique
-      // “long edge” even though one edge aligns with the downrange bearing.
-      const isFlexibleLongRange = isChineseLongMarchProvider &&
-        (qcode === 'QRDCA' || isChineseLongMarchFallArea);
-      if (qcode !== 'QRDCA' && !isChineseLongMarchFallArea) return false;
+      if (qcode !== 'QRDCA') return false;
       const fromTs = Date.parse(row.from_utc);
       const toTs = Date.parse(row.to_utc);
       const startTs = Number(launch.windowStartTs);
@@ -2291,22 +2282,18 @@
       // individual single-zone rule.
       if (isMsiOrMaritime(row)) return false;
       const qcode = String(row.qcode || '').toUpperCase();
-      const raw = String(row.raw || '').toUpperCase();
       const launchText = launch?.vehicle
         ? String(launch.vehicle).toUpperCase()
         : [launch?.mission, launch?.name].filter(Boolean).join(' ').toUpperCase();
       const provider = String(launchProviderName(launch)).toUpperCase();
       const isChineseLongMarchProvider = /LONG\s+MARCH/.test(launchText) &&
         /(?:CHINA\s+AEROSPACE|CASC)/.test(provider);
-      const isChineseLongMarchFallArea = qcode === 'QWMLW' &&
-        /AEROSPACE\s+FLT\s+ACT/.test(raw) &&
-        /FALL\s+AREA\s+OF\s+UNBURNED\s+DEBRIS/.test(raw) &&
-        /(?:CONDUCTED\s+BY\s+CHINA|CHINA\s+AEROSPACE)/.test(raw) &&
-        isChineseLongMarchProvider;
-      const isKineticaChinaDebris = isKineticaChinaAerospaceDebrisNotice(row, launch);
-      const isFlexibleLongRange = isChineseLongMarchProvider &&
-        (qcode === 'QRDCA' || isChineseLongMarchFallArea);
-      if (qcode !== 'QRDCA' && !isChineseLongMarchFallArea && !isKineticaChinaDebris) return false;
+      const isChinaDebris = isChinaAerospaceDebrisNotice(row, launch);
+      // A Chinese Long March QRDCA is allowed to use the maneuver-aware
+      // near-square branch: A5624/26 is nearly square, so it has no unique
+      // “long edge” even though one axis aligns with the downrange bearing.
+      const isFlexibleLongRange = isChineseLongMarchProvider && qcode === 'QRDCA';
+      if (qcode !== 'QRDCA' && !isChinaDebris) return false;
 
       let corners;
       try { corners = JSON.parse(row.polygon || ''); } catch (error) { return false; }
@@ -2342,7 +2329,7 @@
       const longLength = Math.max(pairA, pairB);
       const shortLength = Math.min(pairA, pairB);
       const minimumAspectRatio = isFlexibleLongRange ? 1 : 1.5;
-      const maximumLongLength = isKineticaChinaDebris ? 500 : 150;
+      const maximumLongLength = isChinaDebris ? 500 : 150;
       if (longLength / shortLength < minimumAspectRatio || longLength > maximumLongLength || shortLength > 100 ||
           Math.max(lengths[0], lengths[2]) / Math.min(lengths[0], lengths[2]) > 1.3 ||
           Math.max(lengths[1], lengths[3]) / Math.min(lengths[1], lengths[3]) > 1.3) return false;
@@ -2350,86 +2337,68 @@
       const launchLat = Number.parseFloat(launch.lat);
       const launchLon = Number.parseFloat(launch.lon);
       if (![launchLat, launchLon].every(Number.isFinite)) return false;
-      if (isKineticaChinaDebris) {
-        const center = [centerLat, centerLon];
-        const pad = [launchLat, launchLon];
-        const centerDistanceKm = launchDistanceKm(centerLat, centerLon, launchLat, launchLon);
-        if (centerDistanceKm < 500 || centerDistanceKm > 8500) return false;
 
-        const toRadians = value => value * Math.PI / 180;
-        const initialBearing = (from, to) => {
-          const lat1 = toRadians(from[0]);
-          const lat2 = toRadians(to[0]);
-          const deltaLon = toRadians(to[1] - from[1]);
-          const y = Math.sin(deltaLon) * Math.cos(lat2);
-          const x = Math.cos(lat1) * Math.sin(lat2) -
-            Math.sin(lat1) * Math.cos(lat2) * Math.cos(deltaLon);
-          return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
-        };
-        const sphericalMidpoint = (first, second) => {
-          const lat1 = toRadians(first[0]), lon1 = toRadians(first[1]);
-          const lat2 = toRadians(second[0]), lon2 = toRadians(second[1]);
-          const bx = Math.cos(lat2) * Math.cos(lon2 - lon1);
-          const by = Math.cos(lat2) * Math.sin(lon2 - lon1);
-          const latitude = Math.atan2(Math.sin(lat1) + Math.sin(lat2),
-            Math.hypot(Math.cos(lat1) + bx, by));
-          const longitude = lon1 + Math.atan2(by, Math.cos(lat1) + bx);
-          return [latitude * 180 / Math.PI, longitude * 180 / Math.PI];
-        };
-        const lineAngleDifference = (first, second) => {
-          const difference = Math.abs(((first - second + 540) % 360) - 180);
-          return Math.min(difference, 180 - difference);
-        };
-        const arrivalCourse = (initialBearing(center, pad) + 180) % 360;
-        const shortEdgeIndexes = [(longIndex + 1) % 4, (longIndex + 3) % 4];
-        const axisBearings = shortEdgeIndexes.map(index => {
-          const midpoint = sphericalMidpoint(corners[index], corners[(index + 1) % 4]);
-          return initialBearing(center, midpoint);
-        });
-        return axisBearings.some(axis => lineAngleDifference(axis, arrivalCourse) <= 6);
+      // Evaluate downrange alignment on the sphere: across 1,000-3,000+ km
+      // (especially east-west trajectories spanning ~20° of longitude), a flat
+      // tangent-plane line introduces several degrees of false curvature error.
+      const center = [centerLat, centerLon];
+      const pad = [launchLat, launchLon];
+      const centerDistanceKm = launchDistanceKm(centerLat, centerLon, launchLat, launchLon);
+      if (isChinaDebris) {
+        if (centerDistanceKm < 300 || centerDistanceKm > 8500) return false;
+      } else {
+        if (centerDistanceKm <= longLength / 2 || centerDistanceKm > 3000) return false;
       }
 
-      const launchPoint = toLocal([launchLat, launchLon]);
-      const distanceKm = Math.hypot(...launchPoint);
-      const candidateIndexes = isFlexibleLongRange && longLength / shortLength < 1.5
-        ? [0, 1, 2, 3]
-        : [longIndex, longIndex + 2];
-      const axisCandidates = candidateIndexes.map(index => {
-        const axis = edges[index];
-        const axisLength = Math.hypot(...axis);
-        return {
-          axis,
-          axisLength,
-          alongAxisKm: axisLength >= 1 ? Math.abs(dot(launchPoint, axis) / axisLength) : 0,
-          crossTrackKm: axisLength >= 1
-            ? Math.abs(launchPoint[0] * axis[1] - launchPoint[1] * axis[0]) / axisLength
-            : Infinity,
-        };
-      }).filter(candidate => candidate.axisLength >= 1);
-      if (!axisCandidates.length) return false;
-      const bestAxis = axisCandidates.reduce((best, candidate) =>
-        candidate.crossTrackKm < best.crossTrackKm ? candidate : best
-      );
+      const toRadians = value => value * Math.PI / 180;
+      const initialBearing = (from, to) => {
+        const lat1 = toRadians(from[0]);
+        const lat2 = toRadians(to[0]);
+        const deltaLon = toRadians(to[1] - from[1]);
+        const y = Math.sin(deltaLon) * Math.cos(lat2);
+        const x = Math.cos(lat1) * Math.sin(lat2) -
+          Math.sin(lat1) * Math.cos(lat2) * Math.cos(deltaLon);
+        return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+      };
+      const sphericalMidpoint = (first, second) => {
+        const lat1 = toRadians(first[0]), lon1 = toRadians(first[1]);
+        const lat2 = toRadians(second[0]), lon2 = toRadians(second[1]);
+        const bx = Math.cos(lat2) * Math.cos(lon2 - lon1);
+        const by = Math.cos(lat2) * Math.sin(lon2 - lon1);
+        const latitude = Math.atan2(Math.sin(lat1) + Math.sin(lat2),
+          Math.hypot(Math.cos(lat1) + bx, by));
+        const longitude = lon1 + Math.atan2(by, Math.cos(lat1) + bx);
+        return [latitude * 180 / Math.PI, longitude * 180 / Math.PI];
+      };
+      const lineAngleDifference = (first, second) => {
+        const difference = Math.abs(((first - second + 540) % 360) - 180);
+        return Math.min(difference, 180 - difference);
+      };
 
-      // Allow a bounded maneuver envelope that grows with downrange distance:
-      // a fixed cross-track cutoff is too strict for a vehicle that turns after
-      // launch, while the cap prevents time-only or cross-ocean matches.
-      const maxCenterDistanceKm = isFlexibleLongRange ? 1800 : 600;
-      const maneuverAngleDeg = Math.min(isFlexibleLongRange ? 10 : 6,
-        Math.max(3, 2 + distanceKm / 400));
-      const maneuverCrossTrackKm = distanceKm * Math.tan(maneuverAngleDeg * Math.PI / 180);
-      const maxCrossTrackKm = Math.min(isFlexibleLongRange ? 180 : 60,
-        Math.max(15, maneuverCrossTrackKm));
-      return distanceKm <= maxCenterDistanceKm &&
-        bestAxis.alongAxisKm > longLength / 2 &&
-        bestAxis.crossTrackKm <= maxCrossTrackKm;
+      const arrivalCourse = (initialBearing(center, pad) + 180) % 360;
+      const candidateEdgeIndexes = isFlexibleLongRange && longLength / shortLength < 1.5
+        ? [0, 1, 2, 3]
+        : [(longIndex + 1) % 4, (longIndex + 3) % 4];
+      const axisBearings = candidateEdgeIndexes.map(index => {
+        const midpoint = sphericalMidpoint(corners[index], corners[(index + 1) % 4]);
+        return initialBearing(center, midpoint);
+      });
+      const bestHeadingErrorDeg = Math.min(...axisBearings.map(axis => lineAngleDifference(axis, arrivalCourse)));
+      if (!Number.isFinite(bestHeadingErrorDeg)) return false;
+      if (isChinaDebris) {
+        return bestHeadingErrorDeg <= 6;
+      }
+      const maxHeadingErrorDeg = isFlexibleLongRange ? 10 : 6;
+      const sphericalCrossTrackKm = centerDistanceKm * Math.sin(toRadians(bestHeadingErrorDeg));
+      return bestHeadingErrorDeg <= maxHeadingErrorDeg ||
+        (bestHeadingErrorDeg <= 15 && sphericalCrossTrackKm <= 15);
     }
 
     function launchCorridorPairMatches(launch, first, second) {
       // Two contemporaneous exclusion-area centres often form the downrange
-      // corridor.  The launch site can sit just beyond its first point, so use
-      // a local tangent-plane extended line instead of requiring a
-      // centre to be close to the pad.
+      // corridor. Evaluate the extended great circle on the unit sphere so
+      // long east-west or anti-meridian chains are not distorted by a flat
+      // tangent-plane projection.
       const launchLat = Number.parseFloat(launch.lat);
       const launchLon = Number.parseFloat(launch.lon);
       const firstLat = Number.parseFloat(first.lat);
@@ -2438,33 +2407,77 @@
       const secondLon = Number.parseFloat(second.lon);
       if (![launchLat, launchLon, firstLat, firstLon, secondLat, secondLon].every(Number.isFinite)) return false;
 
-      const kmPerDegree = 111.195;
-      const longitudeScale = Math.cos(launchLat * Math.PI / 180);
-      const toLocal = (lat, lon) => [
-        (lon - launchLon) * kmPerDegree * longitudeScale,
-        (lat - launchLat) * kmPerDegree,
+      const earthRadiusKm = 6371;
+      const toRadians = value => value * Math.PI / 180;
+      const toVector = (lat, lon) => {
+        const latRad = toRadians(lat);
+        const lonRad = toRadians(lon);
+        return [
+          Math.cos(latRad) * Math.cos(lonRad),
+          Math.cos(latRad) * Math.sin(lonRad),
+          Math.sin(latRad),
+        ];
+      };
+      const dot = (u, v) => u[0] * v[0] + u[1] * v[1] + u[2] * v[2];
+      const cross = (u, v) => [
+        u[1] * v[2] - u[2] * v[1],
+        u[2] * v[0] - u[0] * v[2],
+        u[0] * v[1] - u[1] * v[0],
       ];
-      const [ax, ay] = toLocal(firstLat, firstLon);
-      const [bx, by] = toLocal(secondLat, secondLon);
-      const dx = bx - ax;
-      const dy = by - ay;
-      const segmentKm = Math.hypot(dx, dy);
+      const norm = u => Math.hypot(u[0], u[1], u[2]);
+
+      const pad = toVector(launchLat, launchLon);
+      const a = toVector(firstLat, firstLon);
+      const b = toVector(secondLat, secondLon);
+
+      const segmentAngle = Math.acos(Math.max(-1, Math.min(1, dot(a, b))));
+      const segmentKm = earthRadiusKm * segmentAngle;
       if (segmentKm < 80 || segmentKm > 4500) return false;
 
-      // A downrange chain leaves the site in one broad direction.  This
-      // excludes coincident but unrelated warning areas on opposite sides of
-      // the globe before testing their extended line.
-      const firstDistanceKm = Math.hypot(ax, ay);
-      const secondDistanceKm = Math.hypot(bx, by);
-      if (!firstDistanceKm || !secondDistanceKm) return false;
-      const sameDirection = (ax * bx + ay * by) / (firstDistanceKm * secondDistanceKm);
-      if (sameDirection < Math.cos(Math.PI / 4)) return false;
+      // A downrange chain leaves the site in one broad direction (initial
+      // great-circle bearings from the pad within 45° of each other).
+      const initialBearing = (fromLat, fromLon, toLat, toLon) => {
+        const lat1 = toRadians(fromLat);
+        const lat2 = toRadians(toLat);
+        const deltaLon = toRadians(toLon - fromLon);
+        const y = Math.sin(deltaLon) * Math.cos(lat2);
+        const x = Math.cos(lat1) * Math.sin(lat2) -
+          Math.sin(lat1) * Math.cos(lat2) * Math.cos(deltaLon);
+        return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+      };
+      const firstDistanceKm = earthRadiusKm * Math.acos(Math.max(-1, Math.min(1, dot(pad, a))));
+      const secondDistanceKm = earthRadiusKm * Math.acos(Math.max(-1, Math.min(1, dot(pad, b))));
+      if (firstDistanceKm < 1e-6 || secondDistanceKm < 1e-6) return false;
+      const bearingA = initialBearing(launchLat, launchLon, firstLat, firstLon);
+      const bearingB = initialBearing(launchLat, launchLon, secondLat, secondLon);
+      const bearingDiff = Math.abs(((bearingA - bearingB + 540) % 360) - 180);
+      if (bearingDiff > 45) return false;
 
-      const projection = (-(ax * dx + ay * dy)) / (segmentKm * segmentKm);
-      const crossTrackKm = Math.abs(ax * dy - ay * dx) / segmentKm;
-      const beyondEndpointKm = projection < 0
-        ? -projection * segmentKm
-        : projection > 1 ? (projection - 1) * segmentKm : 0;
+      const normalRaw = cross(a, b);
+      const normalLength = norm(normalRaw);
+      if (normalLength < 1e-9) return false;
+      const normal = normalRaw.map(value => value / normalLength);
+
+      const sinCrossTrack = Math.min(1, Math.abs(dot(pad, normal)));
+      const crossTrackKm = earthRadiusKm * Math.asin(sinCrossTrack);
+
+      const padDotNormal = dot(pad, normal);
+      const projectedRaw = [
+        pad[0] - padDotNormal * normal[0],
+        pad[1] - padDotNormal * normal[1],
+        pad[2] - padDotNormal * normal[2],
+      ];
+      const projectedLength = norm(projectedRaw);
+      if (projectedLength < 1e-9) return false;
+      const projected = projectedRaw.map(value => value / projectedLength);
+
+      const tangentAtA = cross(normal, a);
+      const alongAngle = Math.atan2(dot(projected, tangentAtA), dot(projected, a));
+      const beyondEndpointAngle = alongAngle < 0
+        ? -alongAngle
+        : alongAngle > segmentAngle ? alongAngle - segmentAngle : 0;
+      const beyondEndpointKm = earthRadiusKm * beyondEndpointAngle;
+
       const allowedCrossTrackKm = Math.min(220, Math.max(80, segmentKm * 0.10));
       return crossTrackKm <= allowedCrossTrackKm && beyondEndpointKm <= 1300;
     }
@@ -2510,16 +2523,8 @@
       if (!row || !launch || isMsiOrMaritime(row)) return '';
       const qcode = String(row.qcode || '').toUpperCase();
       const raw = String(row.raw || '').toUpperCase();
-      const launchText = [launch.vehicle, launch.mission, launch.name].filter(Boolean).join(' ').toUpperCase();
       const provider = String(launchProviderName(launch)).toUpperCase();
-      if (isKineticaChinaAerospaceDebrisNotice(row, launch)) return 'china-kinetica-debris';
-      const isChineseLongMarch = /LONG\s+MARCH/.test(launchText) && /(?:CHINA\s+AEROSPACE|CASC)/.test(provider);
-      if (qcode === 'QWMLW' && isChineseLongMarch &&
-          /AEROSPACE\s+FLT\s+ACT/.test(raw) &&
-          /FALL\s+AREA\s+OF\s+UNBURNED\s+DEBRIS/.test(raw) &&
-          /(?:CONDUCTED\s+BY\s+CHINA|CHINA\s+AEROSPACE)/.test(raw)) {
-        return 'china-long-march-debris';
-      }
+      if (isChinaAerospaceDebrisNotice(row, launch)) return 'china-aerospace-debris';
       if (/ROCKET\s+LAB/.test(provider) && /ROCKET\s+LAB/.test(raw) &&
           /ROCKET\s+DEBRIS\s+RETURN/.test(raw)) {
         return 'rocket-lab-debris-return';
@@ -4713,6 +4718,15 @@
       if (/^(?:LONG\s+MARCH|CZ\s*[-\u2010-\u2015]?\s*\d)/i.test(name)) {
         return 'China Aerospace Science and Technology Corporation (CASC)';
       }
+      if (/^(?:KINETICA|LIJIAN)\b/i.test(name)) return 'CAS Space';
+      if (/^KUAIZHOU\b/i.test(name)) return 'ExPace';
+      if (/^(?:CERES|PALLAS)\b/i.test(name)) return 'Galactic Energy';
+      if (/^ZHUQUE\b/i.test(name)) return 'LandSpace';
+      if (/^GRAVITY\b/i.test(name)) return 'Orienspace Technology';
+      if (/^HYPERBOLA\b/i.test(name)) return 'i-Space';
+      if (/^(?:SMART\s+DRAGON|JIELONG)\b/i.test(name)) return 'China Rocket';
+      if (/^TIANLONG\b/i.test(name)) return 'Space Pioneer';
+      if (/^NEBULA\b/i.test(name)) return 'Deep Blue Aerospace';
       if (/^(?:ELECTRON|NEUTRON)\b/i.test(name)) return 'Rocket Lab';
       return '';
     }
