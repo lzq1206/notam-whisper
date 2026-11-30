@@ -27809,3 +27809,43 @@ AttributeError: module 'datetime' has no attribute 'UTC'
 2026-11-29T22:45:05.700835 -   HTTP 503
 2026-11-29T22:45:07.779308 -   HTTP 503
 2026-11-29T22:45:11.954325 -   HTTP 503
+2026-11-30T08:36:29.931374 - Fetching TXT: https://msi.nga.mil/api/publications/download?type=view&key=16694640/SFH00000/DailyMemIV.txt
+2026-11-30T08:36:32.319964 -   HTTP 503
+2026-11-30T08:36:34.472606 -   HTTP 503
+2026-11-30T08:36:38.559649 -   HTTP 503
+2026-11-30T08:36:43.565562 - Fetching TXT: https://msi.nga.mil/api/publications/download?type=view&key=16694640/SFH00000/DailyMemXII.txt
+2026-11-30T08:36:43.683983 -   HTTP 503
+2026-11-30T08:36:45.768535 -   HTTP 503
+2026-11-30T08:36:49.964001 -   HTTP 503
+2026-11-30T08:36:54.969950 - Fetching TXT: https://msi.nga.mil/api/publications/download?type=view&key=16694640/SFH00000/DailyMemLAN.txt
+2026-11-30T08:36:55.039583 -   HTTP 503
+2026-11-30T08:36:57.241082 -   HTTP 503
+2026-11-30T08:37:01.388801 -   HTTP 503
+2026-11-30T08:37:06.394750 - Fetching TXT: https://msi.nga.mil/api/publications/download?type=view&key=16694640/SFH00000/DailyMemPAC.txt
+2026-11-30T08:37:06.518674 -   HTTP 503
+2026-11-30T08:37:08.684842 -   HTTP 503
+2026-11-30T08:37:12.867351 -   HTTP 503
+2026-11-30T08:37:17.869929 - Fetching TXT: https://msi.nga.mil/api/publications/download?type=view&key=16694640/SFH00000/DailyMemARC.txt
+2026-11-30T08:37:17.982230 -   HTTP 503
+2026-11-30T08:37:20.076092 -   HTTP 503
+2026-11-30T08:37:24.188354 -   HTTP 503
+2026-11-30T08:37:29.194320 - Fetching HTML: https://msi.nga.mil/queryResults?publications/smaps?navArea=4&status=active&category=14&output=html
+2026-11-30T08:37:29.404445 -   HTTP 503
+2026-11-30T08:37:31.512447 -   HTTP 503
+2026-11-30T08:37:35.600307 -   HTTP 503
+2026-11-30T08:37:40.606011 - Fetching HTML: https://msi.nga.mil/queryResults?publications/smaps?navArea=C&status=active&category=14&output=html
+2026-11-30T08:37:40.686005 -   HTTP 503
+2026-11-30T08:37:42.873524 -   HTTP 503
+2026-11-30T08:37:47.024802 -   HTTP 503
+2026-11-30T08:37:52.030827 - Fetching HTML: https://msi.nga.mil/queryResults?publications/smaps?navArea=12&status=active&category=14&output=html
+2026-11-30T08:37:52.256617 -   HTTP 503
+2026-11-30T08:37:54.377324 -   HTTP 503
+2026-11-30T08:37:58.520048 -   HTTP 503
+2026-11-30T08:38:03.526014 - Fetching HTML: https://msi.nga.mil/queryResults?publications/smaps?navArea=P&status=active&category=14&output=html
+2026-11-30T08:38:03.665285 -   HTTP 503
+2026-11-30T08:38:06.777403 -   HTTP 503
+2026-11-30T08:38:10.940015 -   HTTP 503
+2026-11-30T08:38:15.945886 - Fetching HTML: https://msi.nga.mil/queryResults?publications/smaps?navArea=A&status=active&category=14&output=html
+2026-11-30T08:38:16.045522 -   HTTP 503
+2026-11-30T08:38:18.189717 -   HTTP 503
+2026-11-30T08:38:22.358351 -   HTTP 503
