@@ -1,5 +1,6 @@
 Launch Date and Time (UTC),Launch Site (Abbrv.),Latitude,Longitude,Launch Vehicle,Official Payload Name,Success,Launch Site (Full)
-2026 NOV 29 1547,CCSFS,28.56194122,-80.57735736,Falcon 9 Block 5,Cygnus CRS-2 NG-25 (S.S. James “Jim” A. Lovell),,"Space Launch Complex 40 / Cape Canaveral SFS, FL, USA"
+2026 NOV 30 0422,VSFB,34.632,-120.611,Falcon 9 Block 5,USSF-380,S,"Space Launch Complex 4E / Vandenberg SFB, CA, USA"
+2026 NOV 29 1547,CCSFS,28.56194122,-80.57735736,Falcon 9 Block 5,Cygnus CRS-2 NG-25 (S.S. James “Jim” A. Lovell),S,"Space Launch Complex 40 / Cape Canaveral SFS, FL, USA"
 2026 NOV 29 0353,TSLC,38.86913,111.57956,Long March 6C,4 satellites,S,"Launch Complex 16 CZ-6C Pad / Taiyuan Satellite Launch Center, People's Republic of China"
 2026 NOV 27 1305,TSLC,38.8583,111.5802,Long March 6A,Yaogan 50-04,S,"Launch Complex 9A / Taiyuan Satellite Launch Center, People's Republic of China"
 2026 NOV 27 0015,LC-1,-39.262833,177.864469,Electron,Night Owls Never Sleep (StriX Launch 14),S,"Rocket Lab Launch Complex 1B / Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand"
