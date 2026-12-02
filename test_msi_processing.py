@@ -96,4 +96,23 @@ assert len(merged_rows) == 2, f"Expected concatenated warnings to split into 2 r
 assert merged_rows[0]['notam_id'].startswith('HYDROLANT 237/26'), merged_rows[0]['notam_id']
 assert merged_rows[1]['notam_id'].startswith('NAVAREA IV 207/26'), merged_rows[1]['notam_id']
 
+# Cross-month THRU format (e.g. 28 NOV THRU 30 DEC)
+cross_month_sample = [
+    {
+        'msgID': 'HYDROARC 353/26',
+        'msgText': (
+            'BARENTS SEA. RUSSIA. 1. HAZARDOUS OPERATIONS, ROCKET LAUNCHING '
+            '0930Z TO 1100Z DAILY 28 NOV THRU 30 DEC IN AREA BOUND BY '
+            '74-14.06N 039-11.16E, 73-31.48N 044-22.53E. '
+            '2. CANCEL THIS MSG 301500Z DEC 26.'
+        ),
+        'category': 'SeaLagom',
+        'msgType': 'NavWarning'
+    }
+]
+cross_month_rows = process_msi_data(cross_month_sample)
+assert len(cross_month_rows) == 1
+assert cross_month_rows[0]['from_utc'].endswith('-11-28T00:00:00Z'), cross_month_rows[0]['from_utc']
+assert cross_month_rows[0]['to_utc'].endswith('-12-30T23:59:00Z'), cross_month_rows[0]['to_utc']
+
 print("test_msi_processing passed")

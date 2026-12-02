@@ -34,12 +34,26 @@ HTML_URLS = [
     'https://msi.nga.mil/queryResults?publications/smaps?navArea=A&status=active&category=14&output=html',
 ]
 
+# Fallback JSON Feed 1.1 endpoints (SeaLagom mirror of NGA navigational warnings)
+SEALAGOM_FEED_URLS = [
+    ('NAVAREA IV', 'https://www.sealagom.com/feeds/navarea/4.json'),
+    ('NAVAREA XII', 'https://www.sealagom.com/feeds/navarea/12.json'),
+    ('HYDROLANT', 'https://www.sealagom.com/feeds/coastal/14.json'),
+    ('HYDROPAC', 'https://www.sealagom.com/feeds/coastal/21.json'),
+    ('HYDROARC', 'https://www.sealagom.com/feeds/coastal/22.json'),
+]
+
+REQUEST_HEADERS = {
+    'User-Agent': 'notam-whisper/1.0 (+https://github.com/lzq1206/notam-whisper)'
+}
+
 MIN_BLOCK_LENGTH = 50  # minimum characters for a text block to be considered a valid warning record
 
 MONTHS_MAP = {
     'JAN':1,'FEB':2,'MAR':3,'APR':4,'MAY':5,'JUN':6,
     'JUL':7,'AUG':8,'SEP':9,'OCT':10,'NOV':11,'DEC':12
 }
+MONTHS_REV_MAP = {v: k for k, v in MONTHS_MAP.items()}
 
 CSV_HEADERS = ['country','id','notam_id','fir','from_utc','to_utc','lat','lon','radius_nm','qcode','raw','polygon']
 RAW_CSV_HEADERS = ['msgID','category','from_utc','to_utc','msgText']
@@ -201,6 +215,19 @@ def parse_msi_active_times(text):
                 found_dts.append(datetime.datetime(y1, m1_val, int(d1), 0, 0))
             except: pass
 
+    # 2a. Cross-month THRU format: DD MON THRU DD MON [YYYY]
+    for m2a in re.finditer(r'(\d{1,2})\s+([A-Z]{3})\s+THRU\s+(\d{1,2})\s+([A-Z]{3})(?:\s+(\d{2,4}))?', text, re.I):
+        d1, mon1, d2, mon2, yr = m2a.groups()
+        y_val = int(yr)+2000 if (yr and len(yr)==2) else (int(yr) if (yr and len(yr)==4) else datetime.datetime.utcnow().year)
+        m1_val = MONTHS_MAP.get(mon1.upper())
+        m2_val = MONTHS_MAP.get(mon2.upper())
+        if m1_val and m2_val:
+            try:
+                found_dts.append(datetime.datetime(y_val, m2_val, int(d2), 23, 59))
+                y1 = y_val - 1 if m1_val > m2_val else y_val
+                found_dts.append(datetime.datetime(y1, m1_val, int(d1), 0, 0))
+            except: pass
+
     # 2b. Time-Only DAILY format: HHMMZ TO HHMMZ DAILY DD THRU DD MON [YYYY]
     for m2b in re.finditer(r'(\d{4})Z\s+TO\s+(\d{4})Z\s+DAILY\s+(\d{1,2})\s+THRU\s+(\d{1,2})\s+([A-Z]{3})(?:\s+(\d{2,4}))?', text, re.I):
         t1, t2, d1, d2, mon, yr = m2b.groups()
@@ -262,12 +289,27 @@ class _TextExtractor(HTMLParser):
         return ''.join(self._parts)
 
 # --- Fetching ---
+def _format_nga_dtg(iso_str):
+    """Format an ISO-8601 timestamp into NGA DTG style (e.g. '291615Z NOV 26')."""
+    if not iso_str:
+        return ''
+    try:
+        dt = datetime.datetime.fromisoformat(iso_str.replace('Z', '+00:00'))
+        if dt.tzinfo is not None:
+            dt = dt.astimezone(datetime.timezone.utc).replace(tzinfo=None)
+        mon = MONTHS_REV_MAP.get(dt.month, '')
+        if not mon:
+            return ''
+        return f"{dt.day:02d}{dt.hour:02d}{dt.minute:02d}Z {mon} {dt.year % 100:02d}"
+    except Exception:
+        return ''
+
 def fetch_txt_url(url):
     """Fetch a plain-text Daily Memo URL and return warning records."""
     log_to_file(f"Fetching TXT: {url}")
     for attempt in range(1, MAX_RETRIES + 1):
         try:
-            resp = requests.get(url, timeout=30, verify=False)
+            resp = requests.get(url, headers=REQUEST_HEADERS, timeout=30, verify=False)
             if resp.status_code == 200:
                 blocks = re.split(r'\n\s*\n', resp.text)
                 res = []
@@ -295,7 +337,7 @@ def fetch_html_url(url):
     log_to_file(f"Fetching HTML: {url}")
     for attempt in range(1, MAX_RETRIES + 1):
         try:
-            resp = requests.get(url, timeout=30, verify=False)
+            resp = requests.get(url, headers=REQUEST_HEADERS, timeout=30, verify=False)
             if resp.status_code == 200:
                 extractor = _TextExtractor()
                 extractor.feed(resp.text)
@@ -321,6 +363,56 @@ def fetch_html_url(url):
             time.sleep(RETRY_BACKOFF ** attempt)
     return []
 
+def fetch_sealagom_feed(area_label, url):
+    """Fetch a SeaLagom JSON Feed 1.1 endpoint and return NGA-compatible warning records."""
+    log_to_file(f"Fetching SeaLagom fallback ({area_label}): {url}")
+    for attempt in range(1, MAX_RETRIES + 1):
+        try:
+            resp = requests.get(url, headers=REQUEST_HEADERS, timeout=30)
+            if resp.status_code == 200:
+                data = resp.json()
+                items = data.get('items', []) if isinstance(data, dict) else []
+                res = []
+                for item in items:
+                    if not isinstance(item, dict):
+                        continue
+                    body = (item.get('content_text') or '').strip()
+                    if not body and item.get('content_html'):
+                        extractor = _TextExtractor()
+                        extractor.feed(item.get('content_html', ''))
+                        body = extractor.get_text().strip()
+                    if not body:
+                        body = (item.get('summary') or '').strip()
+                    if len(body) <= MIN_BLOCK_LENGTH:
+                        continue
+
+                    title = re.sub(r'\s+', ' ', (item.get('title') or '').strip())
+                    dtg = _format_nga_dtg(item.get('date_published', ''))
+
+                    if WARNING_START_RE.match(body):
+                        msg_text = body
+                    else:
+                        header_parts = [p for p in (dtg, f"{title}." if title else '') if p]
+                        header = '  '.join(header_parts)
+                        msg_text = f"{header}\n{body}" if header else body
+
+                    msg_id = extract_warning_id(msg_text) or title or ''
+                    res.append({
+                        'msgID': msg_id,
+                        'msgText': msg_text,
+                        'category': 'SeaLagom',
+                        'msgType': 'NavWarning',
+                    })
+                log_to_file(f"  Got {len(res)} items from SeaLagom ({area_label})")
+                return res
+            else:
+                log_to_file(f"  HTTP {resp.status_code}")
+        except Exception as e:
+            log_to_file(f"  Request error: {e}")
+        if attempt < MAX_RETRIES:
+            time.sleep(RETRY_BACKOFF ** attempt)
+    return []
+
 def collect_msi_sources():
     all_smaps = []
     for url in TXT_URLS:
@@ -331,6 +423,12 @@ def collect_msi_sources():
         res = fetch_html_url(url)
         all_smaps.extend(res)
         time.sleep(INTER_REQUEST_DELAY)
+    if not all_smaps:
+        log_to_file("Primary NGA MSI sources returned 0 records; falling back to SeaLagom feeds.")
+        for area_label, url in SEALAGOM_FEED_URLS:
+            res = fetch_sealagom_feed(area_label, url)
+            all_smaps.extend(res)
+            time.sleep(1)
     return all_smaps
 
 def write_raw_csv(all_smaps, path='msi_raw.csv'):
@@ -482,8 +580,22 @@ def archive_weekly(csv_path, history_subdir='msi'):
         writer.writerows(merged)
     csv_to_kml(weekly_csv, weekly_csv.replace('.csv', '.kml'))
 
+def _csv_has_data_rows(csv_path):
+    if not os.path.exists(csv_path):
+        return False
+    try:
+        with open(csv_path, 'r', encoding='utf-8') as f:
+            reader = csv.reader(f)
+            next(reader, None)  # header
+            return next(reader, None) is not None
+    except Exception:
+        return False
+
 def main():
     all_smaps = collect_msi_sources()
+    if not all_smaps and _csv_has_data_rows('msi.csv'):
+        log_to_file("All MSI sources returned 0 records; preserving existing msi.csv and msi.kml.")
+        return
     write_raw_csv(all_smaps, 'msi_raw.csv')
     msi_rows = process_msi_data(all_smaps)
     with open('msi.csv', 'w', newline='', encoding='utf-8') as f:
@@ -491,7 +603,6 @@ def main():
         writer.writerow(CSV_HEADERS)
         for r in msi_rows:
             # r['coords'] is now a list of lists [[(lat,lon),...], [...]]
-            import json
             poly_json = json.dumps(r['coords'])
             writer.writerow(['Maritime', '', r['notam_id'], 'MSI', r.get('from_utc', ''), r.get('to_utc', ''), round(r['lat'], 6), round(r['lon'], 6), '', '', r['raw'], poly_json])
     csv_to_kml('msi.csv', 'msi.kml')
