@@ -28031,3 +28031,54 @@ AttributeError: module 'datetime' has no attribute 'UTC'
 2026-12-02T21:47:10.859271 -   Got 100 items from SeaLagom (HYDROPAC)
 2026-12-02T21:47:11.861222 - Fetching SeaLagom fallback (HYDROARC): https://www.sealagom.com/feeds/coastal/22.json
 2026-12-02T21:47:12.117671 -   Got 44 items from SeaLagom (HYDROARC)
+2026-12-04T01:10:25.896976 - Fetching TXT: https://msi.nga.mil/api/publications/download?type=view&key=16694640/SFH00000/DailyMemIV.txt
+2026-12-04T01:10:26.978151 -   HTTP 503
+2026-12-04T01:10:29.240369 -   HTTP 503
+2026-12-04T01:10:33.616153 -   HTTP 503
+2026-12-04T01:10:38.621955 - Fetching TXT: https://msi.nga.mil/api/publications/download?type=view&key=16694640/SFH00000/DailyMemXII.txt
+2026-12-04T01:10:38.737221 -   HTTP 503
+2026-12-04T01:10:41.034936 -   HTTP 503
+2026-12-04T01:10:45.207883 -   HTTP 503
+2026-12-04T01:10:50.213523 - Fetching TXT: https://msi.nga.mil/api/publications/download?type=view&key=16694640/SFH00000/DailyMemLAN.txt
+2026-12-04T01:10:50.625813 -   HTTP 503
+2026-12-04T01:10:52.842034 -   HTTP 503
+2026-12-04T01:10:57.088810 -   HTTP 503
+2026-12-04T01:11:02.094071 - Fetching TXT: https://msi.nga.mil/api/publications/download?type=view&key=16694640/SFH00000/DailyMemPAC.txt
+2026-12-04T01:11:02.391403 -   HTTP 503
+2026-12-04T01:11:04.622832 -   HTTP 503
+2026-12-04T01:11:08.967157 -   HTTP 503
+2026-12-04T01:11:13.971172 - Fetching TXT: https://msi.nga.mil/api/publications/download?type=view&key=16694640/SFH00000/DailyMemARC.txt
+2026-12-04T01:11:14.210412 -   HTTP 503
+2026-12-04T01:11:16.401970 -   HTTP 503
+2026-12-04T01:11:20.537678 -   HTTP 503
+2026-12-04T01:11:25.543519 - Fetching HTML: https://msi.nga.mil/queryResults?publications/smaps?navArea=4&status=active&category=14&output=html
+2026-12-04T01:11:25.662506 -   HTTP 503
+2026-12-04T01:11:27.795889 -   HTTP 503
+2026-12-04T01:11:32.203690 -   HTTP 503
+2026-12-04T01:11:37.209400 - Fetching HTML: https://msi.nga.mil/queryResults?publications/smaps?navArea=C&status=active&category=14&output=html
+2026-12-04T01:11:38.488671 -   HTTP 503
+2026-12-04T01:11:42.766923 -   HTTP 503
+2026-12-04T01:11:47.146132 -   HTTP 503
+2026-12-04T01:11:52.151988 - Fetching HTML: https://msi.nga.mil/queryResults?publications/smaps?navArea=12&status=active&category=14&output=html
+2026-12-04T01:11:52.663854 -   HTTP 503
+2026-12-04T01:11:54.906861 -   HTTP 503
+2026-12-04T01:11:59.264760 -   HTTP 503
+2026-12-04T01:12:04.270505 - Fetching HTML: https://msi.nga.mil/queryResults?publications/smaps?navArea=P&status=active&category=14&output=html
+2026-12-04T01:12:04.547481 -   HTTP 503
+2026-12-04T01:12:06.954452 -   HTTP 503
+2026-12-04T01:12:13.228320 -   HTTP 503
+2026-12-04T01:12:18.233655 - Fetching HTML: https://msi.nga.mil/queryResults?publications/smaps?navArea=A&status=active&category=14&output=html
+2026-12-04T01:12:18.459489 -   HTTP 503
+2026-12-04T01:12:22.072248 -   HTTP 503
+2026-12-04T01:12:26.251550 -   HTTP 503
+2026-12-04T01:12:31.257254 - Primary NGA MSI sources returned 0 records; falling back to SeaLagom feeds.
+2026-12-04T01:12:31.257336 - Fetching SeaLagom fallback (NAVAREA IV): https://www.sealagom.com/feeds/navarea/4.json
+2026-12-04T01:12:31.879800 -   Got 99 items from SeaLagom (NAVAREA IV)
+2026-12-04T01:12:32.881714 - Fetching SeaLagom fallback (NAVAREA XII): https://www.sealagom.com/feeds/navarea/12.json
+2026-12-04T01:12:33.225031 -   Got 25 items from SeaLagom (NAVAREA XII)
+2026-12-04T01:12:34.226664 - Fetching SeaLagom fallback (HYDROLANT): https://www.sealagom.com/feeds/coastal/14.json
+2026-12-04T01:12:34.834968 -   Got 94 items from SeaLagom (HYDROLANT)
+2026-12-04T01:12:35.836797 - Fetching SeaLagom fallback (HYDROPAC): https://www.sealagom.com/feeds/coastal/21.json
+2026-12-04T01:12:36.038681 -   Got 100 items from SeaLagom (HYDROPAC)
+2026-12-04T01:12:37.040472 - Fetching SeaLagom fallback (HYDROARC): https://www.sealagom.com/feeds/coastal/22.json
+2026-12-04T01:12:37.246286 -   Got 47 items from SeaLagom (HYDROARC)

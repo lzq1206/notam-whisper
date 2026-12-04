@@ -3,6 +3,26 @@
   <Document>
     <name>Maritime Warnings</name>
     <Placemark>
+      <name>NAVAREA IV 1172/26</name>
+      <description>030716Z DEC 26  NAVAREA IV 1172/26.  NORTH ATLANTIC.  VIRGINIA.  1. HAZARDOUS OPERATIONS, ROCKET LAUNCHING     081800Z TO 082215Z DEC, ALTERNATE     1800Z TO 2215Z DAILY 09 AND 10 DEC     IN AREAS BOUND BY:     A. 37-50.00N 075-29.00W, 37-53.00N 075-25.00W,        37-53.00N 075-23.00W, 37-50.00N 075-06.00W,        37-44.00N 075-05.00W, 37-38.00N 075-10.00W,        37-35.00N 075-17.00W, 37-46.00N 075-30.00W.     B. 37-27.00N 075-01.00W, 37-41.00N 074-53.00W,        37-47.00N 074-38.00W, 37-42.00N</description>
+      <MultiGeometry>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>-75.483333,37.833333,0 -75.416667,37.883333,0 -75.383333,37.883333,0 -75.1,37.833333,0 -75.083333,37.733333,0 -75.166667,37.633333,0 -75.283333,37.583333,0 -75.5,37.766667,0 -75.483333,37.833333,0</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>-75.016667,37.45,0 -74.883333,37.683333,0 -74.633333,37.783333,0 -74.416667,37.7,0 -74.416667,37.483333,0 -74.583333,37.266667,0 -74.816667,37.15,0 -75.0,37.25,0 -75.016667,37.45,0</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </MultiGeometry>
+    </Placemark>
+    <Placemark>
       <name>NAVAREA IV 1161/26</name>
       <description>290445Z NOV 26  NAVAREA IV 1161/26.  NORTH ATLANTIC.  FLORIDA.  1. HAZARDOUS OPERATIONS, ROCKET LAUNCHING     041245Z TO 041417Z DEC, ALTERNATE     1245Z TO 1417Z DAILY 05 THRU 10 DEC     IN AREAS BOUND BY:     A. 29-06.00N 080-08.00W, 29-00.00N 080-00.00W,        28-33.00N 080-21.00W, 28-30.25N 080-32.92W,        28-37.50N 080-36.52W.     B. 32-58.00N 077-06.00W, 33-08.00N 076-27.00W,        32-48.00N 075-51.00W, 32-21.00N 076-03.00W,        31-00.00N 078-03.00W, 31-18.00N 078-21.00W.  2. CANCE</description>
       <MultiGeometry>
@@ -108,6 +128,17 @@
       </MultiGeometry>
     </Placemark>
     <Placemark>
+      <name>HYDROPAC 3578/26</name>
+      <description>021239Z DEC 26  HYDROPAC 3578/26.  NORTH PACIFIC.  1. HAZARDOUS OPERATIONS, ROCKET LAUNCHING     062100Z TO 070800Z DEC, ALTERNATE     2100Z TO 0800Z DAILY 07 THRU 10 DEC     IN AREA WITHIN 25 MILES OF 31-14.23N 144-26.80E.  2. CANCEL THIS MSG 110900Z DEC 26.</description>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>144.446667,31.237167,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
       <name>HYDROPAC 3544/26</name>
       <description>292014Z NOV 26  HYDROPAC 3544/26.  GREAT AUSTRALIAN BIGHT.  AUSTRALIA.  1. HAZARDOUS OPERATIONS, SPACE DEBRIS     1150Z TO 1720Z DAILY 04 THRU 11 DEC     IN AREA BOUND BY     32-01.64S 132-15.12E, 32-36.62S 131-29.95E,     32-25.77S 131-14.20E, 31-43.81S 131-51.58E.  2. CANCEL THIS MSG 111820Z DEC 26.</description>
       <Polygon>
@@ -161,6 +192,26 @@
           </LinearRing>
         </outerBoundaryIs>
       </Polygon>
+    </Placemark>
+    <Placemark>
+      <name>HYDROARC 362/26</name>
+      <description>021814Z DEC 26  HYDROARC 362/26.  BARENTS SEA.  RUSSIA.  1. HAZARDOUS OPERATIONS, ROCKET LAUNCHING     022100Z TO 072100Z DEC IN AREAS BOUND BY:     A. 70-13.00N 045-43.00E, 70-02.00N 047-12.00E,        68-49.00N 045-50.00E, 69-00.00N 044-27.00E.     B. 77-52.00N 061-55.00E, 77-37.00N 063-39.00E,        76-39.00N 060-30.00E, 76-56.00N 058-52.00E.  2. CANCEL THIS MSG 072200Z DEC 26.</description>
+      <MultiGeometry>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>45.716667,70.216667,0 47.2,70.033333,0 45.833333,68.816667,0 44.45,69.0,0 45.716667,70.216667,0</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>61.916667,77.866667,0 63.65,77.616667,0 60.5,76.65,0 58.866667,76.933333,0 61.916667,77.866667,0</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </MultiGeometry>
     </Placemark>
     <Placemark>
       <name>HYDROARC 353/26</name>
