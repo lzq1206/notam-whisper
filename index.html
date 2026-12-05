@@ -2270,6 +2270,10 @@
         return /SPACE\s+DEBRIS\s+RETURN/.test(raw) &&
           /(?:\bCAAC\b|CIVIL\s+AVIATION\s+ADMINISTRATION\s+OF\s+CHINA|CONDUCTED\s+BY\s+CHINA|CHINA\s+AEROSPACE)/.test(raw);
       }
+      if (qcode === 'QAFXX' || qcode === 'QXXXX') {
+        return /(?:AEROSPACE\s+(?:FLIGHT|FLT)\s+(?:ACTIVITY|ACTIVITIES|ACT)|UNBURNED\s+DEBRIS|SPACE\s+DEBRIS)/.test(raw) &&
+          /(?:\bCAAC\b|CIVIL\s+AVIATION\s+ADMINISTRATION\s+OF\s+CHINA|(?:CONDUCTED\s+BY|BY|FM|FROM)\s+CHINA\b|CHINA\s+AEROSPACE|CHINESE\s+AEROSPACE)/.test(raw);
+      }
       return false;
     }
 
@@ -2309,7 +2313,14 @@
         return warningChinaDebrisWindowMatchesLaunch(row, launch) &&
           warningRectangleGeometryPointsToLaunch(row, launch);
       }
-      if (qcode !== 'QRDCA') return false;
+      const raw = String(row.raw || '').toUpperCase();
+      const hasExplicitChinaAttribution =
+        /(?:\bCAAC\b|CIVIL\s+AVIATION\s+ADMINISTRATION\s+OF\s+CHINA|(?:CONDUCTED\s+BY|BY|FM|FROM)\s+CHINA\b|CHINA\s+AEROSPACE|CHINESE\s+AEROSPACE)/.test(raw);
+      const isAerospaceActivityRect =
+        ['QXXXX', 'QRTCA', 'QAFXX', 'QWMLW', 'QRALW'].includes(qcode) &&
+        /(?:AEROSPACE\s+(?:FLIGHT|FLT)\s+(?:ACTIVITY|ACTIVITIES|ACT)|ROCKET\s+LAUNCH(?:ING)?|SPACE\s+DEBRIS|UNBURNED\s+DEBRIS)/.test(raw) &&
+        (!hasExplicitChinaAttribution || isChineseLaunch(launch));
+      if (qcode !== 'QRDCA' && !isAerospaceActivityRect) return false;
       const fromTs = Date.parse(row.from_utc);
       const toTs = Date.parse(row.to_utc);
       const startTs = Number(launch.windowStartTs);
@@ -2322,6 +2333,7 @@
           toTs < endTs - 2 * minute || toTs > endTs + 15 * minute) return false;
       const overlap = Math.min(toTs, endTs) - Math.max(fromTs, startTs);
       if (overlap < Math.min(toTs - fromTs, endTs - startTs) * 0.75) return false;
+      if (!warningScheduleAllowsLaunch(row, launch)) return false;
 
       return warningRectangleGeometryPointsToLaunch(row, launch);
     }
@@ -2333,6 +2345,7 @@
       // individual single-zone rule.
       if (isMsiOrMaritime(row)) return false;
       const qcode = String(row.qcode || '').toUpperCase();
+      const raw = String(row.raw || '').toUpperCase();
       const launchText = launch?.vehicle
         ? String(launch.vehicle).toUpperCase()
         : [launch?.mission, launch?.name].filter(Boolean).join(' ').toUpperCase();
@@ -2340,11 +2353,17 @@
       const isChineseLongMarchProvider = /LONG\s+MARCH/.test(launchText) &&
         /(?:CHINA\s+AEROSPACE|CASC)/.test(provider);
       const isChinaDebris = isChinaAerospaceDebrisNotice(row, launch);
+      const hasExplicitChinaAttribution =
+        /(?:\bCAAC\b|CIVIL\s+AVIATION\s+ADMINISTRATION\s+OF\s+CHINA|(?:CONDUCTED\s+BY|BY|FM|FROM)\s+CHINA\b|CHINA\s+AEROSPACE|CHINESE\s+AEROSPACE)/.test(raw);
+      const isAerospaceActivityRect =
+        ['QXXXX', 'QRTCA', 'QAFXX', 'QWMLW', 'QRALW'].includes(qcode) &&
+        /(?:AEROSPACE\s+(?:FLIGHT|FLT)\s+(?:ACTIVITY|ACTIVITIES|ACT)|ROCKET\s+LAUNCH(?:ING)?|SPACE\s+DEBRIS|UNBURNED\s+DEBRIS)/.test(raw) &&
+        (!hasExplicitChinaAttribution || isChineseLaunch(launch));
       // A Chinese Long March QRDCA is allowed to use the maneuver-aware
       // near-square branch: A5624/26 is nearly square, so it has no unique
       // “long edge” even though one axis aligns with the downrange bearing.
       const isFlexibleLongRange = isChineseLongMarchProvider && qcode === 'QRDCA';
-      if (qcode !== 'QRDCA' && !isChinaDebris) return false;
+      if (qcode !== 'QRDCA' && !isChinaDebris && !isAerospaceActivityRect) return false;
 
       let corners;
       try { corners = JSON.parse(row.polygon || ''); } catch (error) { return false; }
@@ -2459,7 +2478,7 @@
       const longLength = Math.max(pairA, pairB);
       const shortLength = Math.min(pairA, pairB);
       const minimumAspectRatio = isFlexibleLongRange ? 1 : 1.5;
-      const maximumLongLength = isChinaDebris ? 1500 : 150;
+      const maximumLongLength = isChinaDebris ? 1500 : (isAerospaceActivityRect ? 500 : 150);
       if (longLength / shortLength < minimumAspectRatio || longLength > maximumLongLength || shortLength > 100 ||
           Math.max(lengths[0], lengths[2]) / Math.min(lengths[0], lengths[2]) > 1.3 ||
           Math.max(lengths[1], lengths[3]) / Math.min(lengths[1], lengths[3]) > 1.3) return false;
@@ -2470,7 +2489,8 @@
       if (isChinaDebris) {
         if (centerDistanceKm < 300 || centerDistanceKm > 16000) return false;
       } else {
-        if (centerDistanceKm <= longLength / 2 || centerDistanceKm > 3000) return false;
+        const maxCenterDistanceKm = isAerospaceActivityRect ? 5000 : 3000;
+        if (centerDistanceKm <= longLength / 2 || centerDistanceKm > maxCenterDistanceKm) return false;
       }
 
       const arrivalCourse = (initialBearing(center, pad) + 180) % 360;

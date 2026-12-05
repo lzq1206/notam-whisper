@@ -274,4 +274,101 @@ if (warningRectanglePointsToLaunch(a1516, { ...kuaizhou11, vehicle: 'Falcon 9', 
   throw new Error('A1516/26 must not match a non-Chinese launch');
 }
 
+const a6358 = {
+  country: 'CHINA',
+  notam_id: 'A6358/26',
+  qcode: 'QRDCA',
+  from_utc: '2026-12-09T23:19:00Z',
+  to_utc: '2026-12-09T23:41:00Z',
+  lat: '39.183333',
+  lon: '107.333333',
+  polygon: JSON.stringify([
+    [39.35, 107.183333], [39.216667, 107.6],
+    [39.033333, 107.483333], [39.166667, 107.066667],
+  ]),
+  raw: 'A6358/26 NOTAMN Q)ZLHW/QRDCA/IV/BO/W/000/999/3911N10720E015 A)ZLHW B)2612092319 C)2612092341 E) A TEMPORARY DANGER AREA ESTABLISHED.',
+};
+const a6359 = {
+  country: 'CHINA',
+  notam_id: 'A6359/26',
+  qcode: 'QRDCA',
+  from_utc: '2026-12-09T23:20:00Z',
+  to_utc: '2026-12-09T23:45:00Z',
+  lat: '38.595833',
+  lon: '109.458333',
+  polygon: JSON.stringify([
+    [38.85, 109.2], [38.65, 109.85],
+    [38.366667, 109.716667], [38.566667, 109.066667],
+  ]),
+  raw: 'A6359/26 NOTAMN Q)ZLHW/QRDCA/IV/BO/W/000/999/3836N10928E022 A)ZLHW B)2612092320 C)2612092345 E) A TEMPORARY DANGER AREA ESTABLISHED.',
+};
+const p6153 = {
+  country: 'JAPAN',
+  notam_id: 'P6153/26',
+  qcode: 'QXXXX',
+  from_utc: '2026-12-09T23:21:00Z',
+  to_utc: '2026-12-09T23:48:00Z',
+  lat: '30.1',
+  lon: '126.25',
+  polygon: JSON.stringify([
+    [30.583333, 125.983333], [30.066667, 126.866667],
+    [29.616667, 126.516667], [30.133333, 125.633333],
+  ]),
+  raw: 'P6153/26 NOTAMN Q)RJJJ/QXXXX/IV/NBO/E/000/999/3006N12615E033 A)RJJJ B)2612092321 C)2612092348 E)DUE TO AN AEROSPACE FLIGHT ACTIVITY, THE FLIGHT SAFETY OF THE AIRCRAFT IN FOLLOWING AREA MAY BE AFFECTED ON DEC 09 2026.',
+};
+const longMarch4b = {
+  mission: 'Long March 4B | Unknown Payload',
+  vehicle: 'Long March 4B',
+  providerName: 'China Aerospace Science and Technology Corporation',
+  ts: Date.parse('2026-12-09T23:25:00Z'),
+  windowStartTs: Date.parse('2026-12-09T23:19:00Z'),
+  windowEndTs: Date.parse('2026-12-09T23:41:00Z'),
+  lat: 40.960482,
+  lon: 100.298059,
+};
+if (!warningRectanglePointsToLaunch(p6153, longMarch4b)) {
+  throw new Error('P6153/26 (RJJJ QXXXX aerospace flight activity) should match Long March 4B');
+}
+const lm4bRelated = relatedWarningRowsForLaunch(longMarch4b, [a6358, a6359, p6153]).map(row => row.notam_id);
+if (lm4bRelated.length !== 3 || !lm4bRelated.includes('P6153/26')) {
+  throw new Error(`Expected A6358/26, A6359/26 and P6153/26 for Long March 4B, got ${JSON.stringify(lm4bRelated)}`);
+}
+if (warningRectanglePointsToLaunch(p6153, { ...longMarch4b, lat: 28.562, lon: -80.577 })) {
+  throw new Error('P6153/26 must not match an unrelated launch site');
+}
+if (warningRectanglePointsToLaunch({ ...p6153, raw: 'P6153/26 NOTAMN Q)RJJJ/QXXXX/IV/NBO/E/000/999/3006N12615E033 A)RJJJ B)2612092321 C)2612092348 E)GENERAL AIRSPACE CLOSURE.' }, longMarch4b)) {
+  throw new Error('Non-aerospace QXXXX notice must not match via aerospace-activity rectangle gate');
+}
+
+const a4747 = {
+  country: 'VIETNAM',
+  notam_id: 'A4747/26',
+  qcode: 'QAFXX',
+  from_utc: '2026-12-11T02:00:00Z',
+  to_utc: '2026-12-15T06:00:00Z',
+  lat: '14.83',
+  lon: '110.46',
+  polygon: JSON.stringify([
+    [14.366667, 110.716667], [14.383333, 110.166667],
+    [15.3, 110.2], [15.266667, 110.75],
+  ]),
+  raw: 'A4747/26 NOTAMN Q) VVHM/QAFXX/IV/NBO/E/000/999/1450N11028E031 A) VVHM B) 2612110200 C) 2612150600 D) DAILY 0200-0600 E) DUE TO AEROSPACE FLIGHT ACTIVITY FM CHINA, THE FLIGHT SAFETY OF THE ACFT IN THE FLW AREA MAY BE AFFECTED.',
+};
+const wenchangDec12 = {
+  mission: 'Long March 8A | Unknown Payload',
+  vehicle: 'Long March 8A',
+  providerName: 'China Aerospace Science and Technology Corporation',
+  ts: Date.parse('2026-12-12T03:00:00Z'),
+  windowStartTs: Date.parse('2026-12-12T02:50:00Z'),
+  windowEndTs: Date.parse('2026-12-12T03:30:00Z'),
+  lat: 19.614492,
+  lon: 110.951133,
+};
+if (!warningRectanglePointsToLaunch(a4747, wenchangDec12)) {
+  throw new Error('A4747/26 (VVHM QAFXX aerospace activity FM CHINA) should match a south-bound Wenchang Chinese launch');
+}
+if (warningRectanglePointsToLaunch(a4747, { ...wenchangDec12, vehicle: 'Falcon 9', providerName: 'SpaceX' })) {
+  throw new Error('A4747/26 explicitly attributed FM CHINA must not match a non-Chinese launch');
+}
+
 console.log('test_index_china_fall_area_matching.js passed');
