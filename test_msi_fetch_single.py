@@ -195,6 +195,46 @@ def test_main_preserves_existing_csv_on_total_failure():
         os.chdir(old_cwd)
 
 
+def test_fetch_uscg_notmar_supplement_parses_multi_area_and_filters_standing_zones():
+    payload = {
+        "USCG_NOTMAR_DATA": {
+            "CODE": ["NOTMAR 59719", "NOTMAR 40014", "NOTMAR 59348"],
+            "TIME": [
+                "03 DEC 00:00 2026 UNTIL 17 DEC 23:59 2026",
+                "26 MAR 00:00 2026 UNTIL 31 DEC 23:59 2027",
+                "01 DEC 00:00 2026 UNTIL 15 DEC 23:59 2026",
+            ],
+            "GEOMETRY": ["", "", "POINT|C=N452347W1243332"],
+            "RAWMESSAGE": [
+                (
+                    "USCG NOTMAR 59719\nA) USCG\nE) Hazardous operations will be conducted for Space X, NROL-53 Launch operations.\n"
+                    "Hazard Area A:\n"
+                    "34.46666667N, -120.46666667W\n33.55N, -121.06666667W\n31.3N, -123.6W\n"
+                    "101350Z DEC TO 101534Z DEC 2026---- (PRIMARY)\n"
+                    "Hazard Area B:\n"
+                    "31.65N, -123.98333333W\n31.05N, -123.45W\n30.63333333N, -123.93333333W\n"
+                    "161351Z DEC TO 161554Z DEC 2026---- (BACKUP DAY)\n"
+                ),
+                "USCG NOTMAR 40014\nA) USCG\nE) Space Force standing security zone 33 CFR 334.525.",
+                "USCG NOTMAR 59348\nA) USCG\nE) Tillamook UAS Test Range unmanned aircraft operations.",
+            ],
+        }
+    }
+
+    def stub_get(*args, **kwargs):
+        return JsonStubResponse(payload, 200)
+
+    rows = run_with_stub(stub_get, fetch_msi.fetch_uscg_notmar_supplement)
+    assert len(rows) == 1, f"Expected 1 active space USCG NOTMAR (standing + UAS filtered out), got {len(rows)}"
+    assert rows[0]['msgID'] == 'USCG NOTMAR 59719'
+    assert len(rows[0]['coords']) == 2, f"Expected 2 Hazard Area rings, got {len(rows[0]['coords'])}"
+    processed = fetch_msi.process_msi_data(rows)
+    assert len(processed) == 1
+    assert processed[0]['notam_id'] == 'USCG NOTMAR 59719'
+    assert processed[0]['from_utc'] == '2026-12-10T13:50:00Z'
+    assert processed[0]['to_utc'] == '2026-12-16T15:54:00Z'
+
+
 test_fetch_txt_url_parses_blocks()
 test_fetch_txt_url_handles_http_error()
 test_fetch_html_url_extracts_text()
@@ -203,4 +243,5 @@ test_fetch_html_url_handles_http_error()
 test_fetch_sealagom_feed_parses_json_feed()
 test_collect_msi_sources_falls_back_to_sealagom_on_nga_outage()
 test_main_preserves_existing_csv_on_total_failure()
+test_fetch_uscg_notmar_supplement_parses_multi_area_and_filters_standing_zones()
 print("test_msi_fetch_single passed")

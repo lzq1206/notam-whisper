@@ -43,6 +43,10 @@ SEALAGOM_FEED_URLS = [
     ('HYDROARC', 'https://www.sealagom.com/feeds/coastal/22.json'),
 ]
 
+# Supplemental USCG Local Notice to Mariners (space launch / reentry hazard polygons)
+USCG_NOTMAR_SUPPLEMENT_URL = 'https://raw.githubusercontent.com/Joey0609/notams/main/data_dict.json'
+USCG_MAX_VALIDITY_DAYS = 45
+
 REQUEST_HEADERS = {
     'User-Agent': 'notam-whisper/1.0 (+https://github.com/lzq1206/notam-whisper)'
 }
@@ -413,6 +417,236 @@ def fetch_sealagom_feed(area_label, url):
             time.sleep(RETRY_BACKOFF ** attempt)
     return []
 
+def _parse_uscg_coords_multi(raw_text, geom_str=''):
+    """Parse multi-area polygons from USCG NOTMAR text (decimal, DMS, DM) or PATH geometry."""
+    def _clean_ring(ring):
+        cleaned = []
+        for pt in ring:
+            if not cleaned or cleaned[-1] != pt:
+                cleaned.append(pt)
+        if len(cleaned) > 1 and cleaned[0] == cleaned[-1]:
+            cleaned.pop()
+        return cleaned
+
+    def _parse_section(sec):
+        # 1. Decimal degrees: 32.08333333N, -119.13333333W or 36.23333333N, -123.5833333
+        dec_pts = []
+        for m in re.finditer(
+            r'(-?\d{1,2}(?:\.\d+)?)\s*([NS])[\s,;]+(-?\d{1,3}(?:\.\d+)?)\s*([EW])?',
+            sec,
+            re.I,
+        ):
+            lat_v, lat_h, lon_v, lon_h = m.groups()
+            lat = abs(float(lat_v))
+            if lat_h.upper() == 'S':
+                lat = -lat
+            lon_num = float(lon_v)
+            if lon_h:
+                lon = abs(lon_num)
+                if lon_h.upper() == 'W':
+                    lon = -lon
+            else:
+                lon = lon_num
+            if -90 <= lat <= 90 and -180 <= lon <= 180:
+                dec_pts.append((round(lat, 6), round(lon, 6)))
+        if len(dec_pts) >= 3:
+            return _clean_ring(dec_pts)
+
+        # 2. DMS: 37-53-11.400N/075-23-21.480W
+        dms_pts = []
+        for m in re.finditer(
+            r'(\d{1,2})-(\d{2})-(\d{2}(?:\.\d+)?)\s*([NS])[\s,/;]+(\d{1,3})-(\d{2})-(\d{2}(?:\.\d+)?)\s*([EW])',
+            sec,
+            re.I,
+        ):
+            ld, lm, ls, lh, od, om, os_, oh = m.groups()
+            lat = float(ld) + float(lm) / 60.0 + float(ls) / 3600.0
+            if lh.upper() == 'S':
+                lat = -lat
+            lon = float(od) + float(om) / 60.0 + float(os_) / 3600.0
+            if oh.upper() == 'W':
+                lon = -lon
+            dms_pts.append((round(lat, 6), round(lon, 6)))
+        if len(dms_pts) >= 3:
+            return _clean_ring(dms_pts)
+
+        # 3. DM: 09-09N 153-46E or 09-09.50N 153-46.20E
+        dm_pts = []
+        for m in re.finditer(
+            r'(\d{1,2})-(\d{2}(?:\.\d+)?)\s*([NS])[\s,/;]+(\d{1,3})-(\d{2}(?:\.\d+)?)\s*([EW])',
+            sec,
+            re.I,
+        ):
+            ld, lm, lh, od, om, oh = m.groups()
+            lat = float(ld) + float(lm) / 60.0
+            if lh.upper() == 'S':
+                lat = -lat
+            lon = float(od) + float(om) / 60.0
+            if oh.upper() == 'W':
+                lon = -lon
+            dm_pts.append((round(lat, 6), round(lon, 6)))
+        if len(dm_pts) >= 3:
+            return _clean_ring(dm_pts)
+        return []
+
+    rings = []
+    if raw_text:
+        sections = re.split(r'(?=Hazard\s+Area\b)', raw_text, flags=re.I)
+        for sec in sections:
+            ring = _parse_section(sec)
+            if ring:
+                rings.append(ring)
+
+    if not rings and geom_str:
+        # Fallback: PATH|M=N344000W1203800|L=N343600W1203900|...|Z
+        path_pts = []
+        for m in re.finditer(
+            r'([NS])(\d{2})(\d{2})(\d{2})([EW])(\d{3})(\d{2})(\d{2})',
+            geom_str,
+        ):
+            lh, ld, lm, ls, oh, od, om, os_ = m.groups()
+            lat = float(ld) + float(lm) / 60.0 + float(ls) / 3600.0
+            if lh == 'S':
+                lat = -lat
+            lon = float(od) + float(om) / 60.0 + float(os_) / 3600.0
+            if oh == 'W':
+                lon = -lon
+            path_pts.append((round(lat, 6), round(lon, 6)))
+        cleaned = _clean_ring(path_pts)
+        if len(cleaned) >= 3:
+            rings.append(cleaned)
+    return rings
+
+def _parse_uscg_times(raw_text, time_str=''):
+    """Extract (from_dt, to_dt) UTC from USCG NOTMAR raw text or TIME metadata."""
+    found = []
+    if raw_text:
+        # Explicit launch windows: 022030Z DEC TO 022353Z DEC 2026
+        for m in re.finditer(
+            r'(\d{2})(\d{4})Z\s+([A-Z]{3})\s+TO\s+(\d{2})(\d{4})Z\s+([A-Z]{3})\s+(\d{4})',
+            raw_text,
+            re.I,
+        ):
+            d1, t1, mon1, d2, t2, mon2, yr = m.groups()
+            m1, m2, y2 = MONTHS_MAP.get(mon1.upper()), MONTHS_MAP.get(mon2.upper()), int(yr)
+            if m1 and m2:
+                try:
+                    y1 = y2 - 1 if m1 > m2 else y2
+                    found.append(datetime.datetime(y1, m1, int(d1), int(t1[:2]), int(t1[2:4])))
+                    found.append(datetime.datetime(y2, m2, int(d2), int(t2[:2]), int(t2[2:4])))
+                except Exception:
+                    pass
+
+        # Full month names: December 16, 2026 to December 17, 2026
+        full_months = {
+            'JANUARY': 1, 'FEBRUARY': 2, 'MARCH': 3, 'APRIL': 4, 'MAY': 5, 'JUNE': 6,
+            'JULY': 7, 'AUGUST': 8, 'SEPTEMBER': 9, 'OCTOBER': 10, 'NOVEMBER': 11, 'DECEMBER': 12,
+        }
+        if not found:
+            m_full = re.search(
+                r'([A-Z]+)\s+(\d{1,2}),?\s+(\d{4})\s+to\s+([A-Z]+)\s+(\d{1,2}),?\s+(\d{4})',
+                raw_text,
+                re.I,
+            )
+            if m_full:
+                mon1, d1, y1, mon2, d2, y2 = m_full.groups()
+                m1, m2 = full_months.get(mon1.upper()), full_months.get(mon2.upper())
+                if m1 and m2:
+                    try:
+                        found.append(datetime.datetime(int(y1), m1, int(d1), 0, 0))
+                        found.append(datetime.datetime(int(y2), m2, int(d2), 23, 59))
+                    except Exception:
+                        pass
+
+    if not found and time_str:
+        # Format: 08 DEC 00:00 2026 UNTIL 11 DEC 23:59 2026
+        m_t = re.search(
+            r'(\d{1,2})\s+([A-Z]{3})\s+(\d{2}):(\d{2})\s+(\d{4})\s+UNTIL\s+(\d{1,2})\s+([A-Z]{3})\s+(\d{2}):(\d{2})\s+(\d{4})',
+            time_str,
+            re.I,
+        )
+        if m_t:
+            d1, mon1, h1, mi1, y1, d2, mon2, h2, mi2, y2 = m_t.groups()
+            m1, m2 = MONTHS_MAP.get(mon1.upper()), MONTHS_MAP.get(mon2.upper())
+            if m1 and m2:
+                try:
+                    found.append(datetime.datetime(int(y1), m1, int(d1), int(h1), int(mi1)))
+                    found.append(datetime.datetime(int(y2), m2, int(d2), int(h2), int(mi2)))
+                except Exception:
+                    pass
+
+    if not found:
+        return None, None
+    return min(found), max(found)
+
+def fetch_uscg_notmar_supplement():
+    """Fetch active USCG space-launch / reentry NOTMAR polygons from the global supplement."""
+    log_to_file(f"Fetching USCG NOTMAR supplement: {USCG_NOTMAR_SUPPLEMENT_URL}")
+    try:
+        resp = requests.get(USCG_NOTMAR_SUPPLEMENT_URL, headers=REQUEST_HEADERS, timeout=30)
+        if resp.status_code != 200:
+            log_to_file(f"  USCG supplement HTTP {resp.status_code}")
+            return []
+        data = resp.json()
+    except Exception as e:
+        log_to_file(f"  USCG supplement error: {e}")
+        return []
+
+    uscg = data.get('USCG_NOTMAR_DATA') if isinstance(data, dict) else None
+    if not isinstance(uscg, dict):
+        return []
+
+    codes = uscg.get('CODE') or []
+    raws = uscg.get('RAWMESSAGE') or []
+    times = uscg.get('TIME') or []
+    geoms = uscg.get('GEOMETRY') or []
+    now_utc = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
+    res = []
+
+    for idx, code in enumerate(codes):
+        raw = str(raws[idx] if idx < len(raws) else '').strip()
+        time_str = str(times[idx] if idx < len(times) else '').strip()
+        geom_str = str(geoms[idx] if idx < len(geoms) else '').strip()
+        if not raw:
+            continue
+        upper = raw.upper()
+        has_space_kw = any(k in upper for k in (
+            'SPACE', 'ROCKET', 'STARSHIP', 'SPACEX', 'SPACE X', 'DEBRIS',
+            'REENTRY', 'RE-ENTRY', 'STRATOLAUNCH', 'NROL', 'ONEWEB', 'BLUE ORIGIN',
+        ))
+        if not has_space_kw:
+            continue
+        # Exclude pure unmanned-aircraft (UAS) range notices lacking space terms
+        if ('UAS ' in upper or 'UNMANNED AIRCRAFT' in upper) and not any(
+            k in upper for k in ('SPACE', 'ROCKET', 'STARSHIP', 'SPACEX', 'SPACE X', 'DEBRIS', 'REENTRY', 'RE-ENTRY')
+        ):
+            continue
+
+        from_dt, to_dt = _parse_uscg_times(raw, time_str)
+        if from_dt and to_dt:
+            if (to_dt - from_dt).days > USCG_MAX_VALIDITY_DAYS:
+                continue
+            if to_dt < now_utc - datetime.timedelta(hours=12):
+                continue
+
+        rings = _parse_uscg_coords_multi(raw, geom_str)
+        if not rings:
+            continue
+
+        code_clean = re.sub(r'\s+', ' ', str(code).strip())
+        msg_id = code_clean if code_clean.upper().startswith('USCG') else f"USCG {code_clean}"
+        res.append({
+            'msgID': msg_id,
+            'msgText': raw,
+            'category': 'USCG NOTMAR',
+            'msgType': 'NavWarning',
+            'coords': rings,
+            'from_utc': from_dt.isoformat() + 'Z' if from_dt else '',
+            'to_utc': to_dt.isoformat() + 'Z' if to_dt else '',
+        })
+    log_to_file(f"  Got {len(res)} active USCG space NOTMARs")
+    return res
+
 def collect_msi_sources():
     all_smaps = []
     for url in TXT_URLS:
@@ -429,6 +663,7 @@ def collect_msi_sources():
             res = fetch_sealagom_feed(area_label, url)
             all_smaps.extend(res)
             time.sleep(1)
+    all_smaps.extend(fetch_uscg_notmar_supplement())
     return all_smaps
 
 def write_raw_csv(all_smaps, path='msi_raw.csv'):
@@ -451,7 +686,8 @@ def process_msi_data(all_smaps):
         msg_text = s.get('msgText', '')
         if not msg_text: continue
 
-        for msg_part in split_msi_messages(msg_text):
+        parts = [msg_text.strip()] if s.get('coords') else split_msi_messages(msg_text)
+        for msg_part in parts:
             msg_id = s.get('msgID', '') or extract_warning_id(msg_part) or stable_msg_hash(msg_part)
             if msg_id in seen:
                 continue
@@ -459,11 +695,11 @@ def process_msi_data(all_smaps):
 
             # Aerospace Filter: category-14 records are pre-filtered as aerospace by NGA;
             # for all others, require at least one aerospace keyword in the text.
-            is_aerospace = (s.get('category') == '14') or any(k in msg_part.upper() for k in AEROSPACE_KEYWORDS)
+            is_aerospace = (s.get('category') in ('14', 'USCG NOTMAR')) or any(k in msg_part.upper() for k in AEROSPACE_KEYWORDS)
             if not is_aerospace:
                 continue
 
-            multi_coords = parse_msi_coords_multi(msg_part)
+            multi_coords = s.get('coords') or parse_msi_coords_multi(msg_part)
             if not multi_coords:
                 continue
 
@@ -473,7 +709,13 @@ def process_msi_data(all_smaps):
             clat = sum(c[0] for c in all_flattened)/len(all_flattened)
             clon = sum(c[1] for c in all_flattened)/len(all_flattened)
 
-            from_dt, to_dt = parse_msi_active_times(msg_part)
+            if s.get('from_utc') or s.get('to_utc'):
+                from_utc = s.get('from_utc', '')
+                to_utc = s.get('to_utc', '')
+            else:
+                from_dt, to_dt = parse_msi_active_times(msg_part)
+                from_utc = from_dt.isoformat() + "Z" if from_dt else ""
+                to_utc = to_dt.isoformat() + "Z" if to_dt else ""
             clean_text = msg_part.replace('\n', '  ').replace('\r', '').replace('"', "'")
 
             rows.append({
@@ -484,8 +726,8 @@ def process_msi_data(all_smaps):
                 'lon': clon,
                 'source': 'MSI',
                 'category': s.get('category', 'MARITIME'),
-                'from_utc': from_dt.isoformat() + "Z" if from_dt else "",
-                'to_utc': to_dt.isoformat() + "Z" if to_dt else ""
+                'from_utc': from_utc,
+                'to_utc': to_utc
             })
     return rows
 

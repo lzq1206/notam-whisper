@@ -2096,7 +2096,12 @@
       const launchTs = Number(launch.ts);
       const TIME_TOLERANCE_MS = 30 * 60 * 1000;
       if (![fromTs, toTs, launchTs].every(Number.isFinite)) return false;
-      if (launchTs >= fromTs - TIME_TOLERANCE_MS && launchTs <= toTs + TIME_TOLERANCE_MS) {
+      const raw = String(row.raw || '').toUpperCase();
+      const isExplicitReentry = /\b(?:RE-?ENTRY|SPACE\s+DEBRIS|DEBRIS\s+RETURN|SPLASHDOWN)\b/.test(raw);
+      const preStartTolerance = (isExplicitReentry && warningLaunchAssociationClass(row, launch))
+        ? 4 * 60 * 60 * 1000
+        : TIME_TOLERANCE_MS;
+      if (launchTs >= fromTs - preStartTolerance && launchTs <= toTs + TIME_TOLERANCE_MS) {
         const duration = toTs - fromTs;
         // A long B/C validity period is not itself evidence that a NOTAM is
         // for this launch. Require both an explicit D) schedule match and a
@@ -2113,7 +2118,6 @@
       // generic warnings: require the warning itself to name both the
       // launch provider and the rocket-debris activity, then let the paired
       // downrange geometry below provide the spatial confirmation.
-      const raw = String(row.raw || '').toUpperCase();
       const provider = String(launchProviderName(launch)).toUpperCase();
       const explicitlyNamed = /ROCKET\s+LAB/.test(provider) &&
         /ROCKET\s+LAB/.test(raw) && /ROCKET\s+DEBRIS\s+RETURN/.test(raw);
@@ -2150,11 +2154,21 @@
 
     function warningNearLaunchPadMatches(row, launch) {
       // Local launch-safety notices are useful associations even when their
-      // outline is not a four-corner downrange rectangle. Keep this fallback
-      // narrow: aviation only, near the pad, explicit Rocket Lab activity,
-      // and a short warning whose time is either in the launch window or
-      // within the same bounded one-day feed-correction tolerance used above.
-      if (isMsiOrMaritime(row) || !launchWarningIsNearPad(row, launch)) return false;
+      // outline is not a four-corner downrange rectangle.
+      if (isMsiOrMaritime(row)) return false;
+      const qcode = String(row.qcode || '').toUpperCase();
+      if (qcode === 'TFR91.143') {
+        const rowLat = Number.parseFloat(row && row.lat);
+        const rowLon = Number.parseFloat(row && row.lon);
+        const launchLat = Number.parseFloat(launch && launch.lat);
+        const launchLon = Number.parseFloat(launch && launch.lon);
+        if ([rowLat, rowLon, launchLat, launchLon].every(Number.isFinite) &&
+            launchDistanceKm(rowLat, rowLon, launchLat, launchLon) <= 250 &&
+            warningWindowMatchesLaunchSchedule(row, launch)) {
+          return true;
+        }
+      }
+      if (!launchWarningIsNearPad(row, launch)) return false;
       const raw = String(row.raw || '').toUpperCase();
       const provider = String(launchProviderName(launch)).toUpperCase();
       if (!/ROCKET\s+LAB/.test(provider) || !/ROCKET\s+LAB/.test(raw) ||
@@ -2200,43 +2214,98 @@
       const scheduleMatch = raw.match(/\bD\)\s*(.*?)(?=\s+E\)|$)/s);
       if (!scheduleMatch) return true;
       const schedule = scheduleMatch[1].replace(/\s+/g, ' ').trim();
-      const launchDate = new Date(Number(launch.ts));
-      if (!Number.isFinite(launchDate.getTime())) return false;
+      const launchTs = Number(launch.ts);
+      if (!Number.isFinite(launchTs)) return false;
+
+      // For explicit non-Chinese orbital reentry/splashdown notices (e.g. SpaceX
+      // 2nd-stage deorbit zones in NTTT/SCIZ), allow 0..4h post-launch reentry lag.
+      const isOrbitalReentryLagAllowed =
+        /\b(?:RE-?ENTRY|SPACE\s+DEBRIS|DEBRIS\s+RETURN|SPLASHDOWN)\b/.test(raw) &&
+        !/\bCAAC\b|CHINA/.test(raw) &&
+        !/STAGE\s*1\b/.test(raw);
+      const candidateTimestamps = isOrbitalReentryLagAllowed
+        ? [0, 30, 60, 90, 120, 150, 180, 210, 240].map(m => launchTs + m * 60 * 1000)
+        : [launchTs];
+
       const monthNumbers = { JAN: 0, FEB: 1, MAR: 2, APR: 3, MAY: 4, JUN: 5, JUL: 6, AUG: 7, SEP: 8, OCT: 9, NOV: 10, DEC: 11 };
-      const datedRange = schedule.match(/DAILY\s+(\d{1,2})\s+([A-Z]{3})\s+THRU\s+(\d{1,2})\s+([A-Z]{3})/);
-      const sameMonthRange = schedule.match(/DAILY\s+(\d{1,2})\s+THRU\s+(\d{1,2})\s+([A-Z]{3})/);
-      if (datedRange || sameMonthRange) {
-        const parts = datedRange
-          ? [datedRange[1], datedRange[2], datedRange[3], datedRange[4]]
-          : [sameMonthRange[1], sameMonthRange[3], sameMonthRange[2], sameMonthRange[3]];
-        const start = Date.UTC(launchDate.getUTCFullYear(), monthNumbers[parts[1]], Number(parts[0]));
-        let endYear = launchDate.getUTCFullYear();
-        if (monthNumbers[parts[3]] < monthNumbers[parts[1]]) endYear += 1;
-        const end = Date.UTC(endYear, monthNumbers[parts[3]], Number(parts[2]), 23, 59, 59);
-        const launchDay = Date.UTC(launchDate.getUTCFullYear(), launchDate.getUTCMonth(), launchDate.getUTCDate());
-        if (launchDay < start || launchDay > end) return false;
-      } else {
-        // Also enforce explicit day lists/ranges such as "01-05 0800-1600".
-        const stripped = schedule.replace(/\b\d{4}\s*(?:Z\s*)?(?:-|TO|\/)\s*\d{4}\s*Z?\b/g, ' ');
-        const dayRanges = [];
-        const dayPattern = /(?:^|[\s,])(\d{1,2})(?:\s*(?:-|THRU)\s*(\d{1,2}))?(?=$|[\s,])/g;
-        let dayMatch;
-        while ((dayMatch = dayPattern.exec(stripped))) {
-          const first = Number(dayMatch[1]);
-          const last = dayMatch[2] ? Number(dayMatch[2]) : first;
-          if (first >= 1 && first <= 31 && last >= first && last <= 31) dayRanges.push([first, last]);
+
+      // Check per-day keyed schedules first: e.g. "05 1948-2331, 06 1934-2317"
+      // or "05 BTN 0000-0127 2135-2359 06 BTN 0000-0113 2121-2359".
+      const dayKeyedMap = new Map();
+      const dayKeyedPattern = /(?:^|[,\s])(\d{1,2})\s+(?:BTN\s+)?(\d{4}Z?\s*(?:TO|-|\/)\s*\d{4}Z?(?:\s+\d{4}Z?\s*(?:TO|-|\/)\s*\d{4}Z?)*)/g;
+      let dkMatch;
+      while ((dkMatch = dayKeyedPattern.exec(schedule))) {
+        const dayNum = Number(dkMatch[1]);
+        if (dayNum < 1 || dayNum > 31) continue;
+        const seg = dkMatch[2];
+        const segRanges = [];
+        const rp = /(\d{4})Z?\s*(?:TO|-|\/)\s*(\d{4})Z?/g;
+        let rm;
+        while ((rm = rp.exec(seg))) {
+          const start = Number(rm[1]), end = Number(rm[2]);
+          if (start <= 2359 && end <= 2359 && start % 100 < 60 && end % 100 < 60) {
+            segRanges.push({ start, end });
+          }
         }
-        if (dayRanges.length) {
-          const utcDay = launchDate.getUTCDate();
-          if (!dayRanges.some(([first, last]) => utcDay >= first && utcDay <= last)) return false;
+        if (segRanges.length) {
+          const prev = dayKeyedMap.get(dayNum) || [];
+          dayKeyedMap.set(dayNum, prev.concat(segRanges));
         }
       }
+      if (dayKeyedMap.size >= 2) {
+        return candidateTimestamps.some(ts => {
+          const dt = new Date(ts);
+          const day = dt.getUTCDate();
+          const hhmm = dt.getUTCHours() * 100 + dt.getUTCMinutes();
+          const todayRanges = dayKeyedMap.get(day) || [];
+          if (todayRanges.some(({ start, end }) => (start <= end ? (hhmm >= start && hhmm <= end) : (hhmm >= start)))) {
+            return true;
+          }
+          const prevDay = new Date(ts - 86400000).getUTCDate();
+          const prevRanges = dayKeyedMap.get(prevDay) || [];
+          return prevRanges.some(({ start, end }) => start > end && hhmm <= end);
+        });
+      }
+
+      const datedRange = schedule.match(/DAILY\s+(\d{1,2})\s+([A-Z]{3})\s+THRU\s+(\d{1,2})\s+([A-Z]{3})/);
+      const sameMonthRange = schedule.match(/DAILY\s+(\d{1,2})\s+THRU\s+(\d{1,2})\s+([A-Z]{3})/);
       const timeRanges = warningScheduleTimeRanges(row);
-      if (!timeRanges.length) return true;
-      const launchTime = launchDate.getUTCHours() * 100 + launchDate.getUTCMinutes();
-      return timeRanges.some(({ start, end }) =>
-        start <= end ? launchTime >= start && launchTime <= end : launchTime >= start || launchTime <= end
-      );
+
+      return candidateTimestamps.some(ts => {
+        const launchDate = new Date(ts);
+        if (!Number.isFinite(launchDate.getTime())) return false;
+        if (datedRange || sameMonthRange) {
+          const parts = datedRange
+            ? [datedRange[1], datedRange[2], datedRange[3], datedRange[4]]
+            : [sameMonthRange[1], sameMonthRange[3], sameMonthRange[2], sameMonthRange[3]];
+          const start = Date.UTC(launchDate.getUTCFullYear(), monthNumbers[parts[1]], Number(parts[0]));
+          let endYear = launchDate.getUTCFullYear();
+          if (monthNumbers[parts[3]] < monthNumbers[parts[1]]) endYear += 1;
+          const end = Date.UTC(endYear, monthNumbers[parts[3]], Number(parts[2]), 23, 59, 59);
+          const launchDay = Date.UTC(launchDate.getUTCFullYear(), launchDate.getUTCMonth(), launchDate.getUTCDate());
+          if (launchDay < start || launchDay > end) return false;
+        } else {
+          // Also enforce explicit day lists/ranges such as "01-05 0800-1600".
+          const stripped = schedule.replace(/\b\d{4}\s*(?:Z\s*)?(?:-|TO|\/)\s*\d{4}\s*Z?\b/g, ' ');
+          const dayRanges = [];
+          const dayPattern = /(?:^|[\s,])(\d{1,2})(?:\s*(?:-|THRU)\s*(\d{1,2}))?(?=$|[\s,])/g;
+          let dayMatch;
+          while ((dayMatch = dayPattern.exec(stripped))) {
+            const first = Number(dayMatch[1]);
+            const last = dayMatch[2] ? Number(dayMatch[2]) : first;
+            if (first >= 1 && first <= 31 && last >= first && last <= 31) dayRanges.push([first, last]);
+          }
+          if (dayRanges.length) {
+            const utcDay = launchDate.getUTCDate();
+            if (!dayRanges.some(([first, last]) => utcDay >= first && utcDay <= last)) return false;
+          }
+        }
+        if (!timeRanges.length) return true;
+        const launchTime = launchDate.getUTCHours() * 100 + launchDate.getUTCMinutes();
+        return timeRanges.some(({ start, end }) =>
+          start <= end ? launchTime >= start && launchTime <= end : launchTime >= start || launchTime <= end
+        );
+      });
     }
 
     function isChineseLaunch(launch) {
@@ -2642,6 +2711,8 @@
       const qcode = String(row.qcode || '').toUpperCase();
       const raw = String(row.raw || '').toUpperCase();
       const provider = String(launchProviderName(launch)).toUpperCase();
+      const launchText = [launch.vehicle, launch.mission, launch.name]
+        .filter(Boolean).join(' ').toUpperCase();
       if (isChinaAerospaceDebrisNotice(row, launch)) return 'china-aerospace-debris';
       if (/ROCKET\s+LAB/.test(provider) && /ROCKET\s+LAB/.test(raw) &&
           /ROCKET\s+DEBRIS\s+RETURN/.test(raw)) {
@@ -2650,6 +2721,51 @@
       const explicitFamily = warningExplicitLaunchFamilyName(row, launch);
       if (explicitFamily && ['QRDCA', 'QWMLW', 'QXXXX'].includes(qcode)) {
         return `explicit-launch:${explicitFamily}`;
+      }
+
+      // Match explicit provider + mission-token or provider-signed reentry notices
+      // (e.g. MMFR/NTTT/SCIZ SpaceX NROL-132 / TH-4 reentry polygons).
+      const providerPatterns = [
+        ['SPACEX', /\bSPACE\s*X\b|\bFALCON\b|\bSTARSHIP\b/, /\bSPACE\s*X\b|\bFALCON\b|\bSTARSHIP\b/],
+        ['BLUE_ORIGIN', /\bBLUE\s+ORIGIN\b|\bNEW\s+GLENN\b/, /\bBLUE\s+ORIGIN\b|\bNEW\s+GLENN\b/],
+        ['ULA', /\bUNITED\s+LAUNCH\s+ALLIANCE\b|\bULA\b|\bVULCAN\b|\bATLAS\b/, /\bUNITED\s+LAUNCH\s+ALLIANCE\b|\bULA\b|\bVULCAN\b|\bATLAS\b/],
+        ['FIREFLY', /\bFIREFLY\b/, /\bFIREFLY\b/],
+        ['ROCKET_LAB', /\bROCKET\s+LAB\b|\bELECTRON\b|\bHASTE\b/, /\bROCKET\s+LAB\b|\bELECTRON\b|\bHASTE\b/],
+        ['STRATOLAUNCH', /\bSTRATOLAUNCH\b/, /\bSTRATOLAUNCH\b/],
+      ];
+      const launchIdentity = `${provider} ${launchText}`;
+      const matchedProvider = providerPatterns.find(([, launchRe, rawRe]) =>
+        launchRe.test(launchIdentity) && rawRe.test(raw)
+      );
+      if (matchedProvider) {
+        const stopWords = new Set([
+          'UNKNOWN', 'PAYLOAD', 'BLOCK', 'GROUP', 'LAYER', 'TRACKING', 'TRANSPORT',
+          'TRANCHE', 'MISSION', 'FLIGHT', 'SPACE', 'LAUNCH', 'FALCON', 'STARSHIP',
+          'ROCKET', 'SPACEX', 'STAGE', 'DEBRIS', 'REENTRY', 'RETURN', 'USSF', 'TBD',
+        ]);
+        const missionPart = String(launch.mission || launch.name || '').split('|').slice(1).join(' ').toUpperCase();
+        const missionTokens = [];
+        for (const m of missionPart.matchAll(/[A-Z0-9]+(?:-[A-Z0-9]+)*/g)) {
+          const tok = m[0];
+          if (stopWords.has(tok) || /^\d+$/.test(tok)) continue;
+          if ((tok.includes('-') && tok.length >= 4) || (/[A-Z]/.test(tok) && /\d/.test(tok) && tok.length >= 4) || tok.length >= 5) {
+            missionTokens.push(tok);
+          }
+        }
+        const matchedToken = missionTokens.find(tok => {
+          const flex = tok.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/-/g, '[\\s-]?');
+          return new RegExp(`(?:^|[^A-Z0-9])${flex}(?:\\d*)?(?=$|[^A-Z0-9])`).test(raw);
+        });
+        if (matchedToken) {
+          return `explicit-mission:${matchedProvider[0]}:${matchedToken}`;
+        }
+        if (/\b(?:RE-?ENTRY|SPACE\s+DEBRIS|DEBRIS\s+RETURN|SPLASHDOWN)\b/.test(raw)) {
+          // Do not cross-match a reentry notice that explicitly names a different mission code.
+          const namedMissionMatch = raw.match(/\b(NROL[-\s]?\d+|TH[-\s]?\d+|USSF[-\s]?\d+|ONEWEB[-\s]?\d*|STARLINK[-\s]?\d+-\d+|TRANSPORTER[-\s]?\d+|CREW[-\s]?\d+)\b/);
+          if (!namedMissionMatch) {
+            return `provider-reentry:${matchedProvider[0]}`;
+          }
+        }
       }
       return '';
     }
@@ -2774,11 +2890,14 @@
           warningScheduleAllowsLaunch(row, launch) &&
           Number.isFinite(rowLat) && Number.isFinite(rowLon);
       });
-      const related = new Set(timeMatched.filter(row =>
-        warningNearLaunchPadMatches(row, launch) ||
-        warningRectanglePointsToLaunch(row, launchForWarningGeometry(row)) ||
-        warningMultiRegionCorridorMatches(row, launch)
-      ));
+      const related = new Set(timeMatched.filter(row => {
+        const assocClass = warningLaunchAssociationClass(row, launch);
+        return warningNearLaunchPadMatches(row, launch) ||
+          warningRectanglePointsToLaunch(row, launchForWarningGeometry(row)) ||
+          warningMultiRegionCorridorMatches(row, launch) ||
+          assocClass.startsWith('explicit-mission:') ||
+          assocClass.startsWith('provider-reentry:');
+      }));
 
       // A pair supplies directional evidence.  Mark both members, which keeps
       // a multi-zone downrange chain together instead of showing only the one
@@ -2794,6 +2913,96 @@
           }
         }
       }
+
+      // Associate US launch maritime warnings (USCG NOTMAR and NAVAREA IV/XII)
+      // when they explicitly name the mission or match the US pad's coastal
+      // rocket-launch / Pacific space-debris schedule.
+      const isUsPad = launchLat >= 18 && launchLat <= 72 && launchLon <= -65 && launchLon >= -170;
+      const launchTs = Number(launch.ts);
+      if (isUsPad && Number.isFinite(launchTs)) {
+        const stopWords = new Set([
+          'UNKNOWN', 'PAYLOAD', 'BLOCK', 'GROUP', 'LAYER', 'TRACKING', 'TRANSPORT',
+          'TRANCHE', 'MISSION', 'FLIGHT', 'SPACE', 'LAUNCH', 'FALCON', 'STARSHIP',
+          'ROCKET', 'SPACEX', 'STAGE', 'DEBRIS', 'REENTRY', 'RETURN', 'USSF', 'TBD',
+        ]);
+        const missionPart = String(launch.mission || launch.name || '').split('|').slice(1).join(' ').toUpperCase();
+        const missionTokens = [];
+        for (const m of missionPart.matchAll(/[A-Z0-9]+(?:-[A-Z0-9]+)*/g)) {
+          const tok = m[0];
+          if (stopWords.has(tok) || /^\d+$/.test(tok)) continue;
+          if ((tok.includes('-') && tok.length >= 4) || (/[A-Z]/.test(tok) && /\d/.test(tok) && tok.length >= 4) || tok.length >= 5) {
+            missionTokens.push(tok);
+          }
+        }
+        const launchDate = new Date(launchTs);
+        const launchDay = launchDate.getUTCDate();
+        const launchHhmm = launchDate.getUTCHours() * 100 + launchDate.getUTCMinutes();
+        const toMin = v => Math.floor(v / 100) * 60 + (v % 100);
+        const launchMin = toMin(launchHhmm);
+
+        for (const row of (rows || [])) {
+          if (!isMsiOrMaritime(row) || related.has(row)) continue;
+          const rowLat = Number.parseFloat(row.lat);
+          const rowLon = Number.parseFloat(row.lon);
+          if (![rowLat, rowLon].every(Number.isFinite)) continue;
+          const nid = String(row.notam_id || '').toUpperCase();
+          const raw = String(row.raw || '').toUpperCase();
+          const fromTs = Date.parse(row.from_utc);
+          const toTs = Date.parse(row.to_utc);
+          if (![fromTs, toTs].every(Number.isFinite) || toTs < fromTs) continue;
+          if (launchTs < fromTs - 24 * 60 * 60 * 1000 || launchTs > toTs + 24 * 60 * 60 * 1000) continue;
+
+          // 1. USCG NOTMAR naming the mission token (e.g. NROL-132, OneWeb5, NROL-53)
+          if (nid.startsWith('USCG') || raw.includes('USCG NOTMAR')) {
+            const matchedTok = missionTokens.find(tok => {
+              const flex = tok.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/-/g, '[\\s-]?');
+              return new RegExp(`(?:^|[^A-Z0-9])${flex}(?:\\d*)?(?=$|[^A-Z0-9])`).test(raw);
+            });
+            if (matchedTok) {
+              related.add(row);
+              continue;
+            }
+          }
+
+          // 2. NAVAREA XII (West Coast) / NAVAREA IV (East Coast) rocket launching / debris
+          if (nid.startsWith('NAVAREA XII') || nid.startsWith('NAVAREA IV')) {
+            const isNavXii = nid.startsWith('NAVAREA XII');
+            if ((isNavXii && launchLon > -105) || (!isNavXii && launchLon <= -105)) continue;
+            if (!/\bROCKET\s+LAUNCH(?:ING)?\b|\bSPACE\s+DEBRIS\b/.test(raw)) continue;
+            if (launchTs < fromTs - 30 * 60 * 1000 || launchTs > toTs + 30 * 60 * 1000) continue;
+
+            // Check explicit DDHHMMZ TO DDHHMMZ or HHMMZ TO HHMMZ DAILY DD THRU DD windows
+            let timeWindowMatched = false;
+            for (const m of raw.matchAll(/(\d{2})(\d{4})Z\s+TO\s+(\d{2})(\d{4})Z/g)) {
+              const d1 = Number(m[1]), t1 = toMin(Number(m[2]));
+              const d2 = Number(m[3]), t2 = toMin(Number(m[4]));
+              if (d1 === launchDay && ((d2 === d1 && launchMin >= t1 - 30 && launchMin <= t2 + 30) || (d2 !== d1 && launchMin >= t1 - 30))) {
+                timeWindowMatched = true;
+                break;
+              }
+            }
+            if (!timeWindowMatched) {
+              for (const m of raw.matchAll(/(\d{4})Z\s+TO\s+(\d{4})Z\s+DAILY\s+(\d{1,2})\s+THRU\s+(\d{1,2})\s+[A-Z]{3}/g)) {
+                const t1 = toMin(Number(m[1])), t2 = toMin(Number(m[2]));
+                const d1 = Number(m[3]), d2 = Number(m[4]);
+                const dayOk = d1 <= d2 ? (launchDay >= d1 && launchDay <= d2) : (launchDay >= d1 || launchDay <= d2);
+                const minOk = t1 <= t2 ? (launchMin >= t1 - 30 && launchMin <= t2 + 30) : (launchMin >= t1 - 30 || launchMin <= t2 + 30);
+                if (dayOk && minOk) {
+                  timeWindowMatched = true;
+                  break;
+                }
+              }
+            }
+            if (!timeWindowMatched) continue;
+
+            const isRocketLaunch = /\bROCKET\s+LAUNCH(?:ING)?\b/.test(raw);
+            if (!isRocketLaunch || launchDistanceKm(rowLat, rowLon, launchLat, launchLon) <= 800) {
+              related.add(row);
+            }
+          }
+        }
+      }
+
       return (rows || []).filter(row => related.has(row));
     }
 
@@ -2869,7 +3078,10 @@
       // retaining tagged weekly archive rows only for visible historical data.
       const byKey = new Map();
       const add = row => {
-        if (!row || isMsiOrMaritime(row)) return;
+        if (!row) return;
+        const isUsMaritimeLaunchNotice = isMsiOrMaritime(row) &&
+          /^(?:USCG\b|NAVAREA\s+(?:IV|XII)\b)/i.test(String(row.notam_id || '').trim());
+        if (isMsiOrMaritime(row) && !isUsMaritimeLaunchNotice) return;
         const key = historicalNotamMapIdentity(row);
         const existing = byKey.get(key);
         if (row.__historicalLaunchNotam) {
@@ -3030,7 +3242,11 @@
       const launch = selectedLaunchDirection;
       if (!launch || !launchToggle.checked || !launchPassesGlowOnlyFilter(launch)) return [];
       const warnings = selectedLaunchWarningRows(launch)
-        .filter(row => !isMsiOrMaritime(row) && !launchWarningIsNearPad(row, launch))
+        .filter(row => {
+          if (launchWarningIsNearPad(row, launch)) return false;
+          if (!isMsiOrMaritime(row)) return true;
+          return /^(?:USCG\b|NAVAREA\s+(?:IV|XII)\b)/i.test(String(row.notam_id || '').trim());
+        })
         .flatMap(row => launchWarningDirectionTargets(row, launch))
         .map((row, index) => ({
           row,

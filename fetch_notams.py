@@ -750,6 +750,13 @@ def _parse_faa_tfr_detail(summary, detail_payload):
     centroid_points = polygon or points
     lat = round(sum(p[0] for p in centroid_points) / len(centroid_points), 6) if centroid_points else ''
     lon = round(sum(p[1] for p in centroid_points) / len(centroid_points), 6) if centroid_points else ''
+    radius = ''
+    if not polygon:
+        rad_m = re.search(r'(\d+(?:\.\d+)?)\s*(?:NM|NAUTICAL\s+MILES?)\s+RADIUS', normalized_text, re.I)
+        if not rad_m:
+            rad_m = re.search(r'RADIUS\s*:\s*(\d+(?:\.\d+)?)\s*(?:NM|NAUTICAL\s+MILES?)', text, re.I)
+        if rad_m:
+            radius = rad_m.group(1)
     return {
         'id': f"faa-tfr-{notam_id}",
         '_country': 'USA',
@@ -764,7 +771,7 @@ def _parse_faa_tfr_detail(summary, detail_payload):
             'to': to_utc,
             'latitude': lat,
             'longitude': lon,
-            'radius': '',
+            'radius': radius,
             'notamCode': 'TFR91.143',
             'polygon': polygon,
         },

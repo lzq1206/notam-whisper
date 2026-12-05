@@ -371,4 +371,94 @@ if (warningRectanglePointsToLaunch(a4747, { ...wenchangDec12, vehicle: 'Falcon 9
   throw new Error('A4747/26 explicitly attributed FM CHINA must not match a non-Chinese launch');
 }
 
+const vandenbergNrol132 = {
+  mission: 'Falcon 9 Block 5 | NROL-132',
+  vehicle: 'Falcon 9 Block 5',
+  providerName: 'SpaceX',
+  ts: Date.parse('2026-12-05T19:48:00Z'),
+  windowStartTs: Date.parse('2026-12-05T19:48:00Z'),
+  windowEndTs: Date.parse('2026-12-05T22:48:00Z'),
+  lat: 34.632,
+  lon: -120.611,
+};
+const b5029 = {
+  country: 'GLOBAL',
+  notam_id: 'B5029/26',
+  qcode: 'QRDCA',
+  from_utc: '2026-12-02T20:30:00Z',
+  to_utc: '2026-12-08T22:49:00Z',
+  lat: '29.515278',
+  lon: '-117.911111',
+  raw: 'B5029/26 NOTAMR B4981/26 Q) MMFR/QRDCA/IV/BO/W/000/999/ A) MMFR B) 2612022030 C) 2612082249 D) 02 2030-0013, 05 1948-2331, 06 1934-2317 E) DANGEROUS AREA FOR SPACEX NROL-132 STAGE 1 REENTRY',
+};
+const a1574 = {
+  country: 'GLOBAL',
+  notam_id: 'A1574/26',
+  qcode: 'QRDCA',
+  from_utc: '2026-12-05T21:35:00Z',
+  to_utc: '2026-12-09T00:31:00Z',
+  lat: '-28.77',
+  lon: '-121.066667',
+  raw: 'A1574/26 NOTAMN Q) NTTT/QRDCA/IV/BO/W/000/999/2858S12112W113 A) NTTT B) 2612052135 C) 2612090031 D) 05 2135-0113, 06 2121-0059 E) TEMPORARY DANGER AREA DUE TO SPACE DEBRIS RETURN OF SPACEX NROL-132',
+};
+const w4202 = {
+  country: 'GLOBAL',
+  notam_id: 'W4202/26',
+  qcode: 'QXXXX',
+  from_utc: '2026-12-02T22:17:00Z',
+  to_utc: '2026-12-09T00:31:00Z',
+  lat: '-42.4875',
+  lon: '-111.647917',
+  raw: 'W4202/26 NOTAMN Q)SCIZ/QXXXX/IV/BO/W/000/999/4552S10959W258 A)SCIZ B)2612022217 C)2612090031 D)02 BTN 2217-2359 05 BTN 0000-0127 2135-2359 06 BTN 0000-0113 2121-2359 E)ZONE D DUE TO SPACE VEHICLE RE-ENTRY AND SPLASHDOWN ACTIVITY INFO PROVIDED BY SPACE X OPS, USA',
+};
+const uscg59333 = {
+  country: 'Maritime',
+  source: 'MSI',
+  type: 'MSI',
+  notam_id: 'USCG NOTMAR 59333',
+  from_utc: '2026-12-02T20:30:00Z',
+  to_utc: '2026-12-08T22:49:00Z',
+  lat: '31.08',
+  lon: '-118.68',
+  raw: 'USCG NOTMAR 59333 A) USCG E) Hazardous operations will be conducted for Space X, NROL-132 Launch Operations.',
+};
+const navxii847 = {
+  country: 'Maritime',
+  source: 'MSI',
+  type: 'MSI',
+  notam_id: 'NAVAREA XII 847/26',
+  from_utc: '2026-11-25T21:16:00Z',
+  to_utc: '2026-12-08T23:49:00Z',
+  lat: '31.08',
+  lon: '-118.68',
+  raw: '252116Z NOV 26 NAVAREA XII 847/26. CALIFORNIA. 1. HAZARDOUS OPERATIONS, ROCKET LAUNCHING: A. 022030Z TO 022353Z DEC, ALTERNATE 051948Z TO 052311Z DEC',
+};
+const nrol132Related = relatedWarningRowsForLaunch(vandenbergNrol132, [b5029, a1574, w4202, uscg59333, navxii847]).map(r => r.notam_id);
+if (nrol132Related.length !== 5) {
+  throw new Error(`Expected all 5 warnings for Vandenberg NROL-132, got ${JSON.stringify(nrol132Related)}`);
+}
+const capeTfr = {
+  country: 'USA',
+  notam_id: 'FDC 6/0517',
+  qcode: 'TFR91.143',
+  from_utc: '2026-12-06T12:35:00Z',
+  to_utc: '2026-12-06T14:17:00Z',
+  lat: '28.682147',
+  lon: '-80.311487',
+  raw: 'FDC 6/0517 AIRSPACE SPACE OPERATIONS TFR. Cape Canaveral, FL.',
+};
+const capeLaunch = {
+  mission: 'Falcon 9 Block 5 | Starlink',
+  vehicle: 'Falcon 9 Block 5',
+  providerName: 'SpaceX',
+  ts: Date.parse('2026-12-06T13:00:00Z'),
+  windowStartTs: Date.parse('2026-12-06T12:35:00Z'),
+  windowEndTs: Date.parse('2026-12-06T14:17:00Z'),
+  lat: 28.561941,
+  lon: -80.577357,
+};
+if (relatedWarningRowsForLaunch(capeLaunch, [capeTfr]).length !== 1) {
+  throw new Error('FAA Space Operations TFR91.143 near Cape Canaveral should match launch');
+}
+
 console.log('test_index_china_fall_area_matching.js passed');
