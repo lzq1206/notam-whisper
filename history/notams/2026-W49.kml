@@ -162,8 +162,8 @@
       </Polygon>
     </Placemark>
     <Placemark>
-      <name>A4732/26</name>
-      <description>A4732/26 NOTAMN   Q)FAJO/QWMLW/IV/BO/W/000/999/4840S02316E689  A)FAJO B)2612061800 C)2612121825  D)06 1800-1853, 07 1756-1848, 08 1751-1844, 09 1747-1839, 10  1742-1834, 11 1737-1830, 12 1733-1825  E)AREA BOUNDED BY (3742S 02218E, 3738S 02534E, 4748S 02514E, 5954S  02445E, 5954S 01958E, 4740S 02121E): SPACEX ONEWEB 5 ROCKET STAGE 2   RE-ENTRY TAKING PLACE. APPLICABLE AIRSPACE DOWNGRADED TO CLASS G.  F)SFC G)UNL    CREATED: 30 NOV 2026 15:36  SOURCE: FAJNYNYX</description>
+      <name>A4840/26</name>
+      <description>A4840/26 NOTAMN   Q)FAJO/QWMLW/IV/BO/W/000/999/4840S02316E689  A)FAJO B)2612071756 C)2612121825  D)07 1756-1848, 08 1751-1844, 09 1747-1839, 10 1742-1834, 11  1737-1830, 12 1733-1825  E)AREA BOUNDED BY (3742S 02218E, 3738S 02534E, 4748S 02514E, 5954S  02445E, 5954S 01958E, 4740S 02121E): SPACEX ONEWEB 5 ROCKET STAGE 2   RE-ENTRY TAKING PLACE. APPLICABLE AIRSPACE DOWNGRADED TO CLASS G.  F)SFC G)UNL    CREATED: 05 DEC 2026 08:31  SOURCE: FAJNYNYX</description>
       <styleUrl>#polyStyle</styleUrl>
       <Polygon>
         <outerBoundaryIs>
@@ -222,6 +222,18 @@
       </Polygon>
     </Placemark>
     <Placemark>
+      <name>A4732/26</name>
+      <description>A4732/26 NOTAMN   Q)FAJO/QWMLW/IV/BO/W/000/999/4840S02316E689  A)FAJO B)2612061800 C)2612121825  D)06 1800-1853, 07 1756-1848, 08 1751-1844, 09 1747-1839, 10  1742-1834, 11 1737-1830, 12 1733-1825  E)AREA BOUNDED BY (3742S 02218E, 3738S 02534E, 4748S 02514E, 5954S  02445E, 5954S 01958E, 4740S 02121E): SPACEX ONEWEB 5 ROCKET STAGE 2   RE-ENTRY TAKING PLACE. APPLICABLE AIRSPACE DOWNGRADED TO CLASS G.  F)SFC G)UNL    CREATED: 30 NOV 2026 15:36  SOURCE: FAJNYNYX</description>
+      <styleUrl>#polyStyle</styleUrl>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>22.3,-37.7,0 25.566667,-37.633333,0 25.233333,-47.8,0 24.75,-59.9,0 19.966667,-59.9,0 21.35,-47.666667,0 22.3,-37.7,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
       <name>A1542/26</name>
       <description>A1542/26 NOTAMN  Q) NTTT/QRDCA/IV/BO/W/000/999/0006S13517W350  A) NTTT  B) 2612041547 C) 2612101708  D) 04-10 1547-1708  E) TEMPORARY DANGER AREA DUE TO SPACE DEBRIS RETURN OF SPACEX MDA   CHORUS C IN TAHITI FIR WITHIN AN AREA BOUNDED BY FOLLOWING   POINTS :    0330N 13432W, 0330N 13122W, 0427S 13640W, 0300S 13848W, 0330N   13432W   THIS ACTIVITY ALSO IMPACTS THE FOLLOWING FIR : KZAK    THE FRENCH VERSION OF THIS NOTAM IS C2908/26  F) SFC G) UNL    CREATED: 27 NOV 2026 19:01  SOURCE: NTAAYNYX</description>
       <styleUrl>#polyStyle</styleUrl>
@@ -260,30 +272,6 @@
     <Placemark>
       <name>FDC 6/0516</name>
       <description>FDC 6/0516 AIRSPACE SPACE OPERATIONS TFR. Cape Canaveral, FL, Sunday, December 6, 2026 Local. NOTAM Number : FDC 6/0516 Download shapefiles Issue Date : December 02, 2026 at 1532 UTC Location : Cape Canaveral, Florida Beginning Date and Time : December 06, 2026 at 1235 UTC Ending Date and Time : December 06, 2026 at 1417 UTC Reason for NOTAM : Space Operations Area Type : Space Operations Replaced NOTAM(s) : N/A Pilots May Contact : Miami (ZMA) ARTCC, 305-716-1588 Jump To: Affected Areas Operati</description>
-      <styleUrl>#polyStyle</styleUrl>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>-80.705278,28.854444,0 -80.5,29.125,0 -80.455,29.099167,0 -80.408056,29.085,0 -80.362222,29.0675,0 -80.318611,29.046667,0 -80.277222,29.022222,0 -80.238611,28.995,0 -80.2025,28.964722,0 -80.169722,28.931667,0 -80.140556,28.896389,0 -80.114722,28.859167,0 -80.092778,28.82,0 -80.074722,28.779167,0 -80.061111,28.737222,0 -80.051389,28.694167,0 -80.046111,28.650833,0 -80.045,28.606944,0 -80.048333,28.563333,0 -80.056111,28.52,0 -80.067778,28.477778,0 -80.083889,28.436389,0 -80.103889,28.396389,0 -80.1275,28.358056,0 -80.155,28.321667,0 -80.186111,28.2875,0 -80.220278,28.255833,0 -80.257222,28.226944,0 -80.266667,28.225,0 -80.508056,28.416944,0 -80.633056,28.416944,0 -80.695556,28.416944,0 -80.730278,28.5225,0 -80.783611,28.633611,0 -80.845556,28.819444,0 -80.787222,28.854444,0 -80.705278,28.854444,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
-    </Placemark>
-    <Placemark>
-      <name>FDC 6/0515</name>
-      <description>FDC 6/0515 AIRSPACE SPACE OPERATIONS TFR. Cape Canaveral, FL, Saturday, December 5, 2026 Local. NOTAM Number : FDC 6/0515 Download shapefiles Issue Date : December 02, 2026 at 1524 UTC Location : Cape Canaveral, Florida Beginning Date and Time : December 05, 2026 at 1235 UTC Ending Date and Time : December 05, 2026 at 1417 UTC Reason for NOTAM : Space Operations Area Type : Space Operations Replaced NOTAM(s) : N/A Pilots May Contact : Miami (ZMA) ARTCC, 305-716-1588 Jump To: Affected Areas Opera</description>
-      <styleUrl>#polyStyle</styleUrl>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>-80.705278,28.854444,0 -80.5,29.125,0 -80.455,29.099167,0 -80.408056,29.085,0 -80.362222,29.0675,0 -80.318611,29.046667,0 -80.277222,29.022222,0 -80.238611,28.995,0 -80.2025,28.964722,0 -80.169722,28.931667,0 -80.140556,28.896389,0 -80.114722,28.859167,0 -80.092778,28.82,0 -80.074722,28.779167,0 -80.061111,28.737222,0 -80.051389,28.694167,0 -80.046111,28.650833,0 -80.045,28.606944,0 -80.048333,28.563333,0 -80.056111,28.52,0 -80.067778,28.477778,0 -80.083889,28.436389,0 -80.103889,28.396389,0 -80.1275,28.358056,0 -80.155,28.321667,0 -80.186111,28.2875,0 -80.220278,28.255833,0 -80.257222,28.226944,0 -80.266667,28.225,0 -80.508056,28.416944,0 -80.633056,28.416944,0 -80.695556,28.416944,0 -80.730278,28.5225,0 -80.783611,28.633611,0 -80.845556,28.819444,0 -80.787222,28.854444,0 -80.705278,28.854444,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
-    </Placemark>
-    <Placemark>
-      <name>FDC 6/0514</name>
-      <description>FDC 6/0514 AIRSPACE SPACE OPERATIONS TFR. Cape Canaveral, FL, Saturday, December 5, 2026 Local. NOTAM Number : FDC 6/0514 Download shapefiles Issue Date : December 02, 2026 at 1523 UTC Location : Cape Canaveral, Florida Beginning Date and Time : December 05, 2026 at 1235 UTC Ending Date and Time : December 05, 2026 at 1417 UTC Reason for NOTAM : Space Operations Area Type : Space Operations Replaced NOTAM(s) : N/A Pilots May Contact : Miami (ZMA) ARTCC, 305-716-1588 Jump To: Affected Areas Opera</description>
       <styleUrl>#polyStyle</styleUrl>
       <Polygon>
         <outerBoundaryIs>
