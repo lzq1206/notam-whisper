@@ -161,17 +161,6 @@
       </Polygon>
     </Placemark>
     <Placemark>
-      <name>HYDROPAC 3537/26</name>
-      <description>291138Z NOV 26  HYDROPAC 3537/26.  NORTH PACIFIC.  1. HAZARDOUS OPERATIONS, ROCKET LAUNCHING     052100Z TO 060800Z DEC, ALTERNATE     2100Z TO 0800Z DAILY 03 AND 04 DEC     IN AREA WITHIN 25 MILES OF 31-14.14N 144-26.48E.  2. CANCEL THIS MSG 060900Z DEC 26.</description>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>144.441333,31.235667,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
-    </Placemark>
-    <Placemark>
       <name>HYDROPAC 3533/26</name>
       <description>290400Z NOV 26  HYDROPAC 3533/26.  NORTH PACIFIC.  SOUTH PACIFIC.  1. HAZARDOUS OPERATIONS, SPACE DEBRIS     1547Z TO 1708Z DAILY 04 THRU 10 DEC     IN AREA BOUND BY     15-14.00N 126-31.00W, 13-47.00N 124-19.00W,     04-42.00N 130-34.00W, 04-27.00S 136-40.00W,     03-00.00S 138-48.00W, 06-09.00N 132-46.00W.  2. CANCEL THIS MSG 101808Z DEC 26.</description>
       <Polygon>
