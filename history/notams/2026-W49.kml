@@ -150,6 +150,18 @@
       </Polygon>
     </Placemark>
     <Placemark>
+      <name>A1580/26</name>
+      <description>A1580/26 NOTAMN  Q) NTTT/QRDCA/IV/BO/W/000/999/2901S13444W132  A) NTTT  B) 2612130205 C) 2612190549  D) 13 0205-0643, 14 0156-0634, 15 0147-0625, 16 0138-0616, 17   0129-0607, 18 0120-0558, 19 0111-0549  E) TEMPORARY DANGER AREA DUE TO SPACE DEBRIS RETURN OF SPACEX TH-4   IN TAHITI FIR WITHIN AN AREA BOUNDED BY FOLLOWING POINTS:   3000S 13551W, 2748S 13613W, 2719S 13310W, 3000S 13235W, 3000S   13551W   THIS ACTIVITY ALSO IMPACTS THE FOLLOWING FIR : NZZO, SCIZ     THE FRENCH VERSION OF THIS NOTAM</description>
+      <styleUrl>#polyStyle</styleUrl>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>-135.85,-30.0,0 -136.216667,-27.8,0 -133.166667,-27.316667,0 -132.583333,-30.0,0 -135.85,-30.0,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
       <name>A4840/26</name>
       <description>A4840/26 NOTAMN   Q)FAJO/QWMLW/IV/BO/W/000/999/4840S02316E689  A)FAJO B)2612071756 C)2612121825  D)07 1756-1848, 08 1751-1844, 09 1747-1839, 10 1742-1834, 11  1737-1830, 12 1733-1825  E)AREA BOUNDED BY (3742S 02218E, 3738S 02534E, 4748S 02514E, 5954S  02445E, 5954S 01958E, 4740S 02121E): SPACEX ONEWEB 5 ROCKET STAGE 2   RE-ENTRY TAKING PLACE. APPLICABLE AIRSPACE DOWNGRADED TO CLASS G.  F)SFC G)UNL    CREATED: 05 DEC 2026 08:31  SOURCE: FAJNYNYX</description>
       <styleUrl>#polyStyle</styleUrl>
@@ -157,18 +169,6 @@
         <outerBoundaryIs>
           <LinearRing>
             <coordinates>22.3,-37.7,0 25.566667,-37.633333,0 25.233333,-47.8,0 24.75,-59.9,0 19.966667,-59.9,0 21.35,-47.666667,0 22.3,-37.7,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
-    </Placemark>
-    <Placemark>
-      <name>B5029/26</name>
-      <description>B5029/26 NOTAMR B4981/26  Q) MMFR/QRDCA/IV/BO/W/000/999/  A) MMFR  B) 2612022030  C) 2612082249  D) 02 2030-0013, 03 2016-2359, 04 2002-2345, 05 1948-2331,      06 1934-2317, 07 1920-2303, 08 1906-2249  E) DANGEROUS AREA FOR SPACEX NROL-132 STAGE 1 REENTRY     LATERAL LIMIT AREA FORMED BY THE UNION OF THE FOLLOWING POINT:          3138N 11903W - 3144N 11850W - 2948N 11739W - 2936N 11716W -      2850N 11719W - 2815N 11719W - 2814N 11720W - 2850N 11749W -      2902N 11759W - 2915N 11802W - 2924N 1</description>
-      <styleUrl>#polyStyle</styleUrl>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>-119.05,31.633333,0 -118.833333,31.733333,0 -117.65,29.8,0 -117.266667,29.6,0 -117.316667,28.833333,0 -117.316667,28.25,0 -117.333333,28.233333,0 -117.816667,28.833333,0 -117.983333,29.033333,0 -118.033333,29.25,0 -118.133333,29.4,0 -118.2,29.583333,0 -119.05,31.633333,0</coordinates>
           </LinearRing>
         </outerBoundaryIs>
       </Polygon>
@@ -205,6 +205,18 @@
         <outerBoundaryIs>
           <LinearRing>
             <coordinates>-121.883333,-30.0,0 -120.0,-30.0,0 -120.0,-28.716667,0 -115.066667,-38.35,0 -107.366667,-49.15,0 -95.566667,-59.15,0 -99.083333,-59.966667,0 -114.216667,-44.566667,0 -121.883333,-30.0,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name>B5029/26</name>
+      <description>B5029/26 NOTAMR B4981/26  Q) MMFR/QRDCA/IV/BO/W/000/999/  A) MMFR  B) 2612022030  C) 2612082249  D) 02 2030-0013, 03 2016-2359, 04 2002-2345, 05 1948-2331,      06 1934-2317, 07 1920-2303, 08 1906-2249  E) DANGEROUS AREA FOR SPACEX NROL-132 STAGE 1 REENTRY     LATERAL LIMIT AREA FORMED BY THE UNION OF THE FOLLOWING POINT:          3138N 11903W - 3144N 11850W - 2948N 11739W - 2936N 11716W -      2850N 11719W - 2815N 11719W - 2814N 11720W - 2850N 11749W -      2902N 11759W - 2915N 11802W - 2924N 1</description>
+      <styleUrl>#polyStyle</styleUrl>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>-119.05,31.633333,0 -118.833333,31.733333,0 -117.65,29.8,0 -117.266667,29.6,0 -117.316667,28.833333,0 -117.316667,28.25,0 -117.333333,28.233333,0 -117.816667,28.833333,0 -117.983333,29.033333,0 -118.033333,29.25,0 -118.133333,29.4,0 -118.2,29.583333,0 -119.05,31.633333,0</coordinates>
           </LinearRing>
         </outerBoundaryIs>
       </Polygon>
