@@ -23,6 +23,26 @@
       </MultiGeometry>
     </Placemark>
     <Placemark>
+      <name>NAVAREA XII 873/26</name>
+      <description>080407Z DEC 26  NAVAREA XII 873/26.  EASTERN NORTH PACIFIC.  CALIFORNIA.  1. HAZARDOUS OPERATIONS, ROCKET LAUNCHING     A. 130020Z TO 130444Z DEC, ALTERNATE        140011Z TO 140435Z, 150002Z TO 150426Z,        152353Z TO 160417Z, 162344Z TO 170408Z,        172335Z TO 180359Z, AND 182326Z TO 190350Z DEC        IN AREA BOUND BY        34-28.00N 120-21.00W, 34-40.00N 120-37.00W,        34-38.00N 120-39.00W, 34-31.00N 120-39.00W,        34-20.00N 120-38.00W, 33-17.00N 120-21.00W,        33-13.00N 1</description>
+      <MultiGeometry>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>-120.35,34.466667,0 -120.616667,34.666667,0 -120.65,34.633333,0 -120.65,34.516667,0 -120.633333,34.333333,0 -120.35,33.283333,0 -120.266667,33.216667,0 -120.15,32.616667,0 -120.033333,32.016667,0 -120.0,32.0,0 -120.0,32.1,0 -120.216667,33.233333,0 -120.233333,33.966667,0 -120.35,34.466667,0</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>-119.75,30.616667,0 -119.783333,29.1,0 -119.916667,28.95,0 -119.883333,28.683333,0 -119.383333,28.3,0 -119.3,27.716667,0 -119.25,27.7,0 -119.066667,28.3,0 -118.716667,28.65,0 -118.766667,28.916667,0 -119.066667,29.15,0 -119.666667,30.55,0 -119.75,30.616667,0</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </MultiGeometry>
+    </Placemark>
+    <Placemark>
       <name>NAVAREA XII 866/26</name>
       <description>032353Z DEC 26  NAVAREA XII 866/26.  NORTH PACIFIC.  CALIFORNIA.  1. HAZARDOUS OPERATIONS, ROCKET LAUNCHING:     A. 101350Z TO 101534Z DEC, ALTERNATE        1350Z TO 1534Z DAILY 11 THRU 15 AND        161351Z TO 161535Z DEC IN AREA BOUND BY        34-28.00N 120-28.00W, 33-33.00N 121-04.00W,        31-18.00N 123-36.00W, 31-33.00N 123-44.00W,        31-57.00N 123-32.00W, 32-45.00N 122-25.00W,        34-39.00N 120-49.00W, 34-46.00N 120-38.00W.     B. 101350Z TO 101553Z DEC, ALTERNATE        1350Z TO</description>
       <MultiGeometry>
@@ -37,26 +57,6 @@
           <outerBoundaryIs>
             <LinearRing>
               <coordinates>-123.983333,31.65,0 -123.733333,31.55,0 -123.45,31.05,0 -123.5,30.816667,0 -123.933333,30.633333,0 -124.183333,30.733333,0 -124.466667,31.25,0 -124.416667,31.466667,0 -123.983333,31.65,0</coordinates>
-            </LinearRing>
-          </outerBoundaryIs>
-        </Polygon>
-      </MultiGeometry>
-    </Placemark>
-    <Placemark>
-      <name>NAVAREA XII 857/26</name>
-      <description>291615Z NOV 26  NAVAREA XII 857/26.  NORTH PACIFIC.  CALIFORNIA.  1. HAZARDOUS OPERATIONS, ROCKET LAUNCHING:     A. 061544Z TO 061629Z DEC, ALTERNATE        071540Z TO 071624Z, 081535Z TO 081620Z,        091531Z TO 091615Z, 101526Z TO 101610Z,        111521Z TO 111606Z, AND        121517Z TO 121601Z DEC IN AREA BOUND BY        30-20.00N 120-35.00W, 30-23.00N 120-28.00W,        31-04.00N 120-17.00W, 31-34.00N 120-28.00W,        33-54.00N 120-28.00W, 34-14.00N 120-23.00W,        34-27.00N 120-23.0</description>
-      <MultiGeometry>
-        <Polygon>
-          <outerBoundaryIs>
-            <LinearRing>
-              <coordinates>-120.583333,30.333333,0 -120.466667,30.383333,0 -120.283333,31.066667,0 -120.466667,31.566667,0 -120.466667,33.9,0 -120.383333,34.233333,0 -120.383333,34.45,0 -120.616667,34.733333,0 -120.733333,34.6,0 -120.666667,33.916667,0 -120.7,31.566667,0 -120.8,31.016667,0 -120.583333,30.333333,0</coordinates>
-            </LinearRing>
-          </outerBoundaryIs>
-        </Polygon>
-        <Polygon>
-          <outerBoundaryIs>
-            <LinearRing>
-              <coordinates>-120.4,30.416667,0 -120.15,30.316667,0 -119.866667,29.8,0 -119.9,29.566667,0 -120.316667,29.383333,0 -120.583333,29.5,0 -120.866667,30.0,0 -120.816667,30.233333,0 -120.4,30.416667,0</coordinates>
             </LinearRing>
           </outerBoundaryIs>
         </Polygon>
@@ -99,6 +99,17 @@
           </outerBoundaryIs>
         </Polygon>
       </MultiGeometry>
+    </Placemark>
+    <Placemark>
+      <name>HYDROPAC 3642/26</name>
+      <description>080334Z DEC 26  HYDROPAC 3642/26.  SOUTH PACIFIC.  1. HAZARDOUS OPERATIONS, SPACE DEBRIS     130205Z TO 130643Z, 140156Z TO 140634Z,     150147Z TO 150625Z, 160138Z TO 160616Z,     170129Z TO 170607Z, 180120Z TO 180558Z,     AND 190111Z TO 190549Z DEC     IN AREA BOUND BY     27-48.00S 136-13.00W, 27-19.00S 133-10.00W,     43-24.00S 129-14.00W, 59-13.00S 122-24.00W,     59-42.00S 127-43.00W, 43-51.00S 133-07.00W.  2. CANCEL THIS MSG 190649Z DEC 26.</description>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>-136.216667,-27.8,0 -133.166667,-27.316667,0 -129.233333,-43.4,0 -122.4,-59.216667,0 -127.716667,-59.7,0 -133.116667,-43.85,0 -136.216667,-27.8,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
     </Placemark>
     <Placemark>
       <name>HYDROPAC 3624/26</name>
@@ -149,17 +160,6 @@
         <outerBoundaryIs>
           <LinearRing>
             <coordinates>144.446667,31.237167,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
-    </Placemark>
-    <Placemark>
-      <name>HYDROPAC 3560/26</name>
-      <description>291622Z NOV 26  HYDROPAC 3560/26.  SOUTH ATLANTIC.  INDIAN OCEAN.  1. HAZARDOUS OPERATIONS, SPACE DEBRIS     061800Z TO 061853Z, 071756Z TO 071848Z,     081751Z TO 081844Z, 091747Z TO 091839Z,     101742Z TO 101834Z, 111737Z TO 111830Z     AND 121733Z TO 121825Z DEC     IN AREA BOUND BY     37-42.00S 022-18.00E, 37-38.00S 025-34.00E,     47-48.00S 025-14.00E, 59-54.00S 024-45.00E,     59-54.00S 019-58.00E, 47-40.00S 021-21.00E.  2. CANCEL THIS MSG 121925Z DEC 26.</description>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>22.3,-37.7,0 25.566667,-37.633333,0 25.233333,-47.8,0 24.75,-59.9,0 19.966667,-59.9,0 21.35,-47.666667,0 22.3,-37.7,0</coordinates>
           </LinearRing>
         </outerBoundaryIs>
       </Polygon>
