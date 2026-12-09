@@ -3,20 +3,34 @@
   <Document>
     <name>Maritime Warnings</name>
     <Placemark>
-      <name>NAVAREA IV 1175/26</name>
-      <description>040238Z DEC 26  NAVAREA IV 1175/26.  NORTH ATLANTIC.  VIRGINIA.  1. HAZARDOUS OPERATIONS, ROCKET LAUNCHING     081700Z TO 082215Z DEC, ALTERNATE     1700Z TO 2215Z DAILY 09 AND 10 DEC     IN AREAS BOUND BY:     A. 37-50.00N 075-29.00W, 37-53.00N 075-25.00W,        37-53.00N 075-23.00W, 37-50.00N 075-06.00W,        37-44.00N 075-05.00W, 37-38.00N 075-10.00W,        37-35.00N 075-17.00W, 37-46.00N 075-30.00W.     B. 37-27.00N 075-01.00W, 37-41.00N 074-53.00W,        37-47.00N 074-38.00W, 37-42.00N</description>
+      <name>NAVAREA IV 1194/26</name>
+      <description>010125Z DEC 26  NAVAREA IV 1194/26.  NORTH ATLANTIC.  VIRGINIA.  1. HAZARDOUS OPERATIONS, ROCKET LAUNCHING     141730Z TO 142315Z DEC, ALTERNATE     1730Z TO 2315Z DAILY 15 THRU 17 DEC     IN AREAS WITHIN:     A. 11 MILES OF 37-45.92N 075-19.38W.     B. 106 MILES OF 35-06.89N 070-49.28W.     C. 256 MILES OF 28-31.61N 061-58.80W.     D. 446 MILES OF 09-12.35N 041-36.43W.  2. CANCEL THIS MSG 180015Z DEC 26.</description>
       <MultiGeometry>
         <Polygon>
           <outerBoundaryIs>
             <LinearRing>
-              <coordinates>-75.483333,37.833333,0 -75.416667,37.883333,0 -75.383333,37.883333,0 -75.1,37.833333,0 -75.083333,37.733333,0 -75.166667,37.633333,0 -75.283333,37.583333,0 -75.5,37.766667,0 -75.483333,37.833333,0</coordinates>
+              <coordinates>-75.323,37.765333,0</coordinates>
             </LinearRing>
           </outerBoundaryIs>
         </Polygon>
         <Polygon>
           <outerBoundaryIs>
             <LinearRing>
-              <coordinates>-75.016667,37.45,0 -74.883333,37.683333,0 -74.633333,37.783333,0 -74.416667,37.7,0 -74.416667,37.483333,0 -74.583333,37.266667,0 -74.816667,37.15,0 -75.0,37.25,0 -75.016667,37.45,0</coordinates>
+              <coordinates>-70.821333,35.114833,0</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>-61.98,28.526833,0</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>-41.607167,9.205833,0</coordinates>
             </LinearRing>
           </outerBoundaryIs>
         </Polygon>
@@ -176,28 +190,6 @@
       </Polygon>
     </Placemark>
     <Placemark>
-      <name>USCG NOTMAR 59028</name>
-      <description>USCG NOTMAR 59028  A) USCG  E) Space Operations/Security Zone/Government Supported (Security)    From: 2026-12-08 To: 2026-12-11    Location:  37-53-11.400N/075-23-21.480W  37-50-00.240N/075-05-30.480W  37-43-42.960N/075-05-11.400W  37-37-35.400N/075-09-34.200W  37-34-56.280N/075-17-15.720W  37-46-10.560N/075-29-39.120W  37-50-13.200N/075-28-56.640W  37-52-54.120N/075-25-27.840W  37-53-11.400N/075-23-21.480W    Wallops Flight Facility, Wallops Island, Virginia, has advised that the areas in the </description>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>-75.3893,37.8865,0 -75.0918,37.8334,0 -75.0865,37.7286,0 -75.1595,37.6265,0 -75.2877,37.5823,0 -75.4942,37.7696,0 -75.4824,37.837,0 -75.4244,37.8817,0 -75.3893,37.8865,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
-    </Placemark>
-    <Placemark>
-      <name>USCG NOTMAR 59029</name>
-      <description>USCG NOTMAR 59029  A) USCG  E) Space Operations/Security Zone/Government Supported (Security)    From: 2026-12-08 To: 2026-12-11    Location:  37-47-20.760N/074-37-42.600W  37-42-19.800N/074-24-45.720W  37-29-03.840N/074-24-57.600W  37-15-34.920N/074-34-58.800W  37-09-23.400N/074-48-46.800W  37-14-33.720N/075-00-21.960W  37-26-50.280N/075-01-28.560W  37-40-56.280N/074-52-52.320W  37-47-20.760N/074-37-42.600W  Wallops Flight Facility, Wallops Island, Virginia, has advised that the areas in the At</description>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>-74.6285,37.7891,0 -74.4127,37.7055,0 -74.416,37.4844,0 -74.583,37.2597,0 -74.813,37.1565,0 -75.0061,37.2427,0 -75.0246,37.4473,0 -74.8812,37.6823,0 -74.6285,37.7891,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
-    </Placemark>
-    <Placemark>
       <name>USCG NOTMAR 59425</name>
       <description>USCG NOTMAR 59425  A) USCG  E) Space Operations/Safety Zone/Government Supported (Safety)    From: 2026-12-14 To: 2026-12-21    Wallops Flight Facility, Wallops Island, Virginia, has advised that the areas in the Atlantic Ocean including the existing Danger Zone off Wallops Island and Chincoteague Inlet will be hazardous to navigation because of a rocket launch on 14 DEC with backup launch dates between 15 and 17 DEC. Contact Wallops Plot via Marine Band VHF-FM channels 12 and 22 or at (757) 824</description>
       <Polygon>
@@ -291,6 +283,48 @@
           </outerBoundaryIs>
         </Polygon>
       </MultiGeometry>
+    </Placemark>
+    <Placemark>
+      <name>NAVAREA IV 1175/26</name>
+      <description>040238Z DEC 26  NAVAREA IV 1175/26.  NORTH ATLANTIC.  VIRGINIA.  1. HAZARDOUS OPERATIONS, ROCKET LAUNCHING     081700Z TO 082215Z DEC, ALTERNATE     1700Z TO 2215Z DAILY 09 AND 10 DEC     IN AREAS BOUND BY:     A. 37-50.00N 075-29.00W, 37-53.00N 075-25.00W,        37-53.00N 075-23.00W, 37-50.00N 075-06.00W,        37-44.00N 075-05.00W, 37-38.00N 075-10.00W,        37-35.00N 075-17.00W, 37-46.00N 075-30.00W.     B. 37-27.00N 075-01.00W, 37-41.00N 074-53.00W,        37-47.00N 074-38.00W, 37-42.00N</description>
+      <MultiGeometry>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>-75.483333,37.833333,0 -75.416667,37.883333,0 -75.383333,37.883333,0 -75.1,37.833333,0 -75.083333,37.733333,0 -75.166667,37.633333,0 -75.283333,37.583333,0 -75.5,37.766667,0 -75.483333,37.833333,0</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>-75.016667,37.45,0 -74.883333,37.683333,0 -74.633333,37.783333,0 -74.416667,37.7,0 -74.416667,37.483333,0 -74.583333,37.266667,0 -74.816667,37.15,0 -75.0,37.25,0 -75.016667,37.45,0</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </MultiGeometry>
+    </Placemark>
+    <Placemark>
+      <name>USCG NOTMAR 59028</name>
+      <description>USCG NOTMAR 59028  A) USCG  E) Space Operations/Security Zone/Government Supported (Security)    From: 2026-12-08 To: 2026-12-11    Location:  37-53-11.400N/075-23-21.480W  37-50-00.240N/075-05-30.480W  37-43-42.960N/075-05-11.400W  37-37-35.400N/075-09-34.200W  37-34-56.280N/075-17-15.720W  37-46-10.560N/075-29-39.120W  37-50-13.200N/075-28-56.640W  37-52-54.120N/075-25-27.840W  37-53-11.400N/075-23-21.480W    Wallops Flight Facility, Wallops Island, Virginia, has advised that the areas in the </description>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>-75.3893,37.8865,0 -75.0918,37.8334,0 -75.0865,37.7286,0 -75.1595,37.6265,0 -75.2877,37.5823,0 -75.4942,37.7696,0 -75.4824,37.837,0 -75.4244,37.8817,0 -75.3893,37.8865,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name>USCG NOTMAR 59029</name>
+      <description>USCG NOTMAR 59029  A) USCG  E) Space Operations/Security Zone/Government Supported (Security)    From: 2026-12-08 To: 2026-12-11    Location:  37-47-20.760N/074-37-42.600W  37-42-19.800N/074-24-45.720W  37-29-03.840N/074-24-57.600W  37-15-34.920N/074-34-58.800W  37-09-23.400N/074-48-46.800W  37-14-33.720N/075-00-21.960W  37-26-50.280N/075-01-28.560W  37-40-56.280N/074-52-52.320W  37-47-20.760N/074-37-42.600W  Wallops Flight Facility, Wallops Island, Virginia, has advised that the areas in the At</description>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>-74.6285,37.7891,0 -74.4127,37.7055,0 -74.416,37.4844,0 -74.583,37.2597,0 -74.813,37.1565,0 -75.0061,37.2427,0 -75.0246,37.4473,0 -74.8812,37.6823,0 -74.6285,37.7891,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
     </Placemark>
     <Placemark>
       <name>NAVAREA XII 857/26</name>
