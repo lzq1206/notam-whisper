@@ -253,17 +253,6 @@
       </Polygon>
     </Placemark>
     <Placemark>
-      <name>USCG NOTMAR 59524</name>
-      <description>USCG NOTMAR 59524  A) USCG  E) Potential for space debris from the reentry of the Starship-Super Heavy Starship | Flight 15 | Starlink g31-1 Stage 2.    Hazardous operations space debris daily from December 16, 2026 to December 17, 2026 between 1217-1544 HST (2217-0144 UTC) in an area bounded by the following coordinates:  09-09N 153-46E,   10-48N 156-18E,   14-04N 162-04E,   16-07N 165-35E,   20-38N 174-31E,   22-43N 179-15E,   24-51N 176-13W,   25-53N 173-20W,   26-04N 171-02W,   28-31N 161-14</description>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>153.0,9.0,0 156.0,48.0,0 162.0,4.0,0 165.0,7.0,0 174.0,38.0,0 179.0,43.0,0 176.0,51.0,0 173.0,53.0,0 171.0,4.0,0 161.0,31.0,0 150.0,33.0,0 150.0,23.0,0 153.0,1.0,0 154.0,46.0,0 157.0,24.0,0 161.0,54.0,0 168.0,11.0,0 173.0,8.0,0 179.0,12.0,0 178.0,21.0,0 174.0,13.0,0 170.0,2.0,0 165.0,11.0,0 159.0,55.0,0 154.0,48.0,0 153.0,9.0,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
-    </Placemark>
-    <Placemark>
       <name>USCG NOTMAR 59667</name>
       <description>USCG NOTMAR 59667  A) USCG  E) Hazardous operations will be conducted for Stratolaunch launch Operation, INGRID operation areas are bounded by the following coordinates and times:  Hazard Area:  36.23333333N, -123.5833333  36.21666667N, -123.7  36.15N,	-123.7333333  35.43333333N, -123.25  35.03333333N, -122.95  34.53333333N, -122.65  34.01666667N, -122.0333333  33.93333333N, -121.8833333  34.2N, -120.9333333  34.55N,	-121.2  34.73333333N, -120.5666667  34.91666667N, -120.7333333  35N, -120.83333</description>
       <Polygon>

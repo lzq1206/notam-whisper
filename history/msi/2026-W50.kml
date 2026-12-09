@@ -198,12 +198,45 @@
       </Polygon>
     </Placemark>
     <Placemark>
-      <name>USCG NOTMAR 59667</name>
-      <description>USCG NOTMAR 59667  A) USCG  E) Hazardous operations will be conducted for Stratolaunch launch Operation, INGRID operation areas are bounded by the following coordinates and times:  Hazard Area:  36.23333333N, -123.5833333  36.21666667N, -123.7  36.15N,	-123.7333333  35.43333333N, -123.25  35.03333333N, -122.95  34.53333333N, -122.65  34.01666667N, -122.0333333  33.93333333N, -121.8833333  34.2N, -120.9333333  34.55N,	-121.2  34.73333333N, -120.5666667  34.91666667N, -120.7333333  35N, -120.83333</description>
+      <name>USCG NOTMAR 59425</name>
+      <description>USCG NOTMAR 59425  A) USCG  E) Space Operations/Safety Zone/Government Supported (Safety)    From: 2026-12-14 To: 2026-12-21    Wallops Flight Facility, Wallops Island, Virginia, has advised that the areas in the Atlantic Ocean including the existing Danger Zone off Wallops Island and Chincoteague Inlet will be hazardous to navigation because of a rocket launch on 14 DEC with backup launch dates between 15 and 17 DEC. Contact Wallops Plot via Marine Band VHF-FM channels 12 and 22 or at (757) 824</description>
       <Polygon>
         <outerBoundaryIs>
           <LinearRing>
-            <coordinates>-123.583333,36.233333,0 -123.7,36.216667,0 -123.733333,36.15,0 -123.25,35.433333,0 -122.95,35.033333,0 -122.65,34.533333,0 -122.033333,34.016667,0 -121.883333,33.933333,0 -120.933333,34.2,0 -121.2,34.55,0 -120.566667,34.733333,0 -120.733333,34.916667,0 -120.833333,35.0,0 -121.116667,35.15,0 -122.633333,35.283333,0 -123.133333,36.066667,0 -123.583333,36.233333,0</coordinates>
+            <coordinates>-75.43,37.87,0 -75.48,37.86,0 -75.51,37.85,0 -75.51,37.82,0 -75.47,37.79,0 -75.25,37.67,0 -75.17,37.66,0 -75.2,37.8,0 -75.28,37.86,0 -75.43,37.87,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name>USCG NOTMAR 59426</name>
+      <description>USCG NOTMAR 59426  A) USCG  E) Space Operations/Safety Zone/Commercial (Safety)    From: 2026-12-14 To: 2026-12-21    Location:  36-40-48.000N/071-45-36.000W  34-36-00.000N/069-13-12.000W  33-31-48.000N/070-05-60.000W  35-35-24.000N/072-39-36.000W  36-40-48.000N/071-45-36.000W  Wallops Flight Facility, Wallops Island, Virginia, has advised that the areas in the Atlantic Ocean including the existing Danger Zone off Wallops Island and Chincoteague Inlet will be hazardous to navigation because of a</description>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>-71.76,36.68,0 -69.22,34.6,0 -70.1,33.53,0 -72.66,35.59,0 -71.76,36.68,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name>USCG NOTMAR 59427</name>
+      <description>USCG NOTMAR 59427  A) USCG  E) Space Operations/Safety Zone/Commercial (Safety)    From: 2026-12-14 To: 2026-12-21    Location:  31-35-24.000N/064-25-12.000W  26-55-12.000N/058-41-24.000W  25-16-48.000N/059-53-60.000W  29-54-36.000N/065-49-12.000W  31-35-24.000N/064-25-12.000W    Wallops Flight Facility, Wallops Island, Virginia, has advised that the areas in the Atlantic Ocean including the existing Danger Zone off Wallops Island and Chincoteague Inlet will be hazardous to navigation because of</description>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>-64.42,31.59,0 -58.69,26.92,0 -59.9,25.28,0 -65.82,29.91,0 -64.42,31.59,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name>USCG NOTMAR 59435</name>
+      <description>USCG NOTMAR 59435  A) USCG  E) Space Operations/Safety Zone/Commercial (Safety)    From: 2026-12-14 To: 2026-12-21    Location:  15-27-36.000N/044-58-12.000W  05-15-00.000N/035-27-36.000W  02-56-24.000N/038-01-12.000W  13-01-12.000N/047-52-48.000W  15-27-36.000N/044-58-12.000W  Wallops Flight Facility, Wallops Island, Virginia, has advised that the areas in the Atlantic Ocean including the existing Danger Zone off Wallops Island and Chincoteague Inlet will be hazardous to navigation because of a</description>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>-44.97,15.46,0 -35.46,5.25,0 -38.02,2.94,0 -47.88,13.02,0 -44.97,15.46,0</coordinates>
           </LinearRing>
         </outerBoundaryIs>
       </Polygon>
@@ -342,33 +375,6 @@
       </Polygon>
     </Placemark>
     <Placemark>
-      <name>NAVAREA XII 847/26</name>
-      <description>252116Z NOV 26  NAVAREA XII 847/26.  NORTH PACIFIC.  CALIFORNIA.  1. HAZARDOUS OPERATIONS, ROCKET LAUNCHING:     A. 022030Z TO 022353Z DEC, ALTERNATE        032016Z TO 032339Z, 042002Z TO 042325Z,        051948Z TO 052311Z, 061934Z TO 062257Z,        071920Z TO 072243Z AND        081906Z TO 082229Z DEC IN AREAS BOUND BY        34-19.00N 120-34.00W, 34-27.00N 120-37.00W,        34-36.00N 120-39.00W, 34-40.00N 120-38.00W,        34-31.00N 120-18.00W, 34-12.00N 120-06.00W,        33-15.00N 119-38.0</description>
-      <MultiGeometry>
-        <Polygon>
-          <outerBoundaryIs>
-            <LinearRing>
-              <coordinates>-120.566667,34.316667,0 -120.616667,34.45,0 -120.65,34.6,0 -120.633333,34.666667,0 -120.3,34.516667,0 -120.1,34.2,0 -119.633333,33.25,0 -119.3,32.5,0 -119.133333,32.083333,0 -119.15,32.083333,0 -120.566667,34.316667,0</coordinates>
-            </LinearRing>
-          </outerBoundaryIs>
-        </Polygon>
-        <Polygon>
-          <outerBoundaryIs>
-            <LinearRing>
-              <coordinates>-118.516667,30.433333,0 -118.783333,31.383333,0 -118.25,30.766667,0 -117.65,29.8,0 -117.9,29.866667,0 -118.2,29.583333,0 -118.516667,30.433333,0</coordinates>
-            </LinearRing>
-          </outerBoundaryIs>
-        </Polygon>
-        <Polygon>
-          <outerBoundaryIs>
-            <LinearRing>
-              <coordinates>-118.033333,29.25,0 -118.133333,29.4,0 -118.2,29.583333,0 -117.9,29.866667,0 -117.65,29.8,0 -117.266667,29.6,0 -117.316667,28.833333,0 -117.316667,28.25,0 -117.35,28.266667,0 -117.816667,28.833333,0 -117.983333,29.033333,0 -118.033333,29.25,0</coordinates>
-            </LinearRing>
-          </outerBoundaryIs>
-        </Polygon>
-      </MultiGeometry>
-    </Placemark>
-    <Placemark>
       <name>HYDROPAC 3544/26</name>
       <description>292014Z NOV 26  HYDROPAC 3544/26.  GREAT AUSTRALIAN BIGHT.  AUSTRALIA.  1. HAZARDOUS OPERATIONS, SPACE DEBRIS     1150Z TO 1720Z DAILY 04 THRU 11 DEC     IN AREA BOUND BY     32-01.64S 132-15.12E, 32-36.62S 131-29.95E,     32-25.77S 131-14.20E, 31-43.81S 131-51.58E.  2. CANCEL THIS MSG 111820Z DEC 26.</description>
       <Polygon>
@@ -389,44 +395,6 @@
           </LinearRing>
         </outerBoundaryIs>
       </Polygon>
-    </Placemark>
-    <Placemark>
-      <name>HYDROPAC 3503/26</name>
-      <description>270441Z NOV 26  HYDROPAC 3503/26.  SOUTH PACIFIC.  1. HAZARDOUS OPERATIONS, SPACE DEBRIS     022217Z TO 030155Z, 032203Z TO 040141Z,     042149Z TO 050127Z, 052135Z TO 060113Z,     062121Z TO 070059Z, 072107Z TO 080045Z     AND 082053Z TO 090031Z DEC     IN AREA BOUND BY     27-59.00S 122-44.00W, 27-09.00S 120-43.00W,     38-21.00S 115-04.00W, 49-09.00S 107-22.00W,     59-09.00S 095-34.00W, 59-58.00S 099-05.00W,     44-34.00S 114-13.00W.  2. CANCEL THIS MSG 090131Z DEC 26.</description>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>-122.733333,-27.983333,0 -120.716667,-27.15,0 -115.066667,-38.35,0 -107.366667,-49.15,0 -95.566667,-59.15,0 -99.083333,-59.966667,0 -114.216667,-44.566667,0 -122.733333,-27.983333,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
-    </Placemark>
-    <Placemark>
-      <name>USCG NOTMAR 59333</name>
-      <description>USCG NOTMAR 59333  A) USCG  E) Hazardous operations will be conducted for Space X, NROL-132 Launch Operations. Hazardous operation areas are bounded by the following coordinates and times:  Hazard Area A:   32.08333333N, -119.13333333W  32.5N, -119.3W  33.25N, -119.63333333W  34.2N, -120.1W  34.51666667N, -120.3W  34.66666667N, -120.63333333W  34.6N, -120.65W  34.45N -120.61666667W  34.31666667N, -120.56666667W  32.08333333N, -119.15W (TO BEGINNING)                 022030Z DEC TO 022353Z DEC 202</description>
-      <MultiGeometry>
-        <Polygon>
-          <outerBoundaryIs>
-            <LinearRing>
-              <coordinates>-119.133333,32.083333,0 -119.3,32.5,0 -119.633333,33.25,0 -120.1,34.2,0 -120.3,34.516667,0 -120.633333,34.666667,0 -120.65,34.6,0 -120.616667,34.45,0 -120.566667,34.316667,0 -119.15,32.083333,0 -119.133333,32.083333,0</coordinates>
-            </LinearRing>
-          </outerBoundaryIs>
-        </Polygon>
-        <Polygon>
-          <outerBoundaryIs>
-            <LinearRing>
-              <coordinates>-118.25,30.766667,0 -118.783333,31.383333,0 -118.516667,30.433333,0 -118.2,29.583333,0 -117.9,29.866667,0 -117.65,29.8,0 -118.25,30.766667,0</coordinates>
-            </LinearRing>
-          </outerBoundaryIs>
-        </Polygon>
-        <Polygon>
-          <outerBoundaryIs>
-            <LinearRing>
-              <coordinates>-117.983333,29.033333,0 -118.033333,29.25,0 -118.133333,29.4,0 -118.2,29.583333,0 -117.9,29.866667,0 -117.65,29.8,0 -117.266667,29.6,0 -117.316667,28.833333,0 -117.316667,28.25,0 -117.35,28.266667,0 -117.816667,28.833333,0 -117.983333,29.033333,0</coordinates>
-            </LinearRing>
-          </outerBoundaryIs>
-        </Polygon>
-      </MultiGeometry>
     </Placemark>
     <Placemark>
       <name>USCG NOTMAR 59369</name>
