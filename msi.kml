@@ -295,5 +295,32 @@
         </Polygon>
       </MultiGeometry>
     </Placemark>
+    <Placemark>
+      <name>USCG NOTMAR 60117</name>
+      <description>USCG NOTMAR 60117  A) USCG  E) Hazardous operations will be conducted for Space X, R-8 Launch Operations. Hazardous operation areas are bounded by the following coordinates and times:    Hazard Area A:   32.08333333N	-119.13333333W  32.5N	-119.3W  33.25N	-119.63333333W  34.2N	-120.1W  34.51666667N	-120.3W  34.66666667N	-120.63333333W  34.6N	-120.65W  34.45N	-120.61666667W  34.31666667N	-120.56666667W  32.08333333N	-119.15W   (TO BEGINNING)  Hazard Times:               160235Z DEC TO 160658Z DEC </description>
+      <MultiGeometry>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>-119.133333,32.083333,0 -119.3,32.5,0 -119.633333,33.25,0 -120.1,34.2,0 -120.3,34.516667,0 -120.633333,34.666667,0 -120.65,34.6,0 -120.616667,34.45,0 -120.566667,34.316667,0 -119.15,32.083333,0 -119.133333,32.083333,0</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>-118.25,30.766667,0 -118.783333,31.383333,0 -118.516667,30.433333,0 -118.2,29.583333,0 -117.9,29.866667,0 -117.65,29.8,0 -118.25,30.766667,0</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>-117.983333,29.033333,0 -118.033333,29.25,0 -118.133333,29.4,0 -118.2,29.583333,0 -117.9,29.866667,0 -117.65,29.8,0 -117.266667,29.6,0 -117.316667,28.833333,0 -117.316667,28.25,0 -117.35,28.266667,0 -117.816667,28.833333,0 -117.983333,29.033333,0</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </MultiGeometry>
+    </Placemark>
   </Document>
 </kml>
