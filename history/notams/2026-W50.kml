@@ -54,6 +54,54 @@
       </Polygon>
     </Placemark>
     <Placemark>
+      <name>FDC 6/2667</name>
+      <description>FDC 6/2667 AIRSPACE SPACE OPERATIONS TFR. WALLOPS, VA, Thursday, December 17, 2026 Local. NOTAM Number : FDC 6/2667 Download shapefiles Issue Date : December 11, 2026 at 1702 UTC Location : WALLOPS, Virginia Beginning Date and Time : December 17, 2026 at 1720 UTC Ending Date and Time : December 17, 2026 at 2315 UTC Reason for NOTAM : Space Operations Area Type : Space Operations Replaced NOTAM(s) : N/A Pilots May Contact : WASHINGTON (ZDC) ARTCC, 703-771-3470 Jump To: Affected Areas Operating Re</description>
+      <styleUrl>#polyStyle</styleUrl>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>-75.45,37.95,0 -75.35,37.916667,0 -74.983333,37.966667,0 -75.05,37.9,0 -75.15,37.733333,0 -75.333333,37.633333,0 -75.516667,37.666667,0 -75.516667,37.85,0 -75.45,37.95,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name>FDC 6/2665</name>
+      <description>FDC 6/2665 AIRSPACE SPACE OPERATIONS TFR. WALLOPS, VA, Wednesday, December 16, 2026 Local. NOTAM Number : FDC 6/2665 Download shapefiles Issue Date : December 11, 2026 at 1701 UTC Location : WALLOPS, Virginia Beginning Date and Time : December 16, 2026 at 1720 UTC Ending Date and Time : December 16, 2026 at 2315 UTC Reason for NOTAM : Space Operations Area Type : Space Operations Replaced NOTAM(s) : N/A Pilots May Contact : WASHINGTON (ZDC) ARTCC, 703-771-3470 Jump To: Affected Areas Operating R</description>
+      <styleUrl>#polyStyle</styleUrl>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>-75.45,37.95,0 -75.35,37.916667,0 -74.983333,37.966667,0 -75.05,37.9,0 -75.15,37.733333,0 -75.333333,37.633333,0 -75.516667,37.666667,0 -75.516667,37.85,0 -75.45,37.95,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name>FDC 6/2661</name>
+      <description>FDC 6/2661 AIRSPACE SPACE OPERATIONS TFR. WALLOPS, VA, Tuesday, December 15, 2026 Local. NOTAM Number : FDC 6/2661 Download shapefiles Issue Date : December 11, 2026 at 1658 UTC Location : WALLOPS, Virginia Beginning Date and Time : December 15, 2026 at 1720 UTC Ending Date and Time : December 15, 2026 at 2315 UTC Reason for NOTAM : Space Operations Area Type : Space Operations Replaced NOTAM(s) : N/A Pilots May Contact : WASHINGTON (ZDC) ARTCC, 703-771-3470 Jump To: Affected Areas Operating Res</description>
+      <styleUrl>#polyStyle</styleUrl>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>-75.45,37.95,0 -75.35,37.916667,0 -74.983333,37.966667,0 -75.05,37.9,0 -75.15,37.733333,0 -75.333333,37.633333,0 -75.516667,37.666667,0 -75.516667,37.85,0 -75.45,37.95,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name>FDC 6/2653</name>
+      <description>FDC 6/2653 AIRSPACE SPACE OPERATIONS TFR. WALLOPS, VA, Monday, December 14, 2026 Local. NOTAM Number : FDC 6/2653 Download shapefiles Issue Date : December 11, 2026 at 1641 UTC Location : WALLOPS, Virginia Beginning Date and Time : December 14, 2026 at 1720 UTC Ending Date and Time : December 14, 2026 at 2315 UTC Reason for NOTAM : Space Operations Area Type : Space Operations Replaced NOTAM(s) : N/A Pilots May Contact : WASHINGTON (ZDC) ARTCC, 703-771-3470 Jump To: Affected Areas Operating Rest</description>
+      <styleUrl>#polyStyle</styleUrl>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>-75.45,37.95,0 -75.35,37.916667,0 -74.983333,37.966667,0 -75.05,37.9,0 -75.15,37.733333,0 -75.333333,37.633333,0 -75.516667,37.666667,0 -75.516667,37.85,0 -75.45,37.95,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
       <name>A1901/26</name>
       <description>A1901/26 NOTAMR A1892/26  Q)AYPM/QRALW/IV/NBO/W/000/999/  A)AYPM B)2612150315 C)2612150446  E)CTN FOREIGN UNBURNED DEBRIS EXP TO FALL WI AYPM FIR (SOLOMON SEA),  AREA BOUNDED BY 09 15 S 154 50 E - 09 25 S 154 37 E - 06 49  S 152 51 E - 06 40 S 153 04 E - 09 15 S 154 50 E, DUE TO AEROSPACE  FLT ACT.  F)SFC G)UNL    CREATED: 11 DEC 2026 03:49  SOURCE: AYPMYNYX</description>
       <styleUrl>#polyStyle</styleUrl>
@@ -150,13 +198,25 @@
       </Polygon>
     </Placemark>
     <Placemark>
-      <name>P6145/26</name>
-      <description>P6145/26 NOTAMN  Q)RJJJ/QXXXX/IV/NBO/E/000/999/2618N12945E040  A)RJJJ B)2612170200 C)2612220600  D)0200/0600  E)DUE TO AN AEROSPACE FLIGHT ACTIVITY, THE FLIGHT SAFETY OF THE  AIRCRAFT IN FOLLOWING AREA MAY BE AFFECTED THRU DEC 17-22 2026.    AREA1:  2553N13019E - 2543N13005E - 2627N12925E - 2637N12939E - 2553N13019E    AREA2:  2609N13005E - 2559N12951E - 2643N12911E - 2653N12925E - 2609N13005E    ALTITUDE:  SFC - UNL    RMK: ATC WILL NOT CLEAR IFR FLT THRU THIS AREA FOR THE FLIGHT SAFETY.  F)SFC</description>
+      <name>P6288/26</name>
+      <description>P6288/26 NOTAMN  Q)RJJJ/QXXXX/IV/NBO/E/000/999/2630N15445E573  A)RJJJ B)2612202345 C)2612270316  D)2345/0316  E)DUE TO AN AEROSPACE FLIGHT ACTIVITY, THE FLIGHT SAFETY OF THE  AIRCRAFT IN FOLLOWING AREA MAY BE AFFECTED THRU DEC 20-27 2026,  2345-0316 DLY    AREA:  2356N14437E - 2609N15114E - 2746N15636E - 2927N16500E - 2824N16500E  - 2812N16345E - 2700N15749E - 2700N15500E - 2620N15500E - 2327N14449E  - 2356N14437E    ALTITUDE:  SFC - UNL    RMK: ATC WILL NOT CLEAR IFR FLT THRU THIS AREA FOR THE </description>
       <styleUrl>#polyStyle</styleUrl>
       <Polygon>
         <outerBoundaryIs>
           <LinearRing>
-            <coordinates>129.183333,26.716667,0 129.416667,26.45,0 130.083333,25.716667,0 130.316667,25.883333,0 130.083333,26.15,0 129.416667,26.883333,0 129.183333,26.716667,0</coordinates>
+            <coordinates>144.616667,23.933333,0 151.233333,26.15,0 156.6,27.766667,0 165.0,29.45,0 165.0,28.4,0 163.75,28.2,0 157.816667,27.0,0 155.0,27.0,0 155.0,26.333333,0 144.816667,23.45,0 144.616667,23.933333,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name>P6290/26</name>
+      <description>P6290/26 NOTAMN  Q)RJJJ/QXXXX/IV/NBO/E/000/999/2621N12944E040  A)RJJJ B)2612150313 C)2612150448  E)DUE TO AN AEROSPACE FLIGHT ACTIVITY, THE FLIGHT SAFETY OF THE  AIRCRAFT IN FOLLOWING AREA MAY BE AFFECTED ON DEC 15 2026.    AREA1:  2555N13017E - 2545N13003E - 2630N12922E - 2640N12937E - 2555N13017E    AREA2:  2611N13003E - 2600N12949E - 2645N12909E - 2656N12923E - 2611N13003E    ALTITUDE:  SFC - UNL    RMK: ATC WILL NOT CLEAR IFR FLT THRU THIS AREA FOR THE FLIGHT SAFETY.  F)SFC G)UNL    CREATED:</description>
+      <styleUrl>#polyStyle</styleUrl>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>129.15,26.75,0 129.366667,26.5,0 129.816667,26.0,0 130.05,25.75,0 130.283333,25.916667,0 130.05,26.183333,0 129.383333,26.933333,0 129.15,26.75,0</coordinates>
           </LinearRing>
         </outerBoundaryIs>
       </Polygon>
@@ -354,6 +414,30 @@
       </Polygon>
     </Placemark>
     <Placemark>
+      <name>G0417/26</name>
+      <description>G0417/26 NOTAMN  Q) SOOO/QWMLW/IV/BO /W /000/999/0815N05132W040  A) SOOO B) 2612172336 C) 2612270106  D) 2336-0106  E) RISK OF ELEMENTS FALLOUT DURING LAUNCH OF ROCKET ARIANE6 (VA267) :  LATERAL LIMITS (ZA/VA272) :  085200N 0512300W  084800N 0511200W  073800N 0514100W  074200N 0515200W  085200N 0512300W  F) SFC G) UNL    CREATED: 11 DEC 2026 14:50  SOURCE: EUECYIYN</description>
+      <styleUrl>#polyStyle</styleUrl>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>-51.383333,8.866667,0 -51.2,8.8,0 -51.683333,7.633333,0 -51.866667,7.7,0 -51.383333,8.866667,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name>G0420/26</name>
+      <description>G0420/26 NOTAMN  Q) SOOO/QWMLW/IV/BO /W /000/999/0949N05124W047  A) SOOO B) 2612172336 C) 2612270106  D) 2336-0106  E) RISK OF ELEMENTS FALLOUT DURING LAUNCH OF ROCKET ARIANE6 (VA266) :  LATERAL LIMITS (ZB/VA272) :  103500N 0512300W  102900N 0510100W  090300N 0512400W  090900N 0514600W  103500N 0512300W  F) SFC G) UNL    CREATED: 11 DEC 2026 14:58  SOURCE: EUECYIYN</description>
+      <styleUrl>#polyStyle</styleUrl>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>-51.383333,10.583333,0 -51.016667,10.483333,0 -51.4,9.05,0 -51.766667,9.15,0 -51.383333,10.583333,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
       <name>N0104/26</name>
       <description>N0104/26 NOTAMN  Q) SBAO/QRDCA/IV/BO/W/000/999/0450N03744W138  A) SBAO  B) 2612141730 C) 2612180034  D) DAILY 1730-0034  E) TEMPORARY DANGEROUS AREA (REENTRY OF THE BLIZZARD MISSION ROCKET) WI COORD 050000N0400000W - 054100N0384000W - 062500N0372000W - 063500N0370500W - 064400N0364800W - 051500N0352800W - 025600N0380100W - 050000N0400000W ACT  F) SFC G) UNL    CREATED: 09 DEC 2026 16:38  SOURCE: SBRJYNYX</description>
       <styleUrl>#polyStyle</styleUrl>
@@ -378,6 +462,18 @@
       </Polygon>
     </Placemark>
     <Placemark>
+      <name>R0246/26</name>
+      <description>R0246/26 NOTAMN   Q)SCIZ/QRDCA/IV/BO/W/000/999/3735S11212W500  A)SCIZ B)2612160422 C)2612220737  D)16 0422-0900, 17 0408-0846, 18 0354-0832, 19 0341-0819, 20  0327-0805, 21 0313-0751, 22 0259-0737  E)ZONE ...D... ACT DUE TO SPACEX R-8. BOUNDED BY COORD:  3000S/12153W  3000S/12000W  2843S/12000W  3821S/11504W  4909S/10722W  5909S/09534W  5958S/09905W  4434S/11413W  INSTRUCTIONS: SANTIAGO OCEANICO CONTROL 10024KHZ  F)SFC G)UNL    CREATED: 11 DEC 2026 15:28  SOURCE: SCSCYNYX</description>
+      <styleUrl>#polyStyle</styleUrl>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>-121.883333,-30.0,0 -120.0,-30.0,0 -120.0,-28.716667,0 -115.066667,-38.35,0 -107.366667,-49.15,0 -95.566667,-59.15,0 -99.083333,-59.966667,0 -114.216667,-44.566667,0 -121.883333,-30.0,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
       <name>W4327/26</name>
       <description>W4327/26 NOTAMN   Q)SCIZ/QXXXX/IV/BO/W/000/999/5154S12831W096  A)SCIZ B)2612130205 C)2612190549  D)13 BTN 0205-0643 14 BTN 0156-0634 15 BTN 0147-0625  16 BTN 0138-0616 17 BTN 0129-0607 18 BTN 0120-0558  19 BTN 0111-0549  E)ZONE ...D... IN WATERS OCEAN PACIFIC DUE TO SPACE VEHICLE RE-ENTRY  AND SPLASHDOWN ACTIVITY. THE AFFECTED AREA IS BOUNDED BY NXT GEO  COORD:  594200S / 1274300W  512600S / 1310000W  365700S / 1310000W  591300S / 1222400W  594200S / 1274300W  INSTRUCTIONS: SANTIAGO OCEANIC CONT</description>
       <styleUrl>#polyStyle</styleUrl>
@@ -385,6 +481,18 @@
         <outerBoundaryIs>
           <LinearRing>
             <coordinates>-127.716667,-59.7,0 -131.0,-51.433333,0 -131.0,-36.95,0 -122.4,-59.216667,0 -127.716667,-59.7,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name>P6145/26</name>
+      <description>P6145/26 NOTAMN  Q)RJJJ/QXXXX/IV/NBO/E/000/999/2618N12945E040  A)RJJJ B)2612170200 C)2612220600  D)0200/0600  E)DUE TO AN AEROSPACE FLIGHT ACTIVITY, THE FLIGHT SAFETY OF THE  AIRCRAFT IN FOLLOWING AREA MAY BE AFFECTED THRU DEC 17-22 2026.    AREA1:  2553N13019E - 2543N13005E - 2627N12925E - 2637N12939E - 2553N13019E    AREA2:  2609N13005E - 2559N12951E - 2643N12911E - 2653N12925E - 2609N13005E    ALTITUDE:  SFC - UNL    RMK: ATC WILL NOT CLEAR IFR FLT THRU THIS AREA FOR THE FLIGHT SAFETY.  F)SFC</description>
+      <styleUrl>#polyStyle</styleUrl>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>129.183333,26.716667,0 129.416667,26.45,0 130.083333,25.716667,0 130.316667,25.883333,0 130.083333,26.15,0 129.416667,26.883333,0 129.183333,26.716667,0</coordinates>
           </LinearRing>
         </outerBoundaryIs>
       </Polygon>
@@ -445,42 +553,6 @@
         <outerBoundaryIs>
           <LinearRing>
             <coordinates>-132.583333,-30.0,0 -131.0,-36.95,0 -131.0,-51.433333,0 -135.85,-30.0,0 -132.583333,-30.0,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
-    </Placemark>
-    <Placemark>
-      <name>B5951/26</name>
-      <description>B5951/26 NOTAMN  Q) NZZC/QRDCA/IV/BO /W /000/999/3920S17809E030  A) NZZC B) 2612111315 C) 2612111435  E) TEMPO DANGER AREA NZD034 (MAHIA EAST CAPE) IS PRESCRIBED AS FLW:  EXCLUDING THAT AREA CO-INCIDENT WITH NZR401, ALL THAT AIRSPACE   BOUNDED BY A LINE JOINING:  39 27 36.00 S 177 36 32.80 E  39 06 00.00 S 177 36 32.80 E  39 06 00.00 S 177 54 00.00 E  39 15 00.00 S 178 45 00.00 E  39 39 36.00 S 178 36 00.00 E  39 27 36.00 S 177 36 32.80 E  ACTIVITY: ROCKET LAUNCH  USING AGENCY: ROCKET LAB LIMITE</description>
-      <styleUrl>#polyStyle</styleUrl>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>177.609167,-39.46,0 177.609167,-39.1,0 177.9,-39.1,0 178.75,-39.25,0 178.6,-39.66,0 177.609167,-39.46,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
-    </Placemark>
-    <Placemark>
-      <name>B5952/26</name>
-      <description>B5952/26 NOTAMN  Q) NZZO/QRDCA/IV/BO /W /000/999/4027S17356W152  A) NZZO B) 2612111315 C) 2612111435  E) TEMPO DANGER AREA NZD035 (NORTH CHATHAM ISLANDS) IS PRESCRIBED AS   FLW:  ALL THAT AIRSPACE BOUNDED BY A LINE JOINING:  39 30 00.00 S 176 54 00.00 W  40 06 00.00 S 170 42 00.00 W  41 18 00.00 S 170 54 00.00 W  40 42 00.00 S 177 12 00.00 W  39 30 00.00 S 176 54 00.00 W  ACTIVITY: ROCKET DEBRIS RETURN  USING AGENCY: ROCKET LAB LIMITED, RANGE CONTROL CENTRE,   TEL +64 28 255 11638  PRESCRIBED PU</description>
-      <styleUrl>#polyStyle</styleUrl>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>-176.9,-39.5,0 -170.7,-40.1,0 -170.9,-41.3,0 -177.2,-40.7,0 -176.9,-39.5,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
-    </Placemark>
-    <Placemark>
-      <name>B5953/26</name>
-      <description>B5953/26 NOTAMN  Q) NZZO/QRDCA/IV/BO /W /000/999/4125S16040W114  A) NZZO B) 2612111315 C) 2612111435  E) TEMPO DANGER AREA NZD036 (AUCKLAND OCEANIC FIR) IS PRESCRIBED AS   FLW:ALL THAT AIRSPACE BOUNDED BY A LINE JOINING:  40 48 00.00 S 163 00 00.00 W  41 00 00.00 S 158 15 00.00 W  42 00 00.00 S 158 18 00.00 W  41 48 00.00 S 163 06 00.00 W  40 48 00.00 S 163 00 00.00 W  ACTIVITY: ROCKET DEBRIS RETURN  USING AGENCY: ROCKET LAB LIMITED, RANGE CONTROL CENTRE, TEL +64 28   255 11638  PRESCRIBED PURSU</description>
-      <styleUrl>#polyStyle</styleUrl>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>-163.0,-40.8,0 -158.25,-41.0,0 -158.3,-42.0,0 -163.1,-41.8,0 -163.0,-40.8,0</coordinates>
           </LinearRing>
         </outerBoundaryIs>
       </Polygon>
