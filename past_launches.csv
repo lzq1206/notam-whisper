@@ -1,4 +1,7 @@
 Launch Date and Time (UTC),Launch Site (Abbrv.),Latitude,Longitude,Launch Vehicle,Official Payload Name,Success,Launch Site (Full)
+2026 DEC 11 1400,VSFB,34.632,-120.611,Falcon 9 Block 5,NROL-53,S,"Space Launch Complex 4E / Vandenberg SFB, CA, USA"
+2026 DEC 11 1330,Plesetsk,62.927319,40.574897,Angara 1.2,Kosmos (Unknown Payload),S,"35/1 / Plesetsk Cosmodrome, Russian Federation"
+2026 DEC 11 0311,TSLC,38.863128,111.589567,Long March 4B,Gaofen 7-02,S,"Launch Complex 9 / Taiyuan Satellite Launch Center, People's Republic of China"
 2026 DEC 09 2327,JSLC,40.960482,100.298059,Long March 4B,Yaogan 56-22 to 27,S,"Launch Area 94 (SLS-2 / 603) / Jiuquan Satellite Launch Center, People's Republic of China"
 2026 DEC 07 1550,VSFB,34.632,-120.611,Falcon 9 Block 5,OneWeb 21,S,"Space Launch Complex 4E / Vandenberg SFB, CA, USA"
 2026 DEC 05 2100,VSFB,34.632,-120.611,Falcon 9 Block 5,NROL-132,S,"Space Launch Complex 4E / Vandenberg SFB, CA, USA"
@@ -33,6 +36,7 @@ Launch Date and Time (UTC),Launch Site (Abbrv.),Latitude,Longitude,Launch Vehicl
 2026 NOV 08 2024,WSLC,19.59755,110.936481,Long March 12,SatNet LEO Group 29,S,"Commercial LC-2 / Wenchang Space Launch Site, People's Republic of China"
 2026 NOV 07 1330,Plesetsk,62.9273,40.45,Soyuz 2.1b Fregat-M,Soyuz 2.1b/Fregat | Glonass-K1? (Kosmos 2621?),S,"43/3 (43L) / Plesetsk Cosmodrome, Russian Federation"
 2026 NOV 07 1322,Plesetsk,62.9273,40.45,Soyuz 2.1b Fregat-M,Soyuz 2.1b/Fregat | Glonass-K1? (Kosmos 2621?),S,"43/3 (43L) / Plesetsk Cosmodrome, Russian Federation"
+2026 NOV 07 1322,Plesetsk,62.9273,40.45,Soyuz 2.1b Fregat-M,Soyuz 2.1b/Fregat | Glonass-K1 No. 21 (Kosmos 2621?),S,"43/3 (43L) / Plesetsk Cosmodrome, Russian Federation"
 2026 NOV 07 0048,VSFB,34.632,-120.611,Falcon 9 Block 5,USSF-432,S,"Space Launch Complex 4E / Vandenberg SFB, CA, USA"
 2026 NOV 06 2337,JSLC,40.969117,100.343333,Ceres-2,4 satellites,S,"Launch Area 95A / Jiuquan Satellite Launch Center, People's Republic of China"
 2026 NOV 05 1558,XSLC,28.247059,102.029008,Long March 2C,Yaogan 51-07 to 09,S,"Launch Complex 3 (LC-3/LA-1) / Xichang Satellite Launch Center, People's Republic of China"
