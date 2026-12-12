@@ -245,26 +245,6 @@
       </Polygon>
     </Placemark>
     <Placemark>
-      <name>USCG NOTMAR 59719</name>
-      <description>USCG NOTMAR 59719  A) USCG  E) Hazardous operations will be conducted for Space X, NROL-53 Launch operations. Hazardous operation areas are bounded by the following coordinates and times:  Hazard Area A:   34.46666667N, -120.46666667W  33.55N, -121.06666667W  31.3N,	-123.6W  31.55N, -123.73333333W  31.95N, -123.53333333W  32.75N, -122.41666667W  34.65N, -120.81666667W  34.76666667N, -120.63333333W (TO BEGINNING)    Hazard Times:  101350Z DEC TO 101534Z DEC 2026---- (PRIMARY)   111350Z DEC TO 111</description>
-      <MultiGeometry>
-        <Polygon>
-          <outerBoundaryIs>
-            <LinearRing>
-              <coordinates>-120.466667,34.466667,0 -121.066667,33.55,0 -123.6,31.3,0 -123.733333,31.55,0 -123.533333,31.95,0 -122.416667,32.75,0 -120.816667,34.65,0 -120.633333,34.766667,0 -120.466667,34.466667,0</coordinates>
-            </LinearRing>
-          </outerBoundaryIs>
-        </Polygon>
-        <Polygon>
-          <outerBoundaryIs>
-            <LinearRing>
-              <coordinates>-123.983333,31.65,0 -123.733333,31.55,0 -123.45,31.05,0 -123.5,30.816667,0 -123.933333,30.633333,0 -124.183333,30.733333,0 -124.466667,31.25,0 -124.416667,31.466667,0 -123.983333,31.65,0</coordinates>
-            </LinearRing>
-          </outerBoundaryIs>
-        </Polygon>
-      </MultiGeometry>
-    </Placemark>
-    <Placemark>
       <name>USCG NOTMAR 59905</name>
       <description>USCG NOTMAR 59905  A) USCG  E) Hazardous operations will be conducted for STRATOLAUNCH, Operation Gaia Hazardous operation areas are bounded by the following coordinates and times:    Hazard Area A:  33.55N, -121.3833333W  34.78333333N, -123.2166667W  35.63333333N, -124.1166667W  35.81666667N, -124W  35.68333333N, -123.5666667W  34.96666667N, -122.5333333W  35.2N, -121.3W  35.2N, -120.9833333W  34.81666667N, -120.5666667W  33.96666667N, -120.8166667W    Hazard Times:                             </description>
       <Polygon>

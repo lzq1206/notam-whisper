@@ -157,17 +157,6 @@
       </Polygon>
     </Placemark>
     <Placemark>
-      <name>HYDROPAC 3578/26</name>
-      <description>021239Z DEC 26  HYDROPAC 3578/26.  NORTH PACIFIC.  1. HAZARDOUS OPERATIONS, ROCKET LAUNCHING     062100Z TO 070800Z DEC, ALTERNATE     2100Z TO 0800Z DAILY 07 THRU 10 DEC     IN AREA WITHIN 25 MILES OF 31-14.23N 144-26.80E.  2. CANCEL THIS MSG 110900Z DEC 26.</description>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>144.446667,31.237167,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
-    </Placemark>
-    <Placemark>
       <name>HYDROARC 353/26</name>
       <description>240142Z NOV 26  HYDROARC 353/26.  BARENTS SEA.  RUSSIA.  1. HAZARDOUS OPERATIONS, ROCKET LAUNCHING     0930Z TO 1100Z AND 1230Z TO 1400Z DAILY     28 NOV THRU 30 DEC IN AREA BOUND BY     74-14.06N 039-11.16E, 73-31.48N 044-22.53E,     69-17.38N 037-51.36E, 70-10.26N 032-40.00E.  2. CANCEL THIS MSG 301500Z DEC 26.</description>
       <Polygon>
@@ -234,26 +223,6 @@
       </Polygon>
     </Placemark>
     <Placemark>
-      <name>USCG NOTMAR 59719</name>
-      <description>USCG NOTMAR 59719  A) USCG  E) Hazardous operations will be conducted for Space X, NROL-53 Launch operations. Hazardous operation areas are bounded by the following coordinates and times:  Hazard Area A:   34.46666667N, -120.46666667W  33.55N, -121.06666667W  31.3N,	-123.6W  31.55N, -123.73333333W  31.95N, -123.53333333W  32.75N, -122.41666667W  34.65N, -120.81666667W  34.76666667N, -120.63333333W (TO BEGINNING)    Hazard Times:  101350Z DEC TO 101534Z DEC 2026---- (PRIMARY)   111350Z DEC TO 111</description>
-      <MultiGeometry>
-        <Polygon>
-          <outerBoundaryIs>
-            <LinearRing>
-              <coordinates>-120.466667,34.466667,0 -121.066667,33.55,0 -123.6,31.3,0 -123.733333,31.55,0 -123.533333,31.95,0 -122.416667,32.75,0 -120.816667,34.65,0 -120.633333,34.766667,0 -120.466667,34.466667,0</coordinates>
-            </LinearRing>
-          </outerBoundaryIs>
-        </Polygon>
-        <Polygon>
-          <outerBoundaryIs>
-            <LinearRing>
-              <coordinates>-123.983333,31.65,0 -123.733333,31.55,0 -123.45,31.05,0 -123.5,30.816667,0 -123.933333,30.633333,0 -124.183333,30.733333,0 -124.466667,31.25,0 -124.416667,31.466667,0 -123.983333,31.65,0</coordinates>
-            </LinearRing>
-          </outerBoundaryIs>
-        </Polygon>
-      </MultiGeometry>
-    </Placemark>
-    <Placemark>
       <name>USCG NOTMAR 59905</name>
       <description>USCG NOTMAR 59905  A) USCG  E) Hazardous operations will be conducted for STRATOLAUNCH, Operation Gaia Hazardous operation areas are bounded by the following coordinates and times:    Hazard Area A:  33.55N, -121.3833333W  34.78333333N, -123.2166667W  35.63333333N, -124.1166667W  35.81666667N, -124W  35.68333333N, -123.5666667W  34.96666667N, -122.5333333W  35.2N, -121.3W  35.2N, -120.9833333W  34.81666667N, -120.5666667W  33.96666667N, -120.8166667W    Hazard Times:                             </description>
       <Polygon>
@@ -312,26 +281,24 @@
       </MultiGeometry>
     </Placemark>
     <Placemark>
-      <name>USCG NOTMAR 59028</name>
-      <description>USCG NOTMAR 59028  A) USCG  E) Space Operations/Security Zone/Government Supported (Security)    From: 2026-12-08 To: 2026-12-11    Location:  37-53-11.400N/075-23-21.480W  37-50-00.240N/075-05-30.480W  37-43-42.960N/075-05-11.400W  37-37-35.400N/075-09-34.200W  37-34-56.280N/075-17-15.720W  37-46-10.560N/075-29-39.120W  37-50-13.200N/075-28-56.640W  37-52-54.120N/075-25-27.840W  37-53-11.400N/075-23-21.480W    Wallops Flight Facility, Wallops Island, Virginia, has advised that the areas in the </description>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>-75.3893,37.8865,0 -75.0918,37.8334,0 -75.0865,37.7286,0 -75.1595,37.6265,0 -75.2877,37.5823,0 -75.4942,37.7696,0 -75.4824,37.837,0 -75.4244,37.8817,0 -75.3893,37.8865,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
-    </Placemark>
-    <Placemark>
-      <name>USCG NOTMAR 59029</name>
-      <description>USCG NOTMAR 59029  A) USCG  E) Space Operations/Security Zone/Government Supported (Security)    From: 2026-12-08 To: 2026-12-11    Location:  37-47-20.760N/074-37-42.600W  37-42-19.800N/074-24-45.720W  37-29-03.840N/074-24-57.600W  37-15-34.920N/074-34-58.800W  37-09-23.400N/074-48-46.800W  37-14-33.720N/075-00-21.960W  37-26-50.280N/075-01-28.560W  37-40-56.280N/074-52-52.320W  37-47-20.760N/074-37-42.600W  Wallops Flight Facility, Wallops Island, Virginia, has advised that the areas in the At</description>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>-74.6285,37.7891,0 -74.4127,37.7055,0 -74.416,37.4844,0 -74.583,37.2597,0 -74.813,37.1565,0 -75.0061,37.2427,0 -75.0246,37.4473,0 -74.8812,37.6823,0 -74.6285,37.7891,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
+      <name>USCG NOTMAR 59719</name>
+      <description>USCG NOTMAR 59719  A) USCG  E) Hazardous operations will be conducted for Space X, NROL-53 Launch operations. Hazardous operation areas are bounded by the following coordinates and times:  Hazard Area A:   34.46666667N, -120.46666667W  33.55N, -121.06666667W  31.3N,	-123.6W  31.55N, -123.73333333W  31.95N, -123.53333333W  32.75N, -122.41666667W  34.65N, -120.81666667W  34.76666667N, -120.63333333W (TO BEGINNING)    Hazard Times:  101350Z DEC TO 101534Z DEC 2026---- (PRIMARY)   111350Z DEC TO 111</description>
+      <MultiGeometry>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>-120.466667,34.466667,0 -121.066667,33.55,0 -123.6,31.3,0 -123.733333,31.55,0 -123.533333,31.95,0 -122.416667,32.75,0 -120.816667,34.65,0 -120.633333,34.766667,0 -120.466667,34.466667,0</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>-123.983333,31.65,0 -123.733333,31.55,0 -123.45,31.05,0 -123.5,30.816667,0 -123.933333,30.633333,0 -124.183333,30.733333,0 -124.466667,31.25,0 -124.416667,31.466667,0 -123.983333,31.65,0</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </MultiGeometry>
     </Placemark>
     <Placemark>
       <name>NAVAREA XII 857/26</name>
@@ -360,17 +327,6 @@
         <outerBoundaryIs>
           <LinearRing>
             <coordinates>22.3,-37.7,0 25.566667,-37.633333,0 25.233333,-47.8,0 24.75,-59.9,0 19.966667,-59.9,0 21.35,-47.666667,0 22.3,-37.7,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
-    </Placemark>
-    <Placemark>
-      <name>HYDROPAC 3544/26</name>
-      <description>292014Z NOV 26  HYDROPAC 3544/26.  GREAT AUSTRALIAN BIGHT.  AUSTRALIA.  1. HAZARDOUS OPERATIONS, SPACE DEBRIS     1150Z TO 1720Z DAILY 04 THRU 11 DEC     IN AREA BOUND BY     32-01.64S 132-15.12E, 32-36.62S 131-29.95E,     32-25.77S 131-14.20E, 31-43.81S 131-51.58E.  2. CANCEL THIS MSG 111820Z DEC 26.</description>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>132.252,-32.027333,0 131.499167,-32.610333,0 131.236667,-32.4295,0 131.859667,-31.730167,0 132.252,-32.027333,0</coordinates>
           </LinearRing>
         </outerBoundaryIs>
       </Polygon>
