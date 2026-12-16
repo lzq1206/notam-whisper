@@ -20,7 +20,6 @@
   <main id="map" aria-label="中国及周边火箭发射和海空警告地图">
   </main>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="https://unpkg.com/leaflet-omnivore@0.3.4/leaflet-omnivore.min.js"></script>
   <script src="suncalc.js"></script>
   <script>
     (() => {
@@ -44,12 +43,12 @@
       // into each output aspect ratio without clipping the coasts.
       map.fitBounds(regionBounds, { animate:false, padding:[0,0] });
 
-      const ready = { launches:false, notams:false, msi:false, notamCsv:false, msiCsv:false };
+      const WORLD_WRAP_OFFSETS = [-360, 0, 360];
+      const ready = { launches:false, notamCsv:false, msiCsv:false };
       const allWarnings=[];
       let launchRecords=[];
-      let layersByKind={};
+      const warningGroup = L.layerGroup().addTo(map);
       const windowStart=Date.now();
-      const windowEnd=windowStart+7*86400000;
       // Match the homepage's default UTC calendar-date filter exactly:
       // today 00:00Z through the end of the date seven days from today.
       const homepageDateStart=new Date();
@@ -57,13 +56,12 @@
       const homepageDateStartTs=homepageDateStart.getTime();
       const homepageDateEndTs=homepageDateStartTs+8*86400000-1;
       let timeline={minTs:Date.now(),maxTs:Date.now()+86400000};
-      const failSoft = (kind, err) => { console.warn(kind, err || 'unavailable'); ready[kind] = true; finishIfReady(); };
       const finishIfReady = () => {
         if (!Object.values(ready).every(Boolean)) return;
-        const visibleLaunchTimes=launchRecords.filter(hasConcreteWidgetLaunchTime).map(x=>parseWidgetDate(x.net||x.window_start||x.win_open||x['Launch Date and Time (UTC)']||'')).filter(ts=>Number.isFinite(ts)&&ts>=windowStart&&ts<=windowEnd);
+        const visibleLaunchTimes=launchRecords.filter(hasConcreteWidgetLaunchTime).map(x=>parseWidgetDate(x.net||x.window_start||x.win_open||x['Launch Date and Time (UTC)']||'')).filter(ts=>Number.isFinite(ts)&&ts>=homepageDateStartTs&&ts<=homepageDateEndTs);
         timeline=getTimelineBounds(allWarnings,visibleLaunchTimes);
+        drawWarnings(allWarnings);
         drawLaunches(launchRecords);
-        styleWarningLayers();
         window.widgetReady = true;
       };
 
@@ -109,6 +107,16 @@
         if(!Number.isFinite(sourceStart)||!Number.isFinite(sourceEnd)||sourceEnd<sourceStart)return false;
         const activeStart=Math.max(sourceStart,startTs),activeEnd=Math.min(sourceEnd,endTs);
         if(activeEnd<activeStart)return false;
+        // Support explicit 10-digit YYMMDDHHMM TO YYMMDDHHMM intervals.
+        const tenDigitPattern=/(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})\s*(?:TO|-)\s*(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})/g;
+        let tenMatch, hasTenDigit=false;
+        while((tenMatch=tenDigitPattern.exec(dLine[1]))){
+          hasTenDigit=true;
+          const sTs=Date.UTC(2000+Number(tenMatch[1]),Number(tenMatch[2])-1,Number(tenMatch[3]),Number(tenMatch[4]),Number(tenMatch[5]));
+          const eTs=Date.UTC(2000+Number(tenMatch[6]),Number(tenMatch[7])-1,Number(tenMatch[8]),Number(tenMatch[9]),Number(tenMatch[10]));
+          if(eTs>=activeStart&&sTs<=activeEnd)return true;
+        }
+        if(hasTenDigit)return false;
         // Expand only explicit calendar-day lists/ranges (e.g. "11 12 21-24").
         // Continuous DAILY/weekday notices retain the homepage's start-date rule.
         const schedule=dLine[1].replace(/\b\d{4}\s*(?:Z\s*)?(?:-|TO|\/)\s*\d{4}\s*Z?\b/g,' ');
@@ -169,6 +177,299 @@
         return (date>=times.sunset&&date<=times.night)||(date>=times.nightEnd&&date<=times.sunrise);
       }
 
+      // ── Homepage-parity polygon parsing, antimeridian clipping & world-wrap ──
+      function parseCoordinate(str, isLon) {
+        str = str.replace(',', '.');
+        const dotIdx = str.indexOf('.');
+        const intPart = dotIdx === -1 ? str : str.slice(0, dotIdx);
+        const decPart = dotIdx === -1 ? '' : str.slice(dotIdx);
+        let d = '', m = '0', sec = '0';
+        if (isLon) {
+          if (intPart.length >= 7) { d = intPart.slice(0, 3); m = intPart.slice(3, 5); sec = intPart.slice(5) + decPart; }
+          else if (intPart.length === 6) { d = intPart.slice(0, 2); m = intPart.slice(2, 4); sec = intPart.slice(4) + decPart; }
+          else if (intPart.length >= 4) { d = intPart.slice(0, intPart.length - 2); m = intPart.slice(-2) + decPart; }
+          else return null;
+        } else {
+          if (intPart.length >= 6) { d = intPart.slice(0, 2); m = intPart.slice(2, 4); sec = intPart.slice(4) + decPart; }
+          else if (intPart.length >= 3) { d = intPart.slice(0, intPart.length - 2); m = intPart.slice(-2) + decPart; }
+          else return null;
+        }
+        if (d === '') d = '0';
+        return parseFloat(d) + parseFloat(m) / 60 + parseFloat(sec) / 3600;
+      }
+
+      function parseNotamPolygons(raw) {
+        if (!raw) return [];
+        let cleanedRaw = raw.replace(/Q\).*?(?=\s*A\))/s, '')
+          .replace(/\b(\d{1,3})-(\d{2}(?:[.,]\d+)?)\s*([NSEW])\b/gi, (_, deg, min, hemi) => {
+            const h = hemi.toUpperCase();
+            return deg.padStart((h === 'E' || h === 'W') ? 3 : 2, '0') + min.replace(',', '.') + h;
+          })
+          .replace(/\b(\d{2,3})\s+(\d{2}(?:[.,]\d+)?)(?:\s+(\d{2}(?:[.,]\d+)?))?\s*([NSEW])\b/gi, (_, d, m, s, hemi) => d + m + (s || '') + hemi.toUpperCase())
+          .replace(/(^|[\s,-])([NSEW])\s*(\d{2,3})\s+(\d{2}(?:[.,]\d+)?)(?:\s+(\d{2}(?:[.,]\d+)?))?\b/gi, (_, pref, hemi, d, m, s) => pref + hemi.toUpperCase() + d + m + (s || ''));
+        const regex = /(?:([NS])\s*(\d{4,6}(?:[.,]\d+)?))(?:\s*\/\s*|\s*)(?:([EW])\s*(\d{5,7}(?:[.,]\d+)?))|(?:(\d{4,6}(?:[.,]\d+)?)\s*([NS]))(?:\s*\/\s*|\s*)(?:(\d{5,7}(?:[.,]\d+)?)\s*([EW]))/gi;
+        const sectionSplitPattern = /\b(?:(?:AREA|ZONE|SECTOR|REGION|POLYGON|PART|PT|SUBAREA|CORRIDOR)\s*[-:]?\s*(?:[A-Z0-9-]*\d[A-Z0-9-]*|[A-Z](?![A-Z]))|AHA\s*[- ]?\s*[A-Z0-9]{1,6})\b/i;
+        const matches = [...cleanedRaw.matchAll(regex)];
+        if (matches.length < 2) return [];
+        const groups = {};
+        for (const m of matches) {
+          const isHemiFirst = !!m[1];
+          const latHemi = (m[1] || m[6]).toUpperCase();
+          const latStr = (m[2] || m[5]).replace(',', '.');
+          const lonHemi = (m[3] || m[8]).toUpperCase();
+          const lonStr = (m[4] || m[7]).replace(',', '.');
+          const latType = latStr.split('.')[0].length > 4 ? 'SEC' : 'MIN';
+          const lonType = lonStr.split('.')[0].length > 5 ? 'SEC' : 'MIN';
+          const key = (isHemiFirst ? 'PRE' : 'SUF') + '_' + latType + '_' + lonType;
+          const latVal = parseCoordinate(latStr, false), lonVal = parseCoordinate(lonStr, true);
+          if (latVal === null || lonVal === null) continue;
+          if (!groups[key]) groups[key] = [];
+          groups[key].push({ lat: latHemi === 'S' ? -latVal : latVal, lon: lonHemi === 'W' ? -lonVal : lonVal, index: m.index, endIndex: m.index + m[0].length });
+        }
+        const untangleQuad = (ring) => {
+          if (!Array.isArray(ring) || ring.length !== 4) return ring;
+          const refLon = ring[0][1];
+          const cosLat = Math.max(0.05, Math.cos(((ring[0][0] + ring[1][0] + ring[2][0] + ring[3][0]) / 4) * Math.PI / 180));
+          let prevLon = refLon;
+          const pts = ring.map(([lat, rawLon]) => {
+            let lon = rawLon;
+            while (lon - prevLon > 180) lon -= 360;
+            while (lon - prevLon < -180) lon += 360;
+            prevLon = lon;
+            return [(lon - refLon) * cosLat, lat];
+          });
+          const ccw = (a, b, c) => (c[1] - a[1]) * (b[0] - a[0]) - (b[1] - a[1]) * (c[0] - a[0]);
+          const crosses = (a, b, c, d) => {
+            const d1 = ccw(a, b, c), d2 = ccw(a, b, d), d3 = ccw(c, d, a), d4 = ccw(c, d, b);
+            return ((d1 > 0 && d2 < 0) || (d1 < 0 && d2 > 0)) && ((d3 > 0 && d4 < 0) || (d3 < 0 && d4 > 0));
+          };
+          if (crosses(pts[0], pts[1], pts[2], pts[3])) return [ring[0], ring[2], ring[1], ring[3]];
+          if (crosses(pts[1], pts[2], pts[3], pts[0])) return [ring[0], ring[1], ring[3], ring[2]];
+          return ring;
+        };
+        const rings = [];
+        const samePoint = (a, b) => Math.abs(a[0] - b[0]) < 1e-8 && Math.abs(a[1] - b[1]) < 1e-8;
+        for (const key in groups) {
+          let current = [], lastIndex = -1, lastEndIndex = -1, previous = null;
+          for (const pt of groups[key]) {
+            const point = [pt.lat, pt.lon];
+            if (current.length > 0 && lastEndIndex !== -1 && sectionSplitPattern.test(cleanedRaw.slice(lastEndIndex, pt.index))) {
+              if (current.length >= 3) rings.push(untangleQuad(current));
+              current = []; previous = null; lastIndex = -1; lastEndIndex = -1;
+            }
+            if (previous && samePoint(previous, point)) { lastIndex = pt.index; lastEndIndex = pt.endIndex; continue; }
+            if (lastIndex !== -1 && (pt.index - lastIndex) >= 150) {
+              if (current.length >= 3) rings.push(untangleQuad(current));
+              current = []; previous = null;
+            }
+            current.push(point); previous = point; lastIndex = pt.index; lastEndIndex = pt.endIndex;
+            if (current.length >= 4 && samePoint(current[0], current[current.length - 1])) {
+              const closed = current.slice(0, -1);
+              if (closed.length >= 3) rings.push(untangleQuad(closed));
+              current = []; previous = null; lastIndex = -1; lastEndIndex = -1;
+            }
+          }
+          if (current.length >= 3) rings.push(untangleQuad(current));
+        }
+        return rings;
+      }
+
+      function extractRowCoordinatesList(r) {
+        let coordinatesList = [];
+        if (r.polygon) {
+          try {
+            if (r.polygon.trim().startsWith('[')) {
+              const parsed = JSON.parse(r.polygon);
+              if (parsed.length > 0) {
+                if (typeof parsed[0][0] === 'number') coordinatesList.push(parsed);
+                else coordinatesList = parsed;
+              }
+            } else {
+              const coords = r.polygon.split(/[ ;|]/).filter(Boolean).map(p => {
+                const parts = p.split(',');
+                return [parseFloat(parts[0]), parseFloat(parts[1])];
+              }).filter(p => Number.isFinite(p[0]) && Number.isFinite(p[1]));
+              if (coords.length >= 2) coordinatesList.push(coords);
+            }
+          } catch (e) {}
+        }
+        if (coordinatesList.length === 0) coordinatesList = parseNotamPolygons(r.raw || '');
+        return coordinatesList;
+      }
+
+      function normalizeDatelineCoordinates(points) {
+        const pts = points.map(p => [p[0], p[1]]);
+        for (let i = 1; i < pts.length; i++) {
+          const diff = pts[i][1] - pts[i - 1][1];
+          if (diff > 180) pts[i][1] -= 360;
+          else if (diff < -180) pts[i][1] += 360;
+        }
+        return pts;
+      }
+      function wrapDatelineLongitude(lon) {
+        let w = lon;
+        while (w > 180) w -= 360;
+        while (w < -180) w += 360;
+        return w;
+      }
+      function sameDatelinePoint(a, b) { return Math.abs(a[0] - b[0]) < 1e-8 && Math.abs(a[1] - b[1]) < 1e-8; }
+      function dedupeDatelinePoints(points) {
+        const result = [];
+        for (const p of points) {
+          if (!result.length || !sameDatelinePoint(result[result.length - 1], p)) result.push([p[0], p[1]]);
+        }
+        if (result.length > 1 && sameDatelinePoint(result[0], result[result.length - 1])) result.pop();
+        return result;
+      }
+      function clipDatelineRingAtLongitude(points, boundary, keepGreater) {
+        if (!Array.isArray(points) || points.length < 3) return [];
+        const result = [];
+        const isInside = p => keepGreater ? p[1] >= boundary - 1e-9 : p[1] <= boundary + 1e-9;
+        let prev = points[points.length - 1], prevIn = isInside(prev);
+        for (const cur of points) {
+          const curIn = isInside(cur);
+          if (curIn !== prevIn && cur[1] !== prev[1]) {
+            const ratio = (boundary - prev[1]) / (cur[1] - prev[1]);
+            result.push([prev[0] + (cur[0] - prev[0]) * ratio, boundary]);
+          }
+          if (curIn) result.push([cur[0], cur[1]]);
+          prev = cur; prevIn = curIn;
+        }
+        return dedupeDatelinePoints(result);
+      }
+      function compactDatelineSegments(segments) {
+        if (segments.length < 2) return segments;
+        const hasPos = segments.some(s => s.some(p => p[1] > 0));
+        const hasNeg = segments.some(s => s.some(p => p[1] < 0));
+        if (!hasPos || !hasNeg) return segments;
+        return segments.map(s => s.map(p => [p[0], p[1] < 0 ? p[1] + 360 : p[1]]));
+      }
+      function splitDatelinePath(points) {
+        const normalized = normalizeDatelineCoordinates(points);
+        if (normalized.length <= 1) return [normalized];
+        const segments = [];
+        let current = [[normalized[0][0], wrapDatelineLongitude(normalized[0][1])]];
+        let prev = normalized[0];
+        for (let i = 1; i < normalized.length; i++) {
+          const next = normalized[i];
+          let prevBand = Math.floor((prev[1] + 180) / 360);
+          const nextBand = Math.floor((next[1] + 180) / 360);
+          const dir = nextBand >= prevBand ? 1 : -1;
+          while (prevBand !== nextBand) {
+            const boundary = dir > 0 ? 180 + prevBand * 360 : -180 + prevBand * 360;
+            const ratio = (boundary - prev[1]) / (next[1] - prev[1]);
+            const lat = prev[0] + (next[0] - prev[0]) * ratio;
+            current.push([lat, boundary - prevBand * 360]);
+            if (current.length >= 2) segments.push(dedupeDatelinePoints(current));
+            prevBand += dir;
+            current = [[lat, boundary - prevBand * 360]];
+          }
+          current.push([next[0], wrapDatelineLongitude(next[1])]);
+          prev = next;
+        }
+        if (current.length >= 2) segments.push(dedupeDatelinePoints(current));
+        return compactDatelineSegments(segments.filter(s => s.length >= 2));
+      }
+      function splitDatelineCoordinates(points, closeRing = true) {
+        if (!Array.isArray(points) || points.length === 0) return [];
+        if (points.length < 2) return [points.map(p => [p[0], p[1]])];
+        if (!closeRing) return splitDatelinePath(points);
+        const normalized = normalizeDatelineCoordinates(points);
+        const lons = normalized.map(p => p[1]);
+        const minBand = Math.floor((Math.min(...lons) + 180) / 360);
+        const maxBand = Math.floor((Math.max(...lons) + 180) / 360);
+        if (minBand === maxBand) return [normalized];
+        const segments = [];
+        for (let band = minBand; band <= maxBand; band++) {
+          let clipped = clipDatelineRingAtLongitude(normalized, -180 + band * 360, true);
+          clipped = clipDatelineRingAtLongitude(clipped, 180 + band * 360, false);
+          if (clipped.length >= 3) segments.push(clipped.map(p => [p[0], p[1] - band * 360]));
+        }
+        if (segments.length < 2) return [normalized];
+        return compactDatelineSegments(segments);
+      }
+      function haversineDistanceKm(a, b) {
+        const rad = Math.PI / 180;
+        const dLat = (b[0] - a[0]) * rad, dLon = (b[1] - a[1]) * rad;
+        const h = Math.sin(dLat / 2) ** 2 + Math.cos(a[0] * rad) * Math.cos(b[0] * rad) * Math.sin(dLon / 2) ** 2;
+        return 6371 * 2 * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h));
+      }
+      function splitDisconnectedCoordinatePath(points, maxSegmentKm = 900) {
+        const normalized = normalizeDatelineCoordinates(points);
+        if (normalized.length <= 1) return [normalized];
+        const segments = [];
+        let current = [normalized[0]];
+        for (let i = 1; i < normalized.length; i++) {
+          if (haversineDistanceKm(current[current.length - 1], normalized[i]) > maxSegmentKm) {
+            segments.push(current);
+            current = [normalized[i]];
+          } else current.push(normalized[i]);
+        }
+        segments.push(current);
+        return segments;
+      }
+      function isRouteGeometry(rawText) {
+        const geometryText = String(rawText || '').split(/\bRMK\s*\//i, 1)[0];
+        return /RTE\b|ROUTE\b|AWY\b|TRACK\b|CORRIDOR\b/i.test(geometryText) &&
+          !/AREA\b|POLYGON\b|BOUNDED\b/i.test(geometryText);
+      }
+      function coordinateSegmentsForRow(points, rawText, maritime) {
+        const isRoute = isRouteGeometry(rawText || '');
+        if (maritime && isRoute) return splitDisconnectedCoordinatePath(points);
+        return splitDatelineCoordinates(points, !isRoute);
+      }
+      function expandWorldWrapSegments(segments) {
+        if (!Array.isArray(segments) || !segments.length) return [];
+        const expanded = [];
+        for (const offset of WORLD_WRAP_OFFSETS) {
+          for (const seg of segments) {
+            if (Array.isArray(seg) && seg.length) expanded.push(seg.map(p => [p[0], p[1] + offset]));
+          }
+        }
+        return expanded;
+      }
+
+      function drawWarnings(rows) {
+        warningGroup.clearLayers();
+        const msiRenderer = L.svg({ pane: 'msiPane' });
+        const notamRenderer = L.svg({ pane: 'notamPane' });
+        for (const r of rows) {
+          if (!matchesHomepageDefaultDateFilter(r)) continue;
+          const maritime = isMaritime(r);
+          const pane = maritime ? 'msiPane' : 'notamPane';
+          const renderer = maritime ? msiRenderer : notamRenderer;
+          const color = maritime ? '#ff9900' : colorByTime(Date.parse(r.from_utc));
+          const glow = twilightGlow(r);
+          const pathOptions = {
+            pane, renderer, color, fillColor: color, fillOpacity: 0.2,
+            weight: glow ? 4 : 2, opacity: 1, interactive: false,
+            className: glow ? 'twilight-glow' : ''
+          };
+          const coordinatesList = extractRowCoordinatesList(r);
+          if (coordinatesList.length > 0) {
+            const isRoute = isRouteGeometry(r.raw || '');
+            for (const points of coordinatesList) {
+              const segments = expandWorldWrapSegments(coordinateSegmentsForRow(points, r.raw || '', maritime));
+              for (const segPts of segments) {
+                if (segPts.length < 2) continue;
+                const layer = (segPts.length >= 3 && !isRoute)
+                  ? L.polygon(segPts, pathOptions)
+                  : L.polyline(segPts, { ...pathOptions, fill: false });
+                layer.addTo(warningGroup);
+              }
+            }
+          } else {
+            const lat = parseFloat(r.lat), lon = parseFloat(r.lon);
+            const radiusNm = parseFloat(r.radius_nm || '0');
+            if (Number.isFinite(lat) && Number.isFinite(lon) && Number.isFinite(radiusNm) && radiusNm > 0) {
+              for (const offset of WORLD_WRAP_OFFSETS) {
+                L.circle([lat, lon + offset], { ...pathOptions, radius: radiusNm * 1852 }).addTo(warningGroup);
+              }
+            }
+          }
+        }
+      }
+
       function parseCsv(text) {
         const rows=[]; let row=[], field='', quoted=false;
         for (let i=0;i<text.length;i++) {
@@ -210,7 +511,7 @@
           if (!Number.isFinite(lat) || !Number.isFinite(lon) || lat<south || lat>north || lon<west || lon>east) continue;
           const time=launch.net || launch.window_start || launch.win_open || launch['Launch Date and Time (UTC)'] || '';
           const ts=parseWidgetDate(time),past=Number.isFinite(ts)&&ts<Date.now();
-          if(!Number.isFinite(ts)||ts<windowStart||ts>windowEnd) continue;
+          if(!Number.isFinite(ts)||ts<homepageDateStartTs||ts>homepageDateEndTs) continue;
           const color=past?'#22c55e':colorByTime(ts);
           const glow=!past&&launchTwilight(ts,lat,lon);
           visible.push({launch,lat,lon,color,glow});
@@ -250,7 +551,7 @@
       }
       async function loadLaunches() {
         try {
-          const params=new URLSearchParams({limit:'100',mode:'normal',ordering:'window_start',window_end__gte:new Date().toISOString()});
+          const params=new URLSearchParams({limit:'100',mode:'normal',ordering:'window_start',window_end__gte:homepageDateStart.toISOString()});
           const response=await fetch('https://ll.thespacedevs.com/2.3.0/launches/?'+params,{cache:'no-store'});
           if (!response.ok) throw Error(`Space Devs HTTP ${response.status}`);
           const data=await response.json();
@@ -284,31 +585,8 @@
         try { const response=await fetch(path+'?widget='+Date.now(),{cache:'no-store'}); if(!response.ok) throw Error(response.status); return parseCsv(await response.text()); }
         catch(e) { console.warn(kind+' CSV unavailable',e); return []; }
       }
-      function styleWarningLayers() {
-        for(const kind of ['notams','msi']) {
-          const layer=layersByKind[kind]; if(!layer) continue;
-          const byName=new Map(allWarnings.filter(r=>kind==='msi'?isMaritime(r):!isMaritime(r)).map(r=>[String(r.notam_id||'').toUpperCase(),r]));
-          const visit=(group)=>group.eachLayer(child=>{
-            if(child.eachLayer) visit(child);
-            const name=String(child.feature?.properties?.name||'').toUpperCase();
-            const row=byName.get(name); if(typeof child.setStyle!=='function') return;
-            if(!row||!matchesHomepageDefaultDateFilter(row)) { child.setStyle({opacity:0,fillOpacity:0,weight:0,interactive:false}); return; }
-            const color=isMaritime(row)?'#ff9900':colorByTime(Date.parse(row.from_utc));
-            const glow=twilightGlow(row);
-            child.setStyle({color,fillColor:color,fillOpacity:0.2,weight:glow?4:2,opacity:1});
-            if(child._path) child._path.classList.toggle('twilight-glow',glow);
-          });
-          visit(layer);
-        }
-      }
-      for (const [kind,path] of [['notams','../notams.kml'],['msi','../msi.kml']]) {
+      for (const kind of ['notams','msi']) {
         loadWarningCsv(kind).then(rows=>{ allWarnings.push(...rows.filter(matchesHomepageDefaultDateFilter)); ready[kind==='msi'?'msiCsv':'notamCsv']=true; finishIfReady(); });
-        const pane=kind==='msi'?'msiPane':'notamPane';
-        const warningRenderer=L.svg({pane});
-        const layer=omnivore.kml(path + '?widget=' + Date.now(), null, L.geoJson(null,{pane,renderer:warningRenderer}));
-        layersByKind[kind]=layer;
-        layer.on('ready',()=>{ layer.addTo(map); ready[kind]=true; finishIfReady(); });
-        layer.on('error',e=>failSoft(kind,e));
       }
 
       // Keep stable output dimensions even when this page is opened on a desktop.
