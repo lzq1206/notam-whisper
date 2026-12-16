@@ -2097,9 +2097,10 @@
       const TIME_TOLERANCE_MS = 30 * 60 * 1000;
       if (![fromTs, toTs, launchTs].every(Number.isFinite)) return false;
       const raw = String(row.raw || '').toUpperCase();
-      const isExplicitReentry = /\b(?:RE-?ENTRY|SPACE\s+DEBRIS|DEBRIS\s+RETURN|SPLASHDOWN)\b/.test(raw);
-      const preStartTolerance = (isExplicitReentry && warningLaunchAssociationClass(row, launch))
-        ? 4 * 60 * 60 * 1000
+      const isExplicitReentry = /\b(?:RE-?ENTRY|SPACE\s+DEBRIS|DEBRIS\s+RETURN|SPLASHDOWN|STAGE\s*2)\b/.test(raw);
+      const assocClass = warningLaunchAssociationClass(row, launch);
+      const preStartTolerance = (isExplicitReentry && assocClass)
+        ? (assocClass.startsWith('explicit-mission:') ? 24 * 60 * 60 * 1000 : 4 * 60 * 60 * 1000)
         : TIME_TOLERANCE_MS;
       if (launchTs >= fromTs - preStartTolerance && launchTs <= toTs + TIME_TOLERANCE_MS) {
         const duration = toTs - fromTs;
@@ -2108,7 +2109,7 @@
         // launch-specific activity/provider/family classification.
         if (duration > 6 * 60 * 60 * 1000) {
           return warningScheduleAllowsLaunch(row, launch) &&
-            Boolean(warningLaunchAssociationClass(row, launch));
+            Boolean(assocClass);
         }
         return true;
       }
@@ -2168,6 +2169,29 @@
           return true;
         }
       }
+      if (qcode === 'QRDCA') {
+        const rowLat = Number.parseFloat(row && row.lat);
+        const rowLon = Number.parseFloat(row && row.lon);
+        const launchLat = Number.parseFloat(launch && launch.lat);
+        const launchLon = Number.parseFloat(launch && launch.lon);
+        const fromTs = Date.parse(row.from_utc);
+        const toTs = Date.parse(row.to_utc);
+        const startTs = Number(launch.windowStartTs);
+        const endTs = Number(launch.windowEndTs);
+        const minute = 60 * 1000;
+        if ([rowLat, rowLon, launchLat, launchLon, fromTs, toTs, startTs, endTs].every(Number.isFinite) &&
+            launchDistanceKm(rowLat, rowLon, launchLat, launchLon) <= 50 &&
+            toTs > fromTs && endTs > startTs &&
+            toTs - fromTs <= 120 * minute && endTs - startTs <= 120 * minute &&
+            Math.abs(fromTs - startTs) <= 5 * minute &&
+            toTs >= endTs - 2 * minute && toTs <= endTs + 15 * minute) {
+          const overlap = Math.min(toTs, endTs) - Math.max(fromTs, startTs);
+          if (overlap >= Math.min(toTs - fromTs, endTs - startTs) * 0.75 &&
+              warningScheduleAllowsLaunch(row, launch)) {
+            return true;
+          }
+        }
+      }
       if (!launchWarningIsNearPad(row, launch)) return false;
       const raw = String(row.raw || '').toUpperCase();
       const provider = String(launchProviderName(launch)).toUpperCase();
@@ -2218,14 +2242,31 @@
       if (!Number.isFinite(launchTs)) return false;
 
       // For explicit non-Chinese orbital reentry/splashdown notices (e.g. SpaceX
-      // 2nd-stage deorbit zones in NTTT/SCIZ), allow 0..4h post-launch reentry lag.
+      // 2nd-stage / Starship deorbit zones in NTTT/SCIZ), allow post-launch reentry lag.
       const isOrbitalReentryLagAllowed =
-        /\b(?:RE-?ENTRY|SPACE\s+DEBRIS|DEBRIS\s+RETURN|SPLASHDOWN)\b/.test(raw) &&
+        /\b(?:RE-?ENTRY|SPACE\s+DEBRIS|DEBRIS\s+RETURN|SPLASHDOWN|STAGE\s*2)\b/.test(raw) &&
         !/\bCAAC\b|CHINA/.test(raw) &&
         !/STAGE\s*1\b/.test(raw);
-      const candidateTimestamps = isOrbitalReentryLagAllowed
-        ? [0, 30, 60, 90, 120, 150, 180, 210, 240].map(m => launchTs + m * 60 * 1000)
-        : [launchTs];
+      const isExplicitMissionMatch = warningLaunchAssociationClass(row, launch).startsWith('explicit-mission:');
+      const lagMinutes = isOrbitalReentryLagAllowed
+        ? (isExplicitMissionMatch
+          ? [0, 30, 60, 90, 120, 150, 180, 210, 240, 300, 360, 420, 480, 540, 600, 660, 720, 780, 840, 900, 960, 1020, 1080, 1140, 1200, 1260, 1320, 1380, 1440]
+          : [0, 30, 60, 90, 120, 150, 180, 210, 240])
+        : [0];
+      const candidateTimestamps = lagMinutes.map(m => launchTs + m * 60 * 1000);
+
+      // Check full 10-digit UTC interval lists first: e.g. "2612191114 TO 2612191430"
+      const fullIntervals = [];
+      for (const fm of schedule.matchAll(/\b(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})\s+TO\s+(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})\b/g)) {
+        const sTs = Date.UTC(2000 + Number(fm[1]), Number(fm[2]) - 1, Number(fm[3]), Number(fm[4]), Number(fm[5]));
+        const eTs = Date.UTC(2000 + Number(fm[6]), Number(fm[7]) - 1, Number(fm[8]), Number(fm[9]), Number(fm[10]));
+        if (Number.isFinite(sTs) && Number.isFinite(eTs) && eTs >= sTs) {
+          fullIntervals.push([sTs, eTs]);
+        }
+      }
+      if (fullIntervals.length) {
+        return candidateTimestamps.some(ts => fullIntervals.some(([sTs, eTs]) => ts >= sTs - 30 * 60 * 1000 && ts <= eTs + 30 * 60 * 1000));
+      }
 
       const monthNumbers = { JAN: 0, FEB: 1, MAR: 2, APR: 3, MAY: 4, JUN: 5, JUL: 6, AUG: 7, SEP: 8, OCT: 9, NOV: 10, DEC: 11 };
 
@@ -2395,11 +2436,13 @@
       const startTs = Number(launch.windowStartTs);
       const endTs = Number(launch.windowEndTs);
       const minute = 60 * 1000;
+      const maxWindowDurationMs = isAerospaceActivityRect ? 120 * minute : 90 * minute;
+      const maxEndLagMs = isAerospaceActivityRect ? 30 * minute : 15 * minute;
       if (![fromTs, toTs, startTs, endTs].every(Number.isFinite) ||
           toTs <= fromTs || endTs <= startTs ||
-          toTs - fromTs > 90 * minute || endTs - startTs > 90 * minute ||
+          toTs - fromTs > maxWindowDurationMs || endTs - startTs > maxWindowDurationMs ||
           Math.abs(fromTs - startTs) > 5 * minute ||
-          toTs < endTs - 2 * minute || toTs > endTs + 15 * minute) return false;
+          toTs < endTs - 2 * minute || toTs > endTs + maxEndLagMs) return false;
       const overlap = Math.min(toTs, endTs) - Math.max(fromTs, startTs);
       if (overlap < Math.min(toTs - fromTs, endTs - startTs) * 0.75) return false;
       if (!warningScheduleAllowsLaunch(row, launch)) return false;
@@ -2415,12 +2458,6 @@
       if (isMsiOrMaritime(row)) return false;
       const qcode = String(row.qcode || '').toUpperCase();
       const raw = String(row.raw || '').toUpperCase();
-      const launchText = launch?.vehicle
-        ? String(launch.vehicle).toUpperCase()
-        : [launch?.mission, launch?.name].filter(Boolean).join(' ').toUpperCase();
-      const provider = String(launchProviderName(launch)).toUpperCase();
-      const isChineseLongMarchProvider = /LONG\s+MARCH/.test(launchText) &&
-        /(?:CHINA\s+AEROSPACE|CASC)/.test(provider);
       const isChinaDebris = isChinaAerospaceDebrisNotice(row, launch);
       const hasExplicitChinaAttribution =
         /(?:\bCAAC\b|CIVIL\s+AVIATION\s+ADMINISTRATION\s+OF\s+CHINA|(?:CONDUCTED\s+BY|BY|FM|FROM)\s+CHINA\b|CHINA\s+AEROSPACE|CHINESE\s+AEROSPACE)/.test(raw);
@@ -2428,10 +2465,10 @@
         ['QXXXX', 'QRTCA', 'QAFXX', 'QWMLW', 'QRALW'].includes(qcode) &&
         /(?:AEROSPACE\s+(?:FLIGHT|FLT)\s+(?:ACTIVITY|ACTIVITIES|ACT)|ROCKET\s+LAUNCH(?:ING)?|SPACE\s+DEBRIS|UNBURNED\s+DEBRIS)/.test(raw) &&
         (!hasExplicitChinaAttribution || isChineseLaunch(launch));
-      // A Chinese Long March QRDCA is allowed to use the maneuver-aware
-      // near-square branch: A5624/26 is nearly square, so it has no unique
-      // “long edge” even though one axis aligns with the downrange bearing.
-      const isFlexibleLongRange = isChineseLongMarchProvider && qcode === 'QRDCA';
+      // A Chinese launch QRDCA is allowed to use the maneuver-aware
+      // near-square branch (e.g. A5624/26, A6505/26): nearly square zones have
+      // no unique “long edge” even though one axis aligns with the downrange bearing.
+      const isFlexibleLongRange = isChineseLaunch(launch) && qcode === 'QRDCA';
       if (qcode !== 'QRDCA' && !isChinaDebris && !isAerospaceActivityRect) return false;
 
       let corners;
@@ -2486,11 +2523,13 @@
       const centerDistanceKm = launchDistanceKm(centerLat, centerLon, launchLat, launchLon);
 
       // Oceanic debris-return polygons clipped by an FIR meridian (e.g. NTTT
-      // CAAC reentry areas) can have 5-8 vertices while still forming a clear
-      // elongated strip aligned with the great-circle arrival course.
+      // CAAC reentry areas) or merged dual-area aerospace strips (e.g. RJJJ
+      // P6363/26) can have 5-8 vertices while still forming a clear elongated
+      // strip aligned with the great-circle arrival course.
       if (corners.length !== 4) {
-        if (!isChinaDebris || corners.length < 5 || corners.length > 8) return false;
-        if (centerDistanceKm < 300 || centerDistanceKm > 16000) return false;
+        if ((!isChinaDebris && !isAerospaceActivityRect) || corners.length < 5 || corners.length > 8) return false;
+        const maxStripDistKm = isChinaDebris ? 16000 : 10000;
+        if (centerDistanceKm < 300 || centerDistanceKm > maxStripDistKm) return false;
         let longestEdgeIndex = -1;
         let longestEdgeKm = 0;
         for (let index = 0; index < corners.length; index++) {
@@ -2501,7 +2540,8 @@
             longestEdgeIndex = index;
           }
         }
-        if (longestEdgeIndex < 0 || longestEdgeKm < 150 || longestEdgeKm > 1500) return false;
+        const minEdgeKm = isChinaDebris ? 150 : 50;
+        if (longestEdgeIndex < 0 || longestEdgeKm < minEdgeKm || longestEdgeKm > 1500) return false;
         const points = corners.map(toLocal);
         const startPt = points[longestEdgeIndex];
         const endPt = points[(longestEdgeIndex + 1) % points.length];
@@ -2520,7 +2560,8 @@
         });
         const spanAlong = maxAlong - minAlong;
         const spanCross = maxCross - minCross;
-        if (spanCross < 5 || spanAlong / spanCross < 2.0) return false;
+        const minStripAspect = isChinaDebris ? 2.0 : 1.5;
+        if (spanCross < 5 || spanAlong / spanCross < minStripAspect) return false;
         const arrivalCourse = (initialBearing(center, pad) + 180) % 360;
         const edgeBearing = initialBearing(
           corners[longestEdgeIndex],
@@ -2558,7 +2599,7 @@
       if (isChinaDebris) {
         if (centerDistanceKm < 300 || centerDistanceKm > 16000) return false;
       } else {
-        const maxCenterDistanceKm = isAerospaceActivityRect ? 5000 : 3000;
+        const maxCenterDistanceKm = isAerospaceActivityRect ? 10000 : 3000;
         if (centerDistanceKm <= longLength / 2 || centerDistanceKm > maxCenterDistanceKm) return false;
       }
 
@@ -2741,27 +2782,39 @@
         const stopWords = new Set([
           'UNKNOWN', 'PAYLOAD', 'BLOCK', 'GROUP', 'LAYER', 'TRACKING', 'TRANSPORT',
           'TRANCHE', 'MISSION', 'FLIGHT', 'SPACE', 'LAUNCH', 'FALCON', 'STARSHIP',
-          'ROCKET', 'SPACEX', 'STAGE', 'DEBRIS', 'REENTRY', 'RETURN', 'USSF', 'TBD',
+          'ROCKET', 'SPACEX', 'STARLINK', 'STAGE', 'DEBRIS', 'REENTRY', 'RETURN',
+          'USSF', 'TBD', 'SATELLITES', 'SATELLITE',
         ]);
         const missionPart = String(launch.mission || launch.name || '').split('|').slice(1).join(' ').toUpperCase();
-        const missionTokens = [];
+        const missionChecks = [];
+
+        // 1. Flight numbers: e.g. "Starship Flight 16" -> FLIGHT 16 / FLT-16
+        for (const fm of missionPart.matchAll(/\b(?:FLIGHT|FLT)[-\s]*(\d+)\b/g)) {
+          const num = fm[1];
+          missionChecks.push([`FLT-${num}`, new RegExp(`(?:^|[^A-Z0-9])(?:FLIGHT|FLT)[-\\s]?${num}(?=$|[^A-Z0-9])`)]);
+        }
+        // 2. Starlink group identifiers: e.g. "Starlink Group 31-3" -> STARLINK 31-3 / G31-3 / SPACEX 31-3
+        for (const sm of missionPart.matchAll(/\bSTARLINK\s+(?:GROUP\s+|G)?(\d{1,2}-\d{1,2})\b/g)) {
+          const grp = sm[1].replace('-', '[-\\s]?');
+          missionChecks.push([`STARLINK-${sm[1]}`, new RegExp(`(?:^|[^A-Z0-9])(?:STARLINK\\s+(?:GROUP\\s+|G)?|G|SPACE\\s*X\\s+)${grp}(?=$|[^A-Z0-9])`)]);
+        }
+        // 3. Alphanumeric mission codes (must contain at least one letter; never bare numeric-hyphen like 31-3)
         for (const m of missionPart.matchAll(/[A-Z0-9]+(?:-[A-Z0-9]+)*/g)) {
           const tok = m[0];
-          if (stopWords.has(tok) || /^\d+$/.test(tok)) continue;
+          if (stopWords.has(tok) || !/[A-Z]/.test(tok)) continue;
           if ((tok.includes('-') && tok.length >= 4) || (/[A-Z]/.test(tok) && /\d/.test(tok) && tok.length >= 4) || tok.length >= 5) {
-            missionTokens.push(tok);
+            const flex = tok.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/-/g, '[\\s-]?');
+            const suffix = /\d$/.test(tok) ? '' : '(?:\\d*)?';
+            missionChecks.push([tok, new RegExp(`(?:^|[^A-Z0-9])${flex}${suffix}(?=$|[^A-Z0-9])`)]);
           }
         }
-        const matchedToken = missionTokens.find(tok => {
-          const flex = tok.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/-/g, '[\\s-]?');
-          return new RegExp(`(?:^|[^A-Z0-9])${flex}(?:\\d*)?(?=$|[^A-Z0-9])`).test(raw);
-        });
-        if (matchedToken) {
-          return `explicit-mission:${matchedProvider[0]}:${matchedToken}`;
+        const matchedEntry = missionChecks.find(([, re]) => re.test(raw));
+        if (matchedEntry) {
+          return `explicit-mission:${matchedProvider[0]}:${matchedEntry[0]}`;
         }
         if (/\b(?:RE-?ENTRY|SPACE\s+DEBRIS|DEBRIS\s+RETURN|SPLASHDOWN)\b/.test(raw)) {
           // Do not cross-match a reentry notice that explicitly names a different mission code.
-          const namedMissionMatch = raw.match(/\b(NROL[-\s]?\d+|TH[-\s]?\d+|USSF[-\s]?\d+|ONEWEB[-\s]?\d*|STARLINK[-\s]?\d+-\d+|TRANSPORTER[-\s]?\d+|CREW[-\s]?\d+)\b/);
+          const namedMissionMatch = raw.match(/\b(NROL[-\s]?\d+|TH[-\s]?\d+|USSF[-\s]?\d+|ONEWEB[-\s]?\d*|STARLINK[-\s]+(?:GROUP\s+|G)?\d{1,2}-\d{1,2}|SPACE\s*X\s+\d{1,2}-\d{1,2}|(?:FLIGHT|FLT)[-\s]?\d+|TRANSPORTER[-\s]?\d+|CREW[-\s]?\d+)\b/);
           if (!namedMissionMatch) {
             return `provider-reentry:${matchedProvider[0]}`;
           }
@@ -2923,19 +2976,33 @@
         const stopWords = new Set([
           'UNKNOWN', 'PAYLOAD', 'BLOCK', 'GROUP', 'LAYER', 'TRACKING', 'TRANSPORT',
           'TRANCHE', 'MISSION', 'FLIGHT', 'SPACE', 'LAUNCH', 'FALCON', 'STARSHIP',
-          'ROCKET', 'SPACEX', 'STAGE', 'DEBRIS', 'REENTRY', 'RETURN', 'USSF', 'TBD',
+          'ROCKET', 'SPACEX', 'STARLINK', 'STAGE', 'DEBRIS', 'REENTRY', 'RETURN',
+          'USSF', 'TBD', 'SATELLITES', 'SATELLITE',
         ]);
         const missionPart = String(launch.mission || launch.name || '').split('|').slice(1).join(' ').toUpperCase();
-        const missionTokens = [];
+        const launchTextUpper = [launch.vehicle, launch.mission, launch.name].filter(Boolean).join(' ').toUpperCase();
+        const missionChecks = [];
+        for (const fm of missionPart.matchAll(/\b(?:FLIGHT|FLT)[-\s]*(\d+)\b/g)) {
+          const num = fm[1];
+          missionChecks.push(new RegExp(`(?:^|[^A-Z0-9])(?:FLIGHT|FLT)[-\\s]?${num}(?=$|[^A-Z0-9])`));
+        }
+        for (const sm of missionPart.matchAll(/\bSTARLINK\s+(?:GROUP\s+|G)?(\d{1,2}-\d{1,2})\b/g)) {
+          const grp = sm[1].replace('-', '[-\\s]?');
+          missionChecks.push(new RegExp(`(?:^|[^A-Z0-9])(?:STARLINK\\s+(?:GROUP\\s+|G)?|G|SPACE\\s*X\\s+)${grp}(?=$|[^A-Z0-9])`));
+        }
         for (const m of missionPart.matchAll(/[A-Z0-9]+(?:-[A-Z0-9]+)*/g)) {
           const tok = m[0];
-          if (stopWords.has(tok) || /^\d+$/.test(tok)) continue;
+          if (stopWords.has(tok) || !/[A-Z]/.test(tok)) continue;
           if ((tok.includes('-') && tok.length >= 4) || (/[A-Z]/.test(tok) && /\d/.test(tok) && tok.length >= 4) || tok.length >= 5) {
-            missionTokens.push(tok);
+            const flex = tok.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/-/g, '[\\s-]?');
+            const suffix = /\d$/.test(tok) ? '' : '(?:\\d*)?';
+            missionChecks.push(new RegExp(`(?:^|[^A-Z0-9])${flex}${suffix}(?=$|[^A-Z0-9])`));
           }
         }
         const launchDate = new Date(launchTs);
         const launchDay = launchDate.getUTCDate();
+        const launchMonthNames = ['JANUARY', 'FEBRUARY', 'MARCH', 'APRIL', 'MAY', 'JUNE', 'JULY', 'AUGUST', 'SEPTEMBER', 'OCTOBER', 'NOVEMBER', 'DECEMBER'];
+        const launchMonthFull = launchMonthNames[launchDate.getUTCMonth()];
         const launchHhmm = launchDate.getUTCHours() * 100 + launchDate.getUTCMinutes();
         const toMin = v => Math.floor(v / 100) * 60 + (v % 100);
         const launchMin = toMin(launchHhmm);
@@ -2952,15 +3019,36 @@
           if (![fromTs, toTs].every(Number.isFinite) || toTs < fromTs) continue;
           if (launchTs < fromTs - 24 * 60 * 60 * 1000 || launchTs > toTs + 24 * 60 * 60 * 1000) continue;
 
-          // 1. USCG NOTMAR naming the mission token (e.g. NROL-132, OneWeb5, NROL-53)
+          // 1. USCG NOTMAR naming the mission token or near-pad matching exact launch window
           if (nid.startsWith('USCG') || raw.includes('USCG NOTMAR')) {
-            const matchedTok = missionTokens.find(tok => {
-              const flex = tok.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/-/g, '[\\s-]?');
-              return new RegExp(`(?:^|[^A-Z0-9])${flex}(?:\\d*)?(?=$|[^A-Z0-9])`).test(raw);
-            });
-            if (matchedTok) {
+            const hasVehicleConflict = /\bSTARSHIP\b/.test(raw) && !/\bSTARSHIP\b/.test(launchTextUpper);
+            if (!hasVehicleConflict && missionChecks.some(re => re.test(raw))) {
               related.add(row);
               continue;
+            }
+            if (launchDistanceKm(rowLat, rowLon, launchLat, launchLon) <= 300 &&
+                /\bROCKET\s+LAUNCH(?:ING)?\b/.test(raw)) {
+              let uscgWindowMatched = false;
+              const dateWinRe = new RegExp(`${launchMonthFull}\\s+0?${launchDay},?\\s+${launchDate.getUTCFullYear()}[^\\n]{0,40}?(\\d{4})Z\\s+(?:AND|TO|-)\\s+(\\d{4})Z`, 'i');
+              const dm = raw.match(dateWinRe);
+              if (dm) {
+                const t1 = toMin(Number(dm[1])), t2 = toMin(Number(dm[2]));
+                if (launchMin >= t1 - 30 && launchMin <= t2 + 30) uscgWindowMatched = true;
+              }
+              if (!uscgWindowMatched) {
+                for (const m of raw.matchAll(/(\d{2})(\d{4})Z\s+[A-Z]{3}\s+\d{2,4}\s+TO\s+(\d{2})(\d{4})Z/g)) {
+                  const d1 = Number(m[1]), t1 = toMin(Number(m[2]));
+                  const d2 = Number(m[3]), t2 = toMin(Number(m[4]));
+                  if (d1 === launchDay && ((d2 === d1 && launchMin >= t1 - 30 && launchMin <= t2 + 30) || (d2 !== d1 && launchMin >= t1 - 30))) {
+                    uscgWindowMatched = true;
+                    break;
+                  }
+                }
+              }
+              if (uscgWindowMatched) {
+                related.add(row);
+                continue;
+              }
             }
           }
 

@@ -4,7 +4,7 @@ MSI (Maritime Safety Information) Fetcher
 NGA: msi.nga.mil
 Outputs: msi.csv, msi.kml
 """
-import requests, re, os, datetime, csv, time, json, hashlib
+import requests, re, os, datetime, csv, time, json, hashlib, math
 import xml.etree.ElementTree as ET
 import urllib3
 from html.parser import HTMLParser
@@ -418,7 +418,7 @@ def fetch_sealagom_feed(area_label, url):
     return []
 
 def _parse_uscg_coords_multi(raw_text, geom_str=''):
-    """Parse multi-area polygons from USCG NOTMAR text (decimal, DMS, DM) or PATH geometry."""
+    """Parse multi-area polygons from USCG NOTMAR text (DMS, DM, decimal) or PATH geometry."""
     def _clean_ring(ring):
         cleaned = []
         for pt in ring:
@@ -428,11 +428,71 @@ def _parse_uscg_coords_multi(raw_text, geom_str=''):
             cleaned.pop()
         return cleaned
 
+    def _cluster_matches(sec, matches_with_pts):
+        """Group consecutive coordinate matches separated only by list connectors into polygon rings."""
+        clusters = []
+        current = []
+        last_end = None
+        for start, end, pt in matches_with_pts:
+            if last_end is not None:
+                gap = sec[last_end:start]
+                # Break ring on long prose gaps, bullet points, or new sentences
+                if len(gap) > 40 or '•' in gap or re.search(r'\.\s+[A-Z]', gap):
+                    if len(current) >= 3:
+                        clusters.append(_clean_ring(current))
+                    current = []
+            current.append(pt)
+            last_end = end
+        if len(current) >= 3:
+            clusters.append(_clean_ring(current))
+        return clusters
+
     def _parse_section(sec):
-        # 1. Decimal degrees: 32.08333333N, -119.13333333W or 36.23333333N, -123.5833333
-        dec_pts = []
+        # 1. DMS first: 25-56-00N 097-09-00W or 37-53-11.400N/075-23-21.480W
+        dms_matches = []
         for m in re.finditer(
-            r'(-?\d{1,2}(?:\.\d+)?)\s*([NS])[\s,;]+(-?\d{1,3}(?:\.\d+)?)\s*([EW])?',
+            r'(?<![\d-])(\d{1,2})-(\d{2})-(\d{2}(?:\.\d+)?)\s*([NS])[\s,/;]+(\d{1,3})-(\d{2})-(\d{2}(?:\.\d+)?)\s*([EW])',
+            sec,
+            re.I,
+        ):
+            ld, lm, ls, lh, od, om, os_, oh = m.groups()
+            lat = float(ld) + float(lm) / 60.0 + float(ls) / 3600.0
+            if lh.upper() == 'S':
+                lat = -lat
+            lon = float(od) + float(om) / 60.0 + float(os_) / 3600.0
+            if oh.upper() == 'W':
+                lon = -lon
+            if -90 <= lat <= 90 and -180 <= lon <= 180:
+                dms_matches.append((m.start(), m.end(), (round(lat, 6), round(lon, 6))))
+        dms_rings = _cluster_matches(sec, dms_matches)
+        if dms_rings:
+            return dms_rings
+
+        # 2. DM second: 09-09N 153-46E or 09-09.50N 153-46.20E
+        dm_matches = []
+        for m in re.finditer(
+            r'(?<![\d-])(\d{1,2})-(\d{2}(?:\.\d+)?)\s*([NS])[\s,/;]+(\d{1,3})-(\d{2}(?:\.\d+)?)\s*([EW])',
+            sec,
+            re.I,
+        ):
+            ld, lm, lh, od, om, oh = m.groups()
+            lat = float(ld) + float(lm) / 60.0
+            if lh.upper() == 'S':
+                lat = -lat
+            lon = float(od) + float(om) / 60.0
+            if oh.upper() == 'W':
+                lon = -lon
+            if -90 <= lat <= 90 and -180 <= lon <= 180:
+                dm_matches.append((m.start(), m.end(), (round(lat, 6), round(lon, 6))))
+        dm_rings = _cluster_matches(sec, dm_matches)
+        if dm_rings:
+            return dm_rings
+
+        # 3. Decimal degrees third (guarded against matching substrings of DM/DMS):
+        #    32.08333333N, -119.13333333W or 36.23333333N, -123.5833333
+        dec_matches = []
+        for m in re.finditer(
+            r'(?<![\d-])(-?\d{1,2}(?:\.\d+)?)\s*([NS])[\s,;]+(-?\d{1,3}(?:\.\d+)?)\s*([EW])?(?![\d-])',
             sec,
             re.I,
         ):
@@ -448,54 +508,14 @@ def _parse_uscg_coords_multi(raw_text, geom_str=''):
             else:
                 lon = lon_num
             if -90 <= lat <= 90 and -180 <= lon <= 180:
-                dec_pts.append((round(lat, 6), round(lon, 6)))
-        if len(dec_pts) >= 3:
-            return _clean_ring(dec_pts)
-
-        # 2. DMS: 37-53-11.400N/075-23-21.480W
-        dms_pts = []
-        for m in re.finditer(
-            r'(\d{1,2})-(\d{2})-(\d{2}(?:\.\d+)?)\s*([NS])[\s,/;]+(\d{1,3})-(\d{2})-(\d{2}(?:\.\d+)?)\s*([EW])',
-            sec,
-            re.I,
-        ):
-            ld, lm, ls, lh, od, om, os_, oh = m.groups()
-            lat = float(ld) + float(lm) / 60.0 + float(ls) / 3600.0
-            if lh.upper() == 'S':
-                lat = -lat
-            lon = float(od) + float(om) / 60.0 + float(os_) / 3600.0
-            if oh.upper() == 'W':
-                lon = -lon
-            dms_pts.append((round(lat, 6), round(lon, 6)))
-        if len(dms_pts) >= 3:
-            return _clean_ring(dms_pts)
-
-        # 3. DM: 09-09N 153-46E or 09-09.50N 153-46.20E
-        dm_pts = []
-        for m in re.finditer(
-            r'(\d{1,2})-(\d{2}(?:\.\d+)?)\s*([NS])[\s,/;]+(\d{1,3})-(\d{2}(?:\.\d+)?)\s*([EW])',
-            sec,
-            re.I,
-        ):
-            ld, lm, lh, od, om, oh = m.groups()
-            lat = float(ld) + float(lm) / 60.0
-            if lh.upper() == 'S':
-                lat = -lat
-            lon = float(od) + float(om) / 60.0
-            if oh.upper() == 'W':
-                lon = -lon
-            dm_pts.append((round(lat, 6), round(lon, 6)))
-        if len(dm_pts) >= 3:
-            return _clean_ring(dm_pts)
-        return []
+                dec_matches.append((m.start(), m.end(), (round(lat, 6), round(lon, 6))))
+        return _cluster_matches(sec, dec_matches)
 
     rings = []
     if raw_text:
-        sections = re.split(r'(?=Hazard\s+Area\b)', raw_text, flags=re.I)
+        sections = re.split(r'(?=\b(?:[A-Z]\.\s+)?(?:High\s+Risk\s+|Reentry\s+)?Hazard\s+Area\b)', raw_text, flags=re.I)
         for sec in sections:
-            ring = _parse_section(sec)
-            if ring:
-                rings.append(ring)
+            rings.extend(_parse_section(sec))
 
     if not rings and geom_str:
         # Fallback: PATH|M=N344000W1203800|L=N343600W1203900|...|Z
@@ -707,7 +727,12 @@ def process_msi_data(all_smaps):
             all_flattened = []
             for area in multi_coords: all_flattened.extend(area)
             clat = sum(c[0] for c in all_flattened)/len(all_flattened)
-            clon = sum(c[1] for c in all_flattened)/len(all_flattened)
+            sin_lon = sum(math.sin(math.radians(c[1])) for c in all_flattened)
+            cos_lon = sum(math.cos(math.radians(c[1])) for c in all_flattened)
+            if abs(sin_lon) > 1e-9 or abs(cos_lon) > 1e-9:
+                clon = math.degrees(math.atan2(sin_lon, cos_lon))
+            else:
+                clon = sum(c[1] for c in all_flattened)/len(all_flattened)
 
             if s.get('from_utc') or s.get('to_utc'):
                 from_utc = s.get('from_utc', '')

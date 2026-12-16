@@ -235,6 +235,33 @@ def test_fetch_uscg_notmar_supplement_parses_multi_area_and_filters_standing_zon
     assert processed[0]['to_utc'] == '2026-12-16T15:54:00Z'
 
 
+def test_uscg_coords_dms_dm_and_antimeridian_centroid():
+    # 60401: DMS polygon + isolated Tower 2 coordinate in prose
+    raw_60401 = (
+        "USCG NOTMAR 60401\nA) USCG\nE) Gulf of America - Laguna Madre - Hazardous Space Operations --- "
+        "Space reentry operations for Starship Flight 16:\n"
+        "A. Reentry Hazard Area: 25-56-00N 097-09-00W, 25-56-00N 097-05-00W, 26-10-00N 096-22-00W, "
+        "26-46-00N 097-28-00W and 25-58-00N 097-12-00W.\n"
+        "Primary and backup reentry day hazard periods include: • 21/1923Z Dec 26 to 21/2229Z Dec 26\n"
+        "• The primary Starship vehicle landing area is Starbase Tower 2, located at approximate position 25-59-49.1N 097-09-29.2W."
+    )
+    rings_60401 = fetch_msi._parse_uscg_coords_multi(raw_60401)
+    assert len(rings_60401) == 1 and len(rings_60401[0]) == 5, f"Expected 1 ring with 5 DMS points, got {rings_60401}"
+    assert abs(rings_60401[0][0][0] - 25.933333) < 1e-4 and abs(rings_60401[0][0][1] - (-97.15)) < 1e-4, rings_60401[0][0]
+
+    # 59524: DM polygon crossing the antimeridian (153E -> 179E -> 176W -> 150W)
+    raw_59524 = (
+        "USCG NOTMAR 59524\nA) USCG\nE) Potential for space debris from Starship Flight 16:\n"
+        "09-09N 153-46E, 22-43N 179-15E, 24-51N 176-13W, 30-33N 150-16W, 19-21N 178-12E"
+    )
+    rings_59524 = fetch_msi._parse_uscg_coords_multi(raw_59524)
+    assert len(rings_59524) == 1 and len(rings_59524[0]) == 5, f"Expected 1 ring with 5 DM points, got {rings_59524}"
+    assert abs(rings_59524[0][0][0] - 9.15) < 1e-4 and abs(rings_59524[0][0][1] - 153.766667) < 1e-4, rings_59524[0][0]
+    assert abs(rings_59524[0][2][0] - 24.85) < 1e-4 and abs(rings_59524[0][2][1] - (-176.216667)) < 1e-4, rings_59524[0][2]
+    proc = fetch_msi.process_msi_data([{'msgID': 'USCG NOTMAR 59524', 'msgText': raw_59524, 'category': 'USCG NOTMAR', 'coords': rings_59524}])
+    assert len(proc) == 1 and abs(proc[0]['lon']) > 150, f"Expected mid-Pacific antimeridian centroid, got lon={proc[0]['lon']}"
+
+
 test_fetch_txt_url_parses_blocks()
 test_fetch_txt_url_handles_http_error()
 test_fetch_html_url_extracts_text()
@@ -244,4 +271,5 @@ test_fetch_sealagom_feed_parses_json_feed()
 test_collect_msi_sources_falls_back_to_sealagom_on_nga_outage()
 test_main_preserves_existing_csv_on_total_failure()
 test_fetch_uscg_notmar_supplement_parses_multi_area_and_filters_standing_zones()
+test_uscg_coords_dms_dm_and_antimeridian_centroid()
 print("test_msi_fetch_single passed")

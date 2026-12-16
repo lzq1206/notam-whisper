@@ -461,4 +461,99 @@ if (relatedWarningRowsForLaunch(capeLaunch, [capeTfr]).length !== 1) {
   throw new Error('FAA Space Operations TFR91.143 near Cape Canaveral should match launch');
 }
 
+// Kinetica 1 | 2 satellites (Yellow Sea sea launch) -> A6504/26, A6505/26, P6363/26, A1933/26
+const kinetica1Sea = {
+  mission: 'Kinetica 1 | 2 satellites',
+  vehicle: 'Kinetica 1',
+  providerName: 'CAS Space',
+  ts: Date.parse('2026-12-16T03:21:00Z'),
+  windowStartTs: Date.parse('2026-12-16T03:11:00Z'),
+  windowEndTs: Date.parse('2026-12-16T04:26:00Z'),
+  lat: 35.15,
+  lon: 120.766667,
+};
+const a6504 = {
+  country: 'CHINA', notam_id: 'A6504/26', qcode: 'QRDCA',
+  from_utc: '2026-12-16T03:11:00Z', to_utc: '2026-12-16T04:26:00Z',
+  lat: '35.15', lon: '120.766667', polygon: '',
+  raw: 'A6504/26 NOTAMN Q)ZSHA/QRDCA/IV/BO/W/000/999/3509N12046E011 A)ZSHA B)2612160311 C)2612160426 E) A TEMPORARY DANGER AREA ESTABLISHED,THE AREA WITHIN A CIRCLE CENTERED AT N3509E12046 WITH RADIUS OF 20KM.',
+};
+const a6505 = {
+  country: 'CHINA', notam_id: 'A6505/26', qcode: 'QRDCA',
+  from_utc: '2026-12-16T03:12:00Z', to_utc: '2026-12-16T04:28:00Z',
+  lat: '34.416667', lon: '121.629167',
+  polygon: JSON.stringify([[34.4,121.866667],[34.216667,121.616667],[34.433333,121.383333],[34.616667,121.65]]),
+  raw: 'A6505/26 NOTAMN Q)ZSHA/QRDCA/IV/BO/W/000/999/3425N12138E012 A)ZSHA B)2612160312 C)2612160428 E) A TEMPORARY DANGER AREA ESTABLISHED.',
+};
+const p6363 = {
+  country: 'JAPAN', notam_id: 'P6363/26', qcode: 'QXXXX',
+  from_utc: '2026-12-16T03:13:00Z', to_utc: '2026-12-16T04:48:00Z',
+  lat: '26.290476', lon: '129.728571',
+  polygon: JSON.stringify([[26.75,129.15],[26.5,129.366667],[26.0,129.816667],[25.75,130.05],[25.916667,130.283333],[26.183333,130.05],[26.933333,129.383333]]),
+  raw: 'P6363/26 NOTAMN Q)RJJJ/QXXXX/IV/NBO/E/000/999/2621N12944E040 A)RJJJ B)2612160313 C)2612160448 E)DUE TO AN AEROSPACE FLIGHT ACTIVITY, THE FLIGHT SAFETY OF THE AIRCRAFT IN FOLLOWING AREA MAY BE AFFECTED ON DEC 16 2026.',
+};
+const a1933 = {
+  country: 'GLOBAL', notam_id: 'A1933/26', qcode: 'QRALW',
+  from_utc: '2026-12-16T03:15:00Z', to_utc: '2026-12-16T04:46:00Z',
+  lat: '-8.0375', lon: '153.841667',
+  polygon: JSON.stringify([[-9.25,154.833333],[-9.416667,154.616667],[-6.816667,152.85],[-6.666667,153.066667]]),
+  raw: 'A1933/26 NOTAMR A1901/26 Q)AYPM/QRALW/IV/NBO/W/000/999/ A)AYPM B)2612160315 C)2612160446 E)CTN FOREIGN UNBURNED DEBRIS EXP TO FALL WI AYPM FIR (SOLOMON SEA), DUE TO AEROSPACE FLT ACT.',
+};
+const k1Related = relatedWarningRowsForLaunch(kinetica1Sea, [a6504, a6505, p6363, a1933]).map(r => r.notam_id);
+if (k1Related.length !== 4) {
+  throw new Error(`Expected all 4 NOTAMs for Kinetica 1 sea launch, got ${JSON.stringify(k1Related)}`);
+}
+
+// Starship Flight 16 should match its own NOTAMs/USCG notices and reject unrelated Starlink 15-21 / Wallops / off-hour F5117
+const starship16 = {
+  mission: 'Starship | Starlink Group 31-3 (Starship Flight 16)',
+  vehicle: 'Starship',
+  providerName: 'SpaceX',
+  ts: Date.parse('2026-12-20T21:00:00Z'),
+  windowStartTs: Date.parse('2026-12-20T21:00:00Z'),
+  windowEndTs: Date.parse('2026-12-20T22:15:00Z'),
+  lat: 25.99677,
+  lon: -97.15799,
+};
+const r0254 = {
+  country: 'GLOBAL', notam_id: 'R0254/26', qcode: 'QRDCA',
+  from_utc: '2026-12-21T06:27:00Z', to_utc: '2026-12-27T09:52:00Z',
+  lat: '-28.486842', lon: '-101.841228',
+  raw: 'R0254/26 NOTAMN Q)SCIZ/QRDCA/IV/BO/W/000/999/3735S11212W500 A)SCIZ B)2612210627 C)2612270952 D)DLY BTN 0627-0952 E)ZONE D ACT DUE TO SPACEX STARSHIP FLT-16 STAGE 2.',
+};
+const a2079 = {
+  country: 'GLOBAL', notam_id: 'A2079/26', qcode: 'QRDCA',
+  from_utc: '2026-12-20T21:00:00Z', to_utc: '2026-12-21T00:35:00Z',
+  lat: '11.464583', lon: '-59.464583',
+  raw: 'A2079/26 NOTAMN Q) TTZP/QRDCA/IV/BO/W/000/999/1450N05112W999 A) TTZP B) 2612202100 C) 2612210035 E) DANGER AREA ACTIVATED WITHIN TTZP DUE TO THE SPACE X STARSHIP FLIGHT 16 LAUNCH.',
+};
+const f5117 = {
+  country: 'GLOBAL', notam_id: 'F5117/26', qcode: 'QWMLW',
+  from_utc: '2026-12-19T11:14:00Z', to_utc: '2026-12-25T12:22:00Z',
+  lat: '-52.8', lon: '112.0',
+  raw: 'F5117/26 NOTAMN Q) YMMM/QWMLW/IV/BO/W/000/999/5248S11202E999 A) YMMM B) 2612191114 C) 2612251222 D) 2612191114 TO 2612191430 2612201047 TO 2612201403 E) ROCKET LAUNCH WILL TAKE PLACE SPACEX RE-ENTRY',
+};
+const uscg59427 = {
+  country: 'Maritime', source: 'MSI', type: 'MSI', notam_id: 'USCG NOTMAR 59427',
+  from_utc: '2026-12-14T00:00:00Z', to_utc: '2026-12-21T23:59:00Z',
+  lat: '28.425', lon: '-62.2075',
+  raw: 'USCG NOTMAR 59427 A) USCG E) Space Operations Location: 31-35-24.000N/064-25-12.000W Wallops Flight Facility.',
+};
+const uscg60385 = {
+  country: 'Maritime', source: 'MSI', type: 'MSI', notam_id: 'USCG NOTMAR 60385',
+  from_utc: '2026-12-19T16:35:00Z', to_utc: '2026-12-26T00:16:00Z',
+  lat: '31.08', lon: '-118.68',
+  raw: 'USCG NOTMAR 60385 A) USCG E) Hazardous operations will be conducted for Space X, Starlink g15-21 Launch Operations.',
+};
+const uscg60401 = {
+  country: 'Maritime', source: 'MSI', type: 'MSI', notam_id: 'USCG NOTMAR 60401',
+  from_utc: '2026-12-14T00:00:00Z', to_utc: '2027-01-09T23:59:00Z',
+  lat: '26.164', lon: '-97.034',
+  raw: 'USCG NOTMAR 60401 A) USCG E) Gulf of America - Laguna Madre - Space reentry operations for Starship Flight 16.',
+};
+const starshipRelated = relatedWarningRowsForLaunch(starship16, [r0254, a2079, f5117, uscg59427, uscg60385, uscg60401]).map(r => r.notam_id);
+if (starshipRelated.length !== 3 || !starshipRelated.includes('R0254/26') || !starshipRelated.includes('A2079/26') || !starshipRelated.includes('USCG NOTMAR 60401')) {
+  throw new Error(`Expected [R0254/26, A2079/26, USCG NOTMAR 60401] for Starship Flight 16, got ${JSON.stringify(starshipRelated)}`);
+}
+
 console.log('test_index_china_fall_area_matching.js passed');
