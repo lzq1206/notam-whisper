@@ -3,179 +3,6 @@
   <Document>
     <name>Maritime Warnings</name>
     <Placemark>
-      <name>USCG NOTMAR 59425</name>
-      <description>USCG NOTMAR 59425  A) USCG  E) Space Operations/Safety Zone/Government Supported (Safety)    From: 2026-12-14 To: 2026-12-21    Wallops Flight Facility, Wallops Island, Virginia, has advised that the areas in the Atlantic Ocean including the existing Danger Zone off Wallops Island and Chincoteague Inlet will be hazardous to navigation because of a rocket launch on 16 DEC with backup launch date of 17 DEC. Contact Wallops Plot via Marine Band VHF-FM channels 12 and 22 or at (757) 824-1685. MSI #5</description>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>-75.43,37.87,0 -75.48,37.86,0 -75.51,37.85,0 -75.51,37.82,0 -75.47,37.79,0 -75.25,37.67,0 -75.17,37.66,0 -75.2,37.8,0 -75.28,37.86,0 -75.43,37.87,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
-    </Placemark>
-    <Placemark>
-      <name>USCG NOTMAR 59426</name>
-      <description>USCG NOTMAR 59426  A) USCG  E) Space Operations/Safety Zone/Commercial (Safety)    From: 2026-12-14 To: 2026-12-21    Location:  36-40-48.000N/071-45-36.000W  34-36-00.000N/069-13-12.000W  33-31-48.000N/070-05-60.000W  35-35-24.000N/072-39-36.000W  36-40-48.000N/071-45-36.000W  Wallops Flight Facility, Wallops Island, Virginia, has advised that the areas in the Atlantic Ocean including the existing Danger Zone off Wallops Island and Chincoteague Inlet will be hazardous to navigation because of a</description>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>-71.76,36.68,0 -69.22,34.6,0 -70.1,33.53,0 -72.66,35.59,0 -71.76,36.68,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
-    </Placemark>
-    <Placemark>
-      <name>USCG NOTMAR 59427</name>
-      <description>USCG NOTMAR 59427  A) USCG  E) Space Operations/Safety Zone/Commercial (Safety)    From: 2026-12-15 To: 2026-12-21    Location:  31-35-24.000N/064-25-12.000W  26-55-12.000N/058-41-24.000W  25-16-48.000N/059-53-60.000W  29-54-36.000N/065-49-12.000W  31-35-24.000N/064-25-12.000W    Wallops Flight Facility, Wallops Island, Virginia, has advised that the areas in the Atlantic Ocean including the existing Danger Zone off Wallops Island and Chincoteague Inlet will be hazardous to navigation because of</description>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>-64.42,31.59,0 -58.69,26.92,0 -59.9,25.28,0 -65.82,29.91,0 -64.42,31.59,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
-    </Placemark>
-    <Placemark>
-      <name>USCG NOTMAR 59435</name>
-      <description>USCG NOTMAR 59435  A) USCG  E) Space Operations/Safety Zone/Commercial (Safety)    From: 2026-12-14 To: 2026-12-21    Location:  15-27-36.000N/044-58-12.000W  05-15-00.000N/035-27-36.000W  02-56-24.000N/038-01-12.000W  13-01-12.000N/047-52-48.000W  15-27-36.000N/044-58-12.000W  Wallops Flight Facility, Wallops Island, Virginia, has advised that the areas in the Atlantic Ocean including the existing Danger Zone off Wallops Island and Chincoteague Inlet will be hazardous to navigation because of a</description>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>-44.97,15.46,0 -35.46,5.25,0 -38.02,2.94,0 -47.88,13.02,0 -44.97,15.46,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
-    </Placemark>
-    <Placemark>
-      <name>USCG NOTMAR 59523</name>
-      <description>USCG NOTMAR 59523  A) USCG  E) Potential for space debris from the reentry of the Starship-Super Heavy Starship | Flight 16 | Starlink g31-3 Stage 2.    Hazardous operations space debris daily from December 20, 2026 to January 8, 2027 between 1032-1716 HST (2032-0316 UTC) and in an area bounded by the following coordinates:  09-09N 153-46E,   10-48N 156-18E,   14-04N 162-04E,   16-07N 165-35E,   20-38N 174-31E,   22-43N 179-15E,   24-51N 176-13W,   25-53N 173-20W,   26-04N 171-02W,   28-31N 161-</description>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>153.766667,9.15,0 156.3,10.8,0 162.066667,14.066667,0 165.583333,16.116667,0 174.516667,20.633333,0 179.25,22.716667,0 -176.216667,24.85,0 -173.333333,25.883333,0 -171.033333,26.066667,0 -161.233333,28.516667,0 -150.266667,30.55,0 -150.25,29.383333,0 -153.816667,26.016667,0 -154.9,24.766667,0 -157.766667,25.4,0 -161.7,24.9,0 -168.533333,23.183333,0 -173.133333,22.133333,0 -179.116667,20.2,0 178.2,19.35,0 174.966667,18.216667,0 170.283333,17.033333,0 165.933333,15.183333,0 159.433333,11.916667,0 154.1,8.8,0 153.766667,9.15,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
-    </Placemark>
-    <Placemark>
-      <name>USCG NOTMAR 59524</name>
-      <description>USCG NOTMAR 59524  A) USCG  E) Potential for space debris from the reentry of the Starship-Super Heavy Starship | Flight 16 | Starlink g31-3 Stage 2.    Hazardous operations space debris daily from December 20, 2026 to January 8, 2027 between 1032-1716 HST (2032-0316 UTC) and in an area bounded by the following coordinates:  09-09N 153-46E,   10-48N 156-18E,   14-04N 162-04E,   16-07N 165-35E,   20-38N 174-31E,   22-43N 179-15E,   24-51N 176-13W,   25-53N 173-20W,   26-04N 171-02W,   28-31N 161-</description>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>153.766667,9.15,0 156.3,10.8,0 162.066667,14.066667,0 165.583333,16.116667,0 174.516667,20.633333,0 179.25,22.716667,0 -176.216667,24.85,0 -173.333333,25.883333,0 -171.033333,26.066667,0 -161.233333,28.516667,0 -150.266667,30.55,0 -150.25,29.383333,0 -153.816667,26.016667,0 -154.9,24.766667,0 -157.766667,25.4,0 -161.7,24.9,0 -168.533333,23.183333,0 -173.133333,22.133333,0 -179.116667,20.2,0 178.2,19.35,0 174.966667,18.216667,0 170.283333,17.033333,0 165.933333,15.183333,0 159.433333,11.916667,0 154.1,8.8,0 153.766667,9.15,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
-    </Placemark>
-    <Placemark>
-      <name>USCG NOTMAR 59905</name>
-      <description>USCG NOTMAR 59905  A) USCG  E) Hazardous operations will be conducted for STRATOLAUNCH, Operation Gaia Hazardous operation areas are bounded by the following coordinates and times:    Hazard Area A:  33.55N, -121.3833333W  34.78333333N, -123.2166667W  35.63333333N, -124.1166667W  35.81666667N, -124W  35.68333333N, -123.5666667W  34.96666667N, -122.5333333W  35.2N, -121.3W  35.2N, -120.9833333W  34.81666667N, -120.5666667W  33.96666667N, -120.8166667W    Hazard Times:                             </description>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>-121.383333,33.55,0 -123.216667,34.783333,0 -124.116667,35.633333,0 -124.0,35.816667,0 -123.566667,35.683333,0 -122.533333,34.966667,0 -121.3,35.2,0 -120.983333,35.2,0 -120.566667,34.816667,0 -120.816667,33.966667,0 -121.383333,33.55,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
-    </Placemark>
-    <Placemark>
-      <name>USCG NOTMAR 60117</name>
-      <description>USCG NOTMAR 60117  A) USCG  E) Hazardous operations will be conducted for Space X, R-8 Launch Operations. Hazardous operation areas are bounded by the following coordinates and times:    Hazard Area A:   32.08333333N	-119.13333333W  32.5N	-119.3W  33.25N	-119.63333333W  34.2N	-120.1W  34.51666667N	-120.3W  34.66666667N	-120.63333333W  34.6N	-120.65W  34.45N	-120.61666667W  34.31666667N	-120.56666667W  32.08333333N	-119.15W   (TO BEGINNING)  Hazard Times:               160235Z DEC TO 160658Z DEC </description>
-      <MultiGeometry>
-        <Polygon>
-          <outerBoundaryIs>
-            <LinearRing>
-              <coordinates>-119.133333,32.083333,0 -119.3,32.5,0 -119.633333,33.25,0 -120.1,34.2,0 -120.3,34.516667,0 -120.633333,34.666667,0 -120.65,34.6,0 -120.616667,34.45,0 -120.566667,34.316667,0 -119.15,32.083333,0 -119.133333,32.083333,0</coordinates>
-            </LinearRing>
-          </outerBoundaryIs>
-        </Polygon>
-        <Polygon>
-          <outerBoundaryIs>
-            <LinearRing>
-              <coordinates>-118.25,30.766667,0 -118.783333,31.383333,0 -118.516667,30.433333,0 -118.2,29.583333,0 -117.9,29.866667,0 -117.65,29.8,0 -118.25,30.766667,0</coordinates>
-            </LinearRing>
-          </outerBoundaryIs>
-        </Polygon>
-        <Polygon>
-          <outerBoundaryIs>
-            <LinearRing>
-              <coordinates>-117.983333,29.033333,0 -118.033333,29.25,0 -118.133333,29.4,0 -118.2,29.583333,0 -117.9,29.866667,0 -117.65,29.8,0 -117.266667,29.6,0 -117.316667,28.833333,0 -117.316667,28.25,0 -117.35,28.266667,0 -117.816667,28.833333,0 -117.983333,29.033333,0</coordinates>
-            </LinearRing>
-          </outerBoundaryIs>
-        </Polygon>
-      </MultiGeometry>
-    </Placemark>
-    <Placemark>
-      <name>USCG NOTMAR 60385</name>
-      <description>USCG NOTMAR 60385  A) USCG  E) Hazardous operations will be conducted for Space X, Starlink g15-21 Launch Operations. Hazardous operation areas are bounded by the following coordinates and times:  Hazard Area A:   32.08333333N	-119.13333333W  32.5N	-119.3W  33.25N	-119.63333333W  34.2N	-120.1W  34.51666667N	-120.3W  34.66666667N	-120.63333333W  34.6N	-120.65W  34.45N	-120.61666667W  34.31666667N	-120.56666667W  32.08333333N	-119.15W  (TO BEGINNING)     Hazard Time:               191635Z DEC TO 1</description>
-      <MultiGeometry>
-        <Polygon>
-          <outerBoundaryIs>
-            <LinearRing>
-              <coordinates>-119.133333,32.083333,0 -119.3,32.5,0 -119.633333,33.25,0 -120.1,34.2,0 -120.3,34.516667,0 -120.633333,34.666667,0 -120.65,34.6,0 -120.616667,34.45,0 -120.566667,34.316667,0 -119.15,32.083333,0 -119.133333,32.083333,0</coordinates>
-            </LinearRing>
-          </outerBoundaryIs>
-        </Polygon>
-        <Polygon>
-          <outerBoundaryIs>
-            <LinearRing>
-              <coordinates>-118.25,30.766667,0 -118.783333,31.383333,0 -118.516667,30.433333,0 -118.2,29.583333,0 -117.9,29.866667,0 -117.65,29.8,0 -118.25,30.766667,0</coordinates>
-            </LinearRing>
-          </outerBoundaryIs>
-        </Polygon>
-        <Polygon>
-          <outerBoundaryIs>
-            <LinearRing>
-              <coordinates>-117.983333,29.033333,0 -118.033333,29.25,0 -118.133333,29.4,0 -118.2,29.583333,0 -117.9,29.866667,0 -117.65,29.8,0 -117.266667,29.6,0 -117.316667,28.833333,0 -117.316667,28.25,0 -117.35,28.266667,0 -117.816667,28.833333,0 -117.983333,29.033333,0</coordinates>
-            </LinearRing>
-          </outerBoundaryIs>
-        </Polygon>
-      </MultiGeometry>
-    </Placemark>
-    <Placemark>
-      <name>USCG NOTMAR 60391</name>
-      <description>USCG NOTMAR 60391  A) USCG  E) Gulf of America - Hazardous Space Operations --- On December 20, 2026, between 2100Z and 2255Z, rocket launching operations are scheduled to take place near Boca Chica, TX.  Back-up launch dates and times include the following: • 212100Z DEC 26 to 212255Z DEC 26 • 222100Z DEC 26 to 222255Z DEC 26  • 042100Z JAN 27 to 042255Z JAN 27  • 052100Z JAN 27 to 052255Z JAN 27 • 062100Z JAN 27 to 062255Z JAN 27 • 072100Z JAN 27 to 072255Z JAN 27 • Navigation hazards from roc</description>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>-97.066667,26.1,0 -97.216667,26.016667,0 -97.216667,25.966667,0 -97.083333,25.8,0 -96.783333,25.683333,0 -95.083333,25.033333,0 -94.133333,24.483333,0 -93.533333,24.333333,0 -92.866667,24.416667,0 -92.716667,24.75,0 -92.966667,25.2,0 -93.866667,25.516667,0 -95.4,25.7,0 -96.533333,26.033333,0 -96.816667,26.066667,0 -97.066667,26.1,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
-    </Placemark>
-    <Placemark>
-      <name>USCG NOTMAR 60396</name>
-      <description>USCG NOTMAR 60396  A) USCG  E) Gulf of America - Caribbean Sea --- Space launch operations, which may be hazardous to surface vessels, will be conducted within portions of the following hazard areas for Starship Flight 16:  A.  High Risk Hazard Area:  25-12-00N 092-58-00W,  25-31-00N 093-52-00W,  25-42-00N 095-24-00W,  26-02-00N 096-32-00W,  26-04-00N 096-49-00W,  26-06-00N 097-04-00W,  26-01-00N 097-13-00W,  25-58-00N 097-13-00W,  25-48-00N 097-05-00W,  25-41-00N 096-47-00W,  25-02-00N 095-05-0</description>
-      <MultiGeometry>
-        <Polygon>
-          <outerBoundaryIs>
-            <LinearRing>
-              <coordinates>-92.966667,25.2,0 -93.866667,25.516667,0 -95.4,25.7,0 -96.533333,26.033333,0 -96.816667,26.066667,0 -97.066667,26.1,0 -97.216667,26.016667,0 -97.216667,25.966667,0 -97.083333,25.8,0 -96.783333,25.683333,0 -95.083333,25.033333,0 -94.133333,24.483333,0 -93.533333,24.333333,0 -92.866667,24.416667,0 -92.716667,24.75,0 -92.966667,25.2,0</coordinates>
-            </LinearRing>
-          </outerBoundaryIs>
-        </Polygon>
-        <Polygon>
-          <outerBoundaryIs>
-            <LinearRing>
-              <coordinates>-97.216667,25.966667,0 -97.216667,26.016667,0 -97.066667,26.1,0 -96.816667,26.1,0 -95.2,26.016667,0 -93.483333,25.683333,0 -91.983333,25.183333,0 -88.866667,23.533333,0 -88.483333,23.35,0 -86.483333,22.516667,0 -85.116667,21.683333,0 -84.983333,21.633333,0 -84.533333,21.55,0 -83.816667,21.433333,0 -82.633333,20.983333,0 -81.7,20.716667,0 -83.233333,20.6,0 -84.9,21.1,0 -86.7,21.716667,0 -87.433333,21.983333,0 -89.316667,22.266667,0 -89.733333,22.266667,0 -91.683333,22.35,0 -93.483333,23.266667,0 -95.316667,24.6,0 -96.816667,25.633333,0 -97.083333,25.8,0 -97.216667,25.966667,0</coordinates>
-            </LinearRing>
-          </outerBoundaryIs>
-        </Polygon>
-      </MultiGeometry>
-    </Placemark>
-    <Placemark>
-      <name>USCG NOTMAR 60401</name>
-      <description>USCG NOTMAR 60401  A) USCG  E) Gulf of America - Laguna Madre - Hazardous Space Operations --- Space reentry operations, which may be hazardous to surface vessels, may take place within portions of the following hazard area for Starship Flight 16:  A.  Reentry Hazard Area:  25-56-00N 097-09-00W,  25-56-00N 097-05-00W,  25-57-00N 096-28-00W,  25-59-00N 096-25-00W,  26-10-00N 096-22-00W,  26-20-00N 096-52-00W,  26-46-00N 097-28-00W,  26-36-00N 097-27-00W,  26-22-00N 097-13-00W,  26-14-00N 097-09-0</description>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>-97.15,25.933333,0 -97.083333,25.933333,0 -96.466667,25.95,0 -96.416667,25.983333,0 -96.366667,26.166667,0 -96.866667,26.333333,0 -97.466667,26.766667,0 -97.45,26.6,0 -97.216667,26.366667,0 -97.15,26.233333,0 -97.133333,26.1,0 -97.15,26.066667,0 -97.183333,26.05,0 -97.216667,26.016667,0 -97.2,25.966667,0 -97.15,25.933333,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
-    </Placemark>
-    <Placemark>
       <name>NAVAREA IV 2021/26</name>
       <description>122207Z DEC 26  NAVAREA IV 2021/26.  GULF OF AMERICA.  CARIBBEAN SEA.  TEXAS.  1. HAZARDOUS OPERATIONS, ROCKET LAUNCHING     202100Z TO 202255Z DEC, ALTERNATE     2100Z TO 2255Z DAILY 21 AND 22 DEC     AND 04 THRU 07 JAN 27 IN AREAS BOUND BY:     A. 25-58.00N 097-13.00W, 26-01.00N 097-13.00W,        26-06.00N 097-04.00W, 26-06.00N 096-49.00W,        26-01.00N 095-12.00W, 25-41.00N 093-29.00W,        25-11.00N 091-59.00W, 23-32.00N 088-52.00W,        23-21.00N 088-29.00W, 22-31.00N 086-29.00W,   </description>
       <MultiGeometry>
@@ -362,6 +189,26 @@
       </MultiGeometry>
     </Placemark>
     <Placemark>
+      <name>HYDROPAC 3720/26</name>
+      <description>160347Z DEC 26  HYDROPAC 3720/26.  SOUTH PACIFIC.  1. HAZARDOUS OPERATIONS, SPACE DEBRIS     202345Z DEC TO 030615Z JAN 27     IN AREAS BOUND BY:     A. 39-30.00S 176-54.00W, 40-06.00S 170-42.00W,        41-18.00S 170-54.00W, 40-42.00S 177-12.00W.     B. 40-48.00S 163-00.00W, 41-00.00S 158-15.00W,        42-00.00S 158-18.00W, 41-48.00S 163-06.00W.  2. CANCEL THIS MSG 030715Z JAN 27.</description>
+      <MultiGeometry>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>-176.9,-39.5,0 -170.7,-40.1,0 -170.9,-41.3,0 -177.2,-40.7,0 -176.9,-39.5,0</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>-163.0,-40.8,0 -158.25,-41.0,0 -158.3,-42.0,0 -163.1,-41.8,0 -163.0,-40.8,0</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </MultiGeometry>
+    </Placemark>
+    <Placemark>
       <name>HYDROPAC 3711/26</name>
       <description>122351Z DEC 26  HYDROPAC 3711/26.  NORTH PACIFIC.  MIDWAY ISLANDS.  1. HAZARDOUS OPERATIONS, SPACE DEBRIS     2345Z TO 0316Z DAILY 20 THRU 22 DEC     AND 04 THRU 07 JAN 27 IN AREA BOUND BY     23-56.00N 144-37.00E, 26-09.00N 151-14.00E,     27-46.00N 156-36.00E, 29-28.00N 165-10.00E,     30-43.00N 172-44.00E, 31-10.00N 178-00.00E,     31-16.00N 175-01.00W, 31-21.00N 171-27.00W,     30-33.00N 161-15.00W, 29-37.00N 155-40.00W,     28-49.00N 151-35.00W, 26-53.00N 145-26.00W,     26-50.00N 145-28.00</description>
       <Polygon>
@@ -450,6 +297,179 @@
       </Polygon>
     </Placemark>
     <Placemark>
+      <name>USCG NOTMAR 59425</name>
+      <description>USCG NOTMAR 59425  A) USCG  E) Space Operations/Safety Zone/Government Supported (Safety)    From: 2026-12-14 To: 2026-12-21    Wallops Flight Facility, Wallops Island, Virginia, has advised that the areas in the Atlantic Ocean including the existing Danger Zone off Wallops Island and Chincoteague Inlet will be hazardous to navigation because of a rocket launch on 16 DEC with backup launch date of 17 DEC. Contact Wallops Plot via Marine Band VHF-FM channels 12 and 22 or at (757) 824-1685. MSI #5</description>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>-75.43,37.87,0 -75.48,37.86,0 -75.51,37.85,0 -75.51,37.82,0 -75.47,37.79,0 -75.25,37.67,0 -75.17,37.66,0 -75.2,37.8,0 -75.28,37.86,0 -75.43,37.87,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name>USCG NOTMAR 59426</name>
+      <description>USCG NOTMAR 59426  A) USCG  E) Space Operations/Safety Zone/Commercial (Safety)    From: 2026-12-14 To: 2026-12-21    Location:  36-40-48.000N/071-45-36.000W  34-36-00.000N/069-13-12.000W  33-31-48.000N/070-05-60.000W  35-35-24.000N/072-39-36.000W  36-40-48.000N/071-45-36.000W  Wallops Flight Facility, Wallops Island, Virginia, has advised that the areas in the Atlantic Ocean including the existing Danger Zone off Wallops Island and Chincoteague Inlet will be hazardous to navigation because of a</description>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>-71.76,36.68,0 -69.22,34.6,0 -70.1,33.53,0 -72.66,35.59,0 -71.76,36.68,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name>USCG NOTMAR 59427</name>
+      <description>USCG NOTMAR 59427  A) USCG  E) Space Operations/Safety Zone/Commercial (Safety)    From: 2026-12-15 To: 2026-12-21    Location:  31-35-24.000N/064-25-12.000W  26-55-12.000N/058-41-24.000W  25-16-48.000N/059-53-60.000W  29-54-36.000N/065-49-12.000W  31-35-24.000N/064-25-12.000W    Wallops Flight Facility, Wallops Island, Virginia, has advised that the areas in the Atlantic Ocean including the existing Danger Zone off Wallops Island and Chincoteague Inlet will be hazardous to navigation because of</description>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>-64.42,31.59,0 -58.69,26.92,0 -59.9,25.28,0 -65.82,29.91,0 -64.42,31.59,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name>USCG NOTMAR 59435</name>
+      <description>USCG NOTMAR 59435  A) USCG  E) Space Operations/Safety Zone/Commercial (Safety)    From: 2026-12-14 To: 2026-12-21    Location:  15-27-36.000N/044-58-12.000W  05-15-00.000N/035-27-36.000W  02-56-24.000N/038-01-12.000W  13-01-12.000N/047-52-48.000W  15-27-36.000N/044-58-12.000W  Wallops Flight Facility, Wallops Island, Virginia, has advised that the areas in the Atlantic Ocean including the existing Danger Zone off Wallops Island and Chincoteague Inlet will be hazardous to navigation because of a</description>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>-44.97,15.46,0 -35.46,5.25,0 -38.02,2.94,0 -47.88,13.02,0 -44.97,15.46,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name>USCG NOTMAR 59523</name>
+      <description>USCG NOTMAR 59523  A) USCG  E) Potential for space debris from the reentry of the Starship-Super Heavy Starship | Flight 16 | Starlink g31-3 Stage 2.    Hazardous operations space debris daily from December 20, 2026 to January 8, 2027 between 1032-1716 HST (2032-0316 UTC) and in an area bounded by the following coordinates:  09-09N 153-46E,   10-48N 156-18E,   14-04N 162-04E,   16-07N 165-35E,   20-38N 174-31E,   22-43N 179-15E,   24-51N 176-13W,   25-53N 173-20W,   26-04N 171-02W,   28-31N 161-</description>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>153.766667,9.15,0 156.3,10.8,0 162.066667,14.066667,0 165.583333,16.116667,0 174.516667,20.633333,0 179.25,22.716667,0 -176.216667,24.85,0 -173.333333,25.883333,0 -171.033333,26.066667,0 -161.233333,28.516667,0 -150.266667,30.55,0 -150.25,29.383333,0 -153.816667,26.016667,0 -154.9,24.766667,0 -157.766667,25.4,0 -161.7,24.9,0 -168.533333,23.183333,0 -173.133333,22.133333,0 -179.116667,20.2,0 178.2,19.35,0 174.966667,18.216667,0 170.283333,17.033333,0 165.933333,15.183333,0 159.433333,11.916667,0 154.1,8.8,0 153.766667,9.15,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name>USCG NOTMAR 59524</name>
+      <description>USCG NOTMAR 59524  A) USCG  E) Potential for space debris from the reentry of the Starship-Super Heavy Starship | Flight 16 | Starlink g31-3 Stage 2.    Hazardous operations space debris daily from December 20, 2026 to January 8, 2027 between 1032-1716 HST (2032-0316 UTC) and in an area bounded by the following coordinates:  09-09N 153-46E,   10-48N 156-18E,   14-04N 162-04E,   16-07N 165-35E,   20-38N 174-31E,   22-43N 179-15E,   24-51N 176-13W,   25-53N 173-20W,   26-04N 171-02W,   28-31N 161-</description>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>153.766667,9.15,0 156.3,10.8,0 162.066667,14.066667,0 165.583333,16.116667,0 174.516667,20.633333,0 179.25,22.716667,0 -176.216667,24.85,0 -173.333333,25.883333,0 -171.033333,26.066667,0 -161.233333,28.516667,0 -150.266667,30.55,0 -150.25,29.383333,0 -153.816667,26.016667,0 -154.9,24.766667,0 -157.766667,25.4,0 -161.7,24.9,0 -168.533333,23.183333,0 -173.133333,22.133333,0 -179.116667,20.2,0 178.2,19.35,0 174.966667,18.216667,0 170.283333,17.033333,0 165.933333,15.183333,0 159.433333,11.916667,0 154.1,8.8,0 153.766667,9.15,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name>USCG NOTMAR 59905</name>
+      <description>USCG NOTMAR 59905  A) USCG  E) Hazardous operations will be conducted for STRATOLAUNCH, Operation Gaia Hazardous operation areas are bounded by the following coordinates and times:    Hazard Area A:  33.55N, -121.3833333W  34.78333333N, -123.2166667W  35.63333333N, -124.1166667W  35.81666667N, -124W  35.68333333N, -123.5666667W  34.96666667N, -122.5333333W  35.2N, -121.3W  35.2N, -120.9833333W  34.81666667N, -120.5666667W  33.96666667N, -120.8166667W    Hazard Times:                             </description>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>-121.383333,33.55,0 -123.216667,34.783333,0 -124.116667,35.633333,0 -124.0,35.816667,0 -123.566667,35.683333,0 -122.533333,34.966667,0 -121.3,35.2,0 -120.983333,35.2,0 -120.566667,34.816667,0 -120.816667,33.966667,0 -121.383333,33.55,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name>USCG NOTMAR 60117</name>
+      <description>USCG NOTMAR 60117  A) USCG  E) Hazardous operations will be conducted for Space X, R-8 Launch Operations. Hazardous operation areas are bounded by the following coordinates and times:    Hazard Area A:   32.08333333N	-119.13333333W  32.5N	-119.3W  33.25N	-119.63333333W  34.2N	-120.1W  34.51666667N	-120.3W  34.66666667N	-120.63333333W  34.6N	-120.65W  34.45N	-120.61666667W  34.31666667N	-120.56666667W  32.08333333N	-119.15W   (TO BEGINNING)  Hazard Times:               160235Z DEC TO 160658Z DEC </description>
+      <MultiGeometry>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>-119.133333,32.083333,0 -119.3,32.5,0 -119.633333,33.25,0 -120.1,34.2,0 -120.3,34.516667,0 -120.633333,34.666667,0 -120.65,34.6,0 -120.616667,34.45,0 -120.566667,34.316667,0 -119.15,32.083333,0 -119.133333,32.083333,0</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>-118.25,30.766667,0 -118.783333,31.383333,0 -118.516667,30.433333,0 -118.2,29.583333,0 -117.9,29.866667,0 -117.65,29.8,0 -118.25,30.766667,0</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>-117.983333,29.033333,0 -118.033333,29.25,0 -118.133333,29.4,0 -118.2,29.583333,0 -117.9,29.866667,0 -117.65,29.8,0 -117.266667,29.6,0 -117.316667,28.833333,0 -117.316667,28.25,0 -117.35,28.266667,0 -117.816667,28.833333,0 -117.983333,29.033333,0</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </MultiGeometry>
+    </Placemark>
+    <Placemark>
+      <name>USCG NOTMAR 60385</name>
+      <description>USCG NOTMAR 60385  A) USCG  E) Hazardous operations will be conducted for Space X, Starlink g15-21 Launch Operations. Hazardous operation areas are bounded by the following coordinates and times:  Hazard Area A:   32.08333333N	-119.13333333W  32.5N	-119.3W  33.25N	-119.63333333W  34.2N	-120.1W  34.51666667N	-120.3W  34.66666667N	-120.63333333W  34.6N	-120.65W  34.45N	-120.61666667W  34.31666667N	-120.56666667W  32.08333333N	-119.15W  (TO BEGINNING)     Hazard Time:               191635Z DEC TO 1</description>
+      <MultiGeometry>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>-119.133333,32.083333,0 -119.3,32.5,0 -119.633333,33.25,0 -120.1,34.2,0 -120.3,34.516667,0 -120.633333,34.666667,0 -120.65,34.6,0 -120.616667,34.45,0 -120.566667,34.316667,0 -119.15,32.083333,0 -119.133333,32.083333,0</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>-118.25,30.766667,0 -118.783333,31.383333,0 -118.516667,30.433333,0 -118.2,29.583333,0 -117.9,29.866667,0 -117.65,29.8,0 -118.25,30.766667,0</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>-117.983333,29.033333,0 -118.033333,29.25,0 -118.133333,29.4,0 -118.2,29.583333,0 -117.9,29.866667,0 -117.65,29.8,0 -117.266667,29.6,0 -117.316667,28.833333,0 -117.316667,28.25,0 -117.35,28.266667,0 -117.816667,28.833333,0 -117.983333,29.033333,0</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </MultiGeometry>
+    </Placemark>
+    <Placemark>
+      <name>USCG NOTMAR 60391</name>
+      <description>USCG NOTMAR 60391  A) USCG  E) Gulf of America - Hazardous Space Operations --- On December 20, 2026, between 2100Z and 2255Z, rocket launching operations are scheduled to take place near Boca Chica, TX.  Back-up launch dates and times include the following: • 212100Z DEC 26 to 212255Z DEC 26 • 222100Z DEC 26 to 222255Z DEC 26  • 042100Z JAN 27 to 042255Z JAN 27  • 052100Z JAN 27 to 052255Z JAN 27 • 062100Z JAN 27 to 062255Z JAN 27 • 072100Z JAN 27 to 072255Z JAN 27 • Navigation hazards from roc</description>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>-97.066667,26.1,0 -97.216667,26.016667,0 -97.216667,25.966667,0 -97.083333,25.8,0 -96.783333,25.683333,0 -95.083333,25.033333,0 -94.133333,24.483333,0 -93.533333,24.333333,0 -92.866667,24.416667,0 -92.716667,24.75,0 -92.966667,25.2,0 -93.866667,25.516667,0 -95.4,25.7,0 -96.533333,26.033333,0 -96.816667,26.066667,0 -97.066667,26.1,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name>USCG NOTMAR 60396</name>
+      <description>USCG NOTMAR 60396  A) USCG  E) Gulf of America - Caribbean Sea --- Space launch operations, which may be hazardous to surface vessels, will be conducted within portions of the following hazard areas for Starship Flight 16:  A.  High Risk Hazard Area:  25-12-00N 092-58-00W,  25-31-00N 093-52-00W,  25-42-00N 095-24-00W,  26-02-00N 096-32-00W,  26-04-00N 096-49-00W,  26-06-00N 097-04-00W,  26-01-00N 097-13-00W,  25-58-00N 097-13-00W,  25-48-00N 097-05-00W,  25-41-00N 096-47-00W,  25-02-00N 095-05-0</description>
+      <MultiGeometry>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>-92.966667,25.2,0 -93.866667,25.516667,0 -95.4,25.7,0 -96.533333,26.033333,0 -96.816667,26.066667,0 -97.066667,26.1,0 -97.216667,26.016667,0 -97.216667,25.966667,0 -97.083333,25.8,0 -96.783333,25.683333,0 -95.083333,25.033333,0 -94.133333,24.483333,0 -93.533333,24.333333,0 -92.866667,24.416667,0 -92.716667,24.75,0 -92.966667,25.2,0</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>-97.216667,25.966667,0 -97.216667,26.016667,0 -97.066667,26.1,0 -96.816667,26.1,0 -95.2,26.016667,0 -93.483333,25.683333,0 -91.983333,25.183333,0 -88.866667,23.533333,0 -88.483333,23.35,0 -86.483333,22.516667,0 -85.116667,21.683333,0 -84.983333,21.633333,0 -84.533333,21.55,0 -83.816667,21.433333,0 -82.633333,20.983333,0 -81.7,20.716667,0 -83.233333,20.6,0 -84.9,21.1,0 -86.7,21.716667,0 -87.433333,21.983333,0 -89.316667,22.266667,0 -89.733333,22.266667,0 -91.683333,22.35,0 -93.483333,23.266667,0 -95.316667,24.6,0 -96.816667,25.633333,0 -97.083333,25.8,0 -97.216667,25.966667,0</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </MultiGeometry>
+    </Placemark>
+    <Placemark>
+      <name>USCG NOTMAR 60401</name>
+      <description>USCG NOTMAR 60401  A) USCG  E) Gulf of America - Laguna Madre - Hazardous Space Operations --- Space reentry operations, which may be hazardous to surface vessels, may take place within portions of the following hazard area for Starship Flight 16:  A.  Reentry Hazard Area:  25-56-00N 097-09-00W,  25-56-00N 097-05-00W,  25-57-00N 096-28-00W,  25-59-00N 096-25-00W,  26-10-00N 096-22-00W,  26-20-00N 096-52-00W,  26-46-00N 097-28-00W,  26-36-00N 097-27-00W,  26-22-00N 097-13-00W,  26-14-00N 097-09-0</description>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>-97.15,25.933333,0 -97.083333,25.933333,0 -96.466667,25.95,0 -96.416667,25.983333,0 -96.366667,26.166667,0 -96.866667,26.333333,0 -97.466667,26.766667,0 -97.45,26.6,0 -97.216667,26.366667,0 -97.15,26.233333,0 -97.133333,26.1,0 -97.15,26.066667,0 -97.183333,26.05,0 -97.216667,26.016667,0 -97.2,25.966667,0 -97.15,25.933333,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
       <name>NAVAREA IV 1194/26</name>
       <description>010125Z DEC 26  NAVAREA IV 1194/26.  NORTH ATLANTIC.  VIRGINIA.  1. HAZARDOUS OPERATIONS, ROCKET LAUNCHING     141730Z TO 142315Z DEC, ALTERNATE     1730Z TO 2315Z DAILY 15 THRU 17 DEC     IN AREAS WITHIN:     A. 11 MILES OF 37-45.92N 075-19.38W.     B. 106 MILES OF 35-06.89N 070-49.28W.     C. 256 MILES OF 28-31.61N 061-58.80W.     D. 446 MILES OF 09-12.35N 041-36.43W.  2. CANCEL THIS MSG 180015Z DEC 26.</description>
       <MultiGeometry>
@@ -504,26 +524,6 @@
       </MultiGeometry>
     </Placemark>
     <Placemark>
-      <name>NAVAREA XII 866/26</name>
-      <description>032353Z DEC 26  NAVAREA XII 866/26.  NORTH PACIFIC.  CALIFORNIA.  1. HAZARDOUS OPERATIONS, ROCKET LAUNCHING:     A. 101350Z TO 101534Z DEC, ALTERNATE        1350Z TO 1534Z DAILY 11 THRU 15 AND        161351Z TO 161535Z DEC IN AREA BOUND BY        34-28.00N 120-28.00W, 33-33.00N 121-04.00W,        31-18.00N 123-36.00W, 31-33.00N 123-44.00W,        31-57.00N 123-32.00W, 32-45.00N 122-25.00W,        34-39.00N 120-49.00W, 34-46.00N 120-38.00W.     B. 101350Z TO 101553Z DEC, ALTERNATE        1350Z TO</description>
-      <MultiGeometry>
-        <Polygon>
-          <outerBoundaryIs>
-            <LinearRing>
-              <coordinates>-120.466667,34.466667,0 -121.066667,33.55,0 -123.6,31.3,0 -123.733333,31.55,0 -123.533333,31.95,0 -122.416667,32.75,0 -120.816667,34.65,0 -120.633333,34.766667,0 -120.466667,34.466667,0</coordinates>
-            </LinearRing>
-          </outerBoundaryIs>
-        </Polygon>
-        <Polygon>
-          <outerBoundaryIs>
-            <LinearRing>
-              <coordinates>-123.983333,31.65,0 -123.733333,31.55,0 -123.45,31.05,0 -123.5,30.816667,0 -123.933333,30.633333,0 -124.183333,30.733333,0 -124.466667,31.25,0 -124.416667,31.466667,0 -123.983333,31.65,0</coordinates>
-            </LinearRing>
-          </outerBoundaryIs>
-        </Polygon>
-      </MultiGeometry>
-    </Placemark>
-    <Placemark>
       <name>HYDROPAC 3642/26</name>
       <description>080334Z DEC 26  HYDROPAC 3642/26.  SOUTH PACIFIC.  1. HAZARDOUS OPERATIONS, SPACE DEBRIS     130205Z TO 130643Z, 140156Z TO 140634Z,     150147Z TO 150625Z, 160138Z TO 160616Z,     170129Z TO 170607Z, 180120Z TO 180558Z,     AND 190111Z TO 190549Z DEC     IN AREA BOUND BY     27-48.00S 136-13.00W, 27-19.00S 133-10.00W,     43-24.00S 129-14.00W, 59-13.00S 122-24.00W,     59-42.00S 127-43.00W, 43-51.00S 133-07.00W.  2. CANCEL THIS MSG 190649Z DEC 26.</description>
       <Polygon>
@@ -564,17 +564,6 @@
           </outerBoundaryIs>
         </Polygon>
       </MultiGeometry>
-    </Placemark>
-    <Placemark>
-      <name>HYDROPAC 3613/26</name>
-      <description>040222Z DEC 26  HYDROPAC 3613/26.  EASTERN INDIAN OCEAN.  1. HAZARDOUS OPERATIONS, SPACE DEBRIS     1600Z TO 1753Z DAILY 10 THRU 15 DEC AND     161601Z TO 161754Z DEC IN AREA BOUND BY     55-36.00S 083-35.00E, 53-54.00S 112-00.00E,     46-28.00S 134-58.00E, 49-02.00S 136-10.00E,     56-21.00S 113-34.00E, 58-10.00S 085-03.00E.  2. CANCEL THIS MSG 161854Z DEC 26.</description>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>83.583333,-55.6,0 112.0,-53.9,0 134.966667,-46.466667,0 136.166667,-49.033333,0 113.566667,-56.35,0 85.05,-58.166667,0 83.583333,-55.6,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
     </Placemark>
     <Placemark>
       <name>USCG NOTMAR 59930</name>
