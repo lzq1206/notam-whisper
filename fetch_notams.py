@@ -851,16 +851,20 @@ def fetch_global_notam_supplement():
         if not qcode:
             qcode = parsed_qcode
         polygon = feat.get('polygon', [])
-        if polygon:
-            raw_polygons = _extract_raw_coordinate_rings(raw)
-            if (_raw_ring_confirms_isolated_supplement_outlier(polygon, raw_polygons) or
-                    _raw_ring_confirms_near_closed_supplement(polygon, raw_polygons)):
-                # Keep the authoritative raw E-field ring when derived geometry
-                # has an isolated outlier or a rounded near-closure vertex.
-                polygon = raw_polygons[0]
+        raw_polygons = _extract_raw_coordinate_rings(raw)
+        if polygon or raw_polygons:
+            selected_polygon = _select_authoritative_supplement_polygon(polygon, raw_polygons)
+            if selected_polygon != polygon:
+                polygon = selected_polygon
                 print(f"[global] Corrected derived geometry for {notam_id} from raw E-field")
-            lat = round(sum(point[0] for point in polygon) / len(polygon), 6)
-            lon = round(sum(point[1] for point in polygon) / len(polygon), 6)
+            all_points = (
+                [point for ring in polygon for point in ring]
+                if polygon and isinstance(polygon[0], list) and polygon[0] and isinstance(polygon[0][0], list)
+                else polygon
+            )
+            if all_points:
+                lat = round(sum(point[0] for point in all_points) / len(all_points), 6)
+                lon = round(sum(point[1] for point in all_points) / len(all_points), 6)
             radius = ''
         b_m = re.search(r'\bB\)\s*([0-9]{10}|PERM)\b', raw)
         c_m = re.search(r'\bC\)\s*([0-9]{10}|PERM)\b', raw)
@@ -1318,29 +1322,117 @@ def _parse_coord_val(digits, hemi):
 def _same_coordinate(a, b, tolerance=1e-6):
     return abs(a[0] - b[0]) <= tolerance and abs(a[1] - b[1]) <= tolerance
 
-def _split_coordinate_rings(indexed_points, max_gap=150):
-    """Split raw NOTAM points at explicit ring closures or large text gaps."""
+_RAW_SECTION_SPLIT_PATTERN = re.compile(
+    r'\b(?:'
+    r'(?:AREA|ZONE|SECTOR|REGION|POLYGON|PART|PT|SUBAREA|CORRIDOR)'
+    r'\s*[-:]?\s*(?:[A-Z0-9-]*\d[A-Z0-9-]*|[A-Z](?![A-Z]))'
+    r'|AHA\s*[- ]?\s*[A-Z0-9]{1,6}'
+    r')\b',
+    re.I,
+)
+
+def _unwrap_ring_xy(ring):
+    """Project a ring to local tangent-plane (x, y) with unwrapped longitudes."""
+    if not ring:
+        return []
+    ref_lon = float(ring[0][1])
+    ref_lat = sum(float(point[0]) for point in ring) / len(ring)
+    cos_lat = max(0.05, math.cos(math.radians(ref_lat)))
+    projected = []
+    prev_lon = ref_lon
+    for point in ring:
+        lat = float(point[0])
+        lon = float(point[1])
+        while lon - prev_lon > 180.0:
+            lon -= 360.0
+        while lon - prev_lon < -180.0:
+            lon += 360.0
+        projected.append(((lon - ref_lon) * cos_lat, lat))
+        prev_lon = lon
+    return projected
+
+def _segments_strictly_intersect(a, b, c, d):
+    def ccw(p1, p2, p3):
+        return (p3[1] - p1[1]) * (p2[0] - p1[0]) - (p2[1] - p1[1]) * (p3[0] - p1[0])
+    d1, d2 = ccw(a, b, c), ccw(a, b, d)
+    d3, d4 = ccw(c, d, a), ccw(c, d, b)
+    return ((d1 > 0 and d2 < 0) or (d1 < 0 and d2 > 0)) and (
+        (d3 > 0 and d4 < 0) or (d3 < 0 and d4 > 0)
+    )
+
+def _ring_has_self_intersection(ring):
+    if not isinstance(ring, list) or len(ring) < 4:
+        return False
+    pts = _unwrap_ring_xy(ring)
+    n = len(pts)
+    for i in range(n):
+        a, b = pts[i], pts[(i + 1) % n]
+        for j in range(i + 2, n):
+            if i == 0 and j == n - 1:
+                continue
+            c, d = pts[j], pts[(j + 1) % n]
+            if _segments_strictly_intersect(a, b, c, d):
+                return True
+    return False
+
+def _untangle_self_intersecting_quad(points):
+    """Untangle a 4-vertex bowtie ring (e.g. R0245/26) into a simple quad."""
+    if not isinstance(points, list) or len(points) != 4:
+        return points
+    pts = _unwrap_ring_xy(points)
+    if _segments_strictly_intersect(pts[0], pts[1], pts[2], pts[3]):
+        return [points[0], points[2], points[1], points[3]]
+    if _segments_strictly_intersect(pts[1], pts[2], pts[3], pts[0]):
+        return [points[0], points[1], points[3], points[2]]
+    return points
+
+def _split_coordinate_rings(indexed_points, max_gap=150, source_text=''):
+    """Split raw NOTAM points at section headers, ring closures, or large text gaps."""
     rings = []
     current = []
     last_index = None
+    last_end = None
     previous_point = None
 
-    for point, index in indexed_points:
+    for item in indexed_points:
+        if len(item) == 3:
+            point, index, end_index = item
+        else:
+            point, index = item
+            end_index = index
+
+        section_break = False
+        if current and last_end is not None and source_text:
+            gap_text = source_text[last_end:index]
+            if _RAW_SECTION_SPLIT_PATTERN.search(gap_text):
+                section_break = True
+
+        if section_break:
+            if len(current) >= 3:
+                rings.append(current)
+            current = []
+            previous_point = None
+            last_index = None
+            last_end = None
+
         # Parenthesized NOTAM closures often repeat the same closing point
         # twice. Ignore only adjacent duplicates; a repeated first point is
         # still needed to detect the end of a ring.
         if previous_point is not None and _same_coordinate(previous_point, point):
             last_index = index
+            last_end = end_index
             continue
 
         if current and last_index is not None and index - last_index >= max_gap:
             if len(current) >= 3:
                 rings.append(current)
             current = []
+            previous_point = None
 
         current.append(point)
         previous_point = point
         last_index = index
+        last_end = end_index
 
         if len(current) >= 4:
             # A NOTAM may list a launch-pad point before a closed danger-zone
@@ -1348,9 +1440,9 @@ def _split_coordinate_rings(indexed_points, max_gap=150):
             # unrelated anchor is not incorrectly folded into the polygon.
             closure_index = next(
                 (
-                    index for index, point in enumerate(current[:-1])
-                    if _same_coordinate(point, current[-1])
-                    and len(current) - index >= 4
+                    idx for idx, pt in enumerate(current[:-1])
+                    if _same_coordinate(pt, current[-1])
+                    and len(current) - idx >= 4
                 ),
                 None,
             )
@@ -1359,11 +1451,13 @@ def _split_coordinate_rings(indexed_points, max_gap=150):
                 if len(ring) >= 3:
                     rings.append(ring)
                 current = []
+                previous_point = None
                 last_index = None
+                last_end = None
 
     if len(current) >= 3:
         rings.append(current)
-    return [_normalize_near_closed_ring(ring) for ring in rings]
+    return [_untangle_self_intersecting_quad(_normalize_near_closed_ring(ring)) for ring in rings]
 
 def _normalize_near_closed_ring(points):
     """Drop a near-duplicate terminal coordinate when it clearly closes a quad.
@@ -1389,9 +1483,9 @@ def _normalize_near_closed_ring(points):
 def _extract_raw_coordinate_rings(raw):
     """Extract one or more polygon rings from a raw ICAO NOTAM message."""
     coord_regex = re.compile(
-        r'(?:([NS])\s*(\d{4,6}(?:[.,]\d+)?))\s*'
+        r'(?:([NS])\s*(\d{4,6}(?:[.,]\d+)?))(?:\s*/\s*|\s*)'
         r'(?:([EW])\s*(\d{5,7}(?:[.,]\d+)?))|'
-        r'(?:(\d{4,6}(?:[.,]\d+)?)\s*([NS]))\s*'
+        r'(?:(\d{4,6}(?:[.,]\d+)?)\s*([NS]))(?:\s*/\s*|\s*)'
         r'(?:(\d{5,7}(?:[.,]\d+)?)\s*([EW]))',
         re.I,
     )
@@ -1404,8 +1498,8 @@ def _extract_raw_coordinate_rings(raw):
         else:
             lat = _parse_coord_val(match.group(5), match.group(6))
             lon = _parse_coord_val(match.group(7), match.group(8))
-        indexed_points.append(([lat, lon], match.start()))
-    return _split_coordinate_rings(indexed_points)
+        indexed_points.append(([lat, lon], match.start(), match.end()))
+    return _split_coordinate_rings(indexed_points, source_text=cleaned)
 
 def _raw_ring_confirms_isolated_supplement_outlier(supplement_polygon, raw_polygons):
     """Detect a derived coordinate corrupted by adjacent non-coordinate text.
@@ -1492,6 +1586,59 @@ def _raw_ring_confirms_near_closed_supplement(supplement_polygon, raw_polygons):
     shortest_edge = min(adjacent_edges)
     return shortest_edge > 0 and distance_km(extra_points[0], raw_points[0]) <= shortest_edge * 0.15
 
+def _select_authoritative_supplement_polygon(supplement_polygon, raw_polygons):
+    """Prefer authoritative raw E-field polygons when derived supplement geometry
+    collapses multiple areas, hallucinates vertices, or simplifies concave rings."""
+    valid_raw = [
+        ring for ring in (raw_polygons or [])
+        if isinstance(ring, list) and len(ring) >= 3
+    ]
+    if not valid_raw:
+        return supplement_polygon
+    if not supplement_polygon:
+        return valid_raw[0] if len(valid_raw) == 1 else valid_raw
+
+    # Multi-area raw E-field (e.g. A2079/26 AREA 1+2, A4637/26 AHA-B2+PT1+PT2):
+    # derived supplement strings only store one flat ring and collapse separate
+    # zones into a single oversized convex hull.
+    if len(valid_raw) >= 2 and not any(_ring_has_self_intersection(ring) for ring in valid_raw):
+        return valid_raw
+
+    if len(valid_raw) == 1:
+        raw_ring = valid_raw[0]
+        if (_raw_ring_confirms_isolated_supplement_outlier(supplement_polygon, valid_raw) or
+                _raw_ring_confirms_near_closed_supplement(supplement_polygon, valid_raw)):
+            return raw_ring
+        if not _ring_has_self_intersection(raw_ring):
+            try:
+                source_points = [(float(p[0]), float(p[1])) for p in supplement_polygon]
+                raw_points = [(float(p[0]), float(p[1])) for p in raw_ring]
+            except (TypeError, ValueError, IndexError):
+                return supplement_polygon
+
+            def distance_degrees(a, b):
+                dlon = (b[1] - a[1] + 180.0) % 360.0 - 180.0
+                mean_lat = math.radians((a[0] + b[0]) / 2.0)
+                return math.hypot(b[0] - a[0], dlon * math.cos(mean_lat))
+
+            # Replace derived geometry containing vertices absent from raw E-field
+            # (e.g. corrupted/hallucinated points outside the notice).
+            if any(
+                min(distance_degrees(sp, rp) for rp in raw_points) > 0.05
+                for sp in source_points
+            ):
+                return raw_ring
+
+            # Prefer the full concave raw ring over a simplified convex hull
+            # whose vertices are a strict subset of the raw ring.
+            if len(raw_points) > len(source_points) and all(
+                min(distance_degrees(sp, rp) for rp in raw_points) <= 0.02
+                for sp in source_points
+            ):
+                return raw_ring
+
+    return supplement_polygon
+
 def csv_to_kml(csv_path, kml_path):
     rows = []
     with open(csv_path, 'r', encoding='utf-8') as f:
@@ -1532,11 +1679,12 @@ def csv_to_kml(csv_path, kml_path):
         if polygon_raw:
             try:
                 parsed = json.loads(polygon_raw)
-                if isinstance(parsed, list) and len(parsed) >= 3 and isinstance(parsed[0], list):
-                    if parsed and parsed[0] and isinstance(parsed[0][0], (int, float)):
-                        explicit_polygons = [parsed]
-                    elif parsed and parsed[0] and isinstance(parsed[0][0], list):
-                        explicit_polygons = [ring for ring in parsed if len(ring) >= 3]
+                if isinstance(parsed, list) and parsed and isinstance(parsed[0], list):
+                    if parsed[0] and isinstance(parsed[0][0], (int, float)):
+                        if len(parsed) >= 3:
+                            explicit_polygons = [parsed]
+                    elif parsed[0] and isinstance(parsed[0][0], list):
+                        explicit_polygons = [ring for ring in parsed if isinstance(ring, list) and len(ring) >= 3]
             except (ValueError, TypeError):
                 explicit_polygons = []
 

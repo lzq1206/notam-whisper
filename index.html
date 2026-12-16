@@ -1922,7 +1922,8 @@
           return pref + hemi.toUpperCase() + d + m + (s || '');
         });
 
-      const regex = /(?:([NS])\s*(\d{4,6}(?:[.,]\d+)?))\s*(?:([EW])\s*(\d{5,7}(?:[.,]\d+)?))|(?:(\d{4,6}(?:[.,]\d+)?)\s*([NS]))\s*(?:(\d{5,7}(?:[.,]\d+)?)\s*([EW]))/gi;
+      const regex = /(?:([NS])\s*(\d{4,6}(?:[.,]\d+)?))(?:\s*\/\s*|\s*)(?:([EW])\s*(\d{5,7}(?:[.,]\d+)?))|(?:(\d{4,6}(?:[.,]\d+)?)\s*([NS]))(?:\s*\/\s*|\s*)(?:(\d{5,7}(?:[.,]\d+)?)\s*([EW]))/gi;
+      const sectionSplitPattern = /\b(?:(?:AREA|ZONE|SECTOR|REGION|POLYGON|PART|PT|SUBAREA|CORRIDOR)\s*[-:]?\s*(?:[A-Z0-9-]*\d[A-Z0-9-]*|[A-Z](?![A-Z]))|AHA\s*[- ]?\s*[A-Z0-9]{1,6})\b/i;
       const matches = [...cleanedRaw.matchAll(regex)];
       if (matches.length < 2) return [];
 
@@ -1950,43 +1951,81 @@
         if (lonHemi === 'W') lon = -lon;
 
         if (!groups[matchType]) groups[matchType] = [];
-        groups[matchType].push({ lat: lat, lon: lon, index: m.index });
+        groups[matchType].push({ lat: lat, lon: lon, index: m.index, endIndex: m.index + m[0].length });
       }
+
+      const untangleQuad = (ring) => {
+        if (!Array.isArray(ring) || ring.length !== 4) return ring;
+        const refLon = ring[0][1];
+        const meanLat = (ring[0][0] + ring[1][0] + ring[2][0] + ring[3][0]) / 4;
+        const cosLat = Math.max(0.05, Math.cos(meanLat * Math.PI / 180));
+        let prevLon = refLon;
+        const pts = ring.map(([lat, rawLon]) => {
+          let lon = rawLon;
+          while (lon - prevLon > 180) lon -= 360;
+          while (lon - prevLon < -180) lon += 360;
+          prevLon = lon;
+          return [(lon - refLon) * cosLat, lat];
+        });
+        const ccw = (p1, p2, p3) => (p3[1] - p1[1]) * (p2[0] - p1[0]) - (p2[1] - p1[1]) * (p3[0] - p1[0]);
+        const crosses = (a, b, c, d) => {
+          const d1 = ccw(a, b, c), d2 = ccw(a, b, d);
+          const d3 = ccw(c, d, a), d4 = ccw(c, d, b);
+          return ((d1 > 0 && d2 < 0) || (d1 < 0 && d2 > 0)) && ((d3 > 0 && d4 < 0) || (d3 < 0 && d4 > 0));
+        };
+        if (crosses(pts[0], pts[1], pts[2], pts[3])) return [ring[0], ring[2], ring[1], ring[3]];
+        if (crosses(pts[1], pts[2], pts[3], pts[0])) return [ring[0], ring[1], ring[3], ring[2]];
+        return ring;
+      };
 
       let allValidSubGroups = [];
       for (const t in groups) {
         let currentSubGroup = [];
         let lastIndex = -1;
+        let lastEndIndex = -1;
         let previousPoint = null;
         for (const pt of groups[t]) {
           const point = [pt.lat, pt.lon];
           const samePoint = (a, b) => Math.abs(a[0] - b[0]) < 1e-8 && Math.abs(a[1] - b[1]) < 1e-8;
+
+          if (currentSubGroup.length > 0 && lastEndIndex !== -1 && sectionSplitPattern.test(cleanedRaw.slice(lastEndIndex, pt.index))) {
+            if (currentSubGroup.length >= 3) allValidSubGroups.push(untangleQuad(currentSubGroup));
+            currentSubGroup = [];
+            previousPoint = null;
+            lastIndex = -1;
+            lastEndIndex = -1;
+          }
 
           // Parenthesized closure coordinates are commonly duplicated. Drop
           // only adjacent duplicates, while retaining first-point repeats so
           // they can terminate the current polygon ring.
           if (previousPoint && samePoint(previousPoint, point)) {
             lastIndex = pt.index;
+            lastEndIndex = pt.endIndex;
             continue;
           }
 
           if (lastIndex !== -1 && (pt.index - lastIndex) >= 150) {
-            if (currentSubGroup.length >= 3) allValidSubGroups.push(currentSubGroup);
+            if (currentSubGroup.length >= 3) allValidSubGroups.push(untangleQuad(currentSubGroup));
             currentSubGroup = [];
+            previousPoint = null;
           }
 
           currentSubGroup.push(point);
           previousPoint = point;
           lastIndex = pt.index;
+          lastEndIndex = pt.endIndex;
 
           if (currentSubGroup.length >= 4 && samePoint(currentSubGroup[0], currentSubGroup[currentSubGroup.length - 1])) {
             const closedRing = currentSubGroup.slice(0, -1);
-            if (closedRing.length >= 3) allValidSubGroups.push(closedRing);
+            if (closedRing.length >= 3) allValidSubGroups.push(untangleQuad(closedRing));
             currentSubGroup = [];
+            previousPoint = null;
             lastIndex = -1;
+            lastEndIndex = -1;
           }
         }
-        if (currentSubGroup.length >= 3) allValidSubGroups.push(currentSubGroup);
+        if (currentSubGroup.length >= 3) allValidSubGroups.push(untangleQuad(currentSubGroup));
       }
       return allValidSubGroups;
     }

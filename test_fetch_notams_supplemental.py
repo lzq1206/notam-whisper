@@ -983,6 +983,104 @@ def test_parse_faa_space_tfr_detail():
     assert [28.6175, -80.613056] not in polygon, 'FAA arc center must not be used as a boundary vertex'
 
 
+def test_extract_raw_rings_splits_multi_section_and_untangles_slash_quad():
+    import fetch_notams
+
+    raw_a4637 = (
+        'A4637/26 NOTAMR A4607/26  Q)MUFH/QRDXX/IV/BO/W/000/999/2107N07944W999  '
+        'A)MUFH B)2612202100 C)2701072255  E)DANGER ZONE NOTICE DUE TO SPACE LAUNCH '
+        'FROM BOCA CHICA IN THE AREAS '
+        'AHA-B2 MUFH 2218N08600W 2204N08532W 2151N08517W 2148N08503W 2146N08453W '
+        '2145N08449W 2132N08357W 2125N08328W 2117N08310W 2116N08308W 2116N08301W '
+        '2114N08254W 2108N08224W 2042N08100W 2000N07916W 2000N07954W 2029N08212W '
+        '2053N08407W 2125N08542W 2200N08600W '
+        'MUFH PT 1 2200N08600W 2218N08600W 2156N08453W 2141N08358W 2121N08248W '
+        '2116N08223W 2106N08143W 2000N07844W 2000N08200W 2024N08349W 2109N08534W '
+        'MUFH PT 2 1936N07740W 1834N07454W 1830N07500W 1930N07730W  F)SFC G)UNL'
+    )
+    rings_a4637 = fetch_notams._extract_raw_coordinate_rings(raw_a4637)
+    assert [len(ring) for ring in rings_a4637] == [20, 11, 4]
+    assert not any(fetch_notams._ring_has_self_intersection(ring) for ring in rings_a4637)
+
+    raw_r0245 = (
+        'R0245/26 NOTAMN Q)SCIZ/QRDCA/IV/BO/W/000/999/3735S11212W500 A)SCIZ '
+        'B)2612231233 C)2701021349 E)ZONE ...D... ACT DUE TO SPACE ROCKET LAUNCH '
+        'VEGA-C VV31. BOUNDED BY COORD: 3340S/11240W 3428S/11154W 4035S/13100W '
+        '4042S/13100W 3340S/11240W F)SFC G)UNL'
+    )
+    rings_r0245 = fetch_notams._extract_raw_coordinate_rings(raw_r0245)
+    assert len(rings_r0245) == 1
+    assert len(rings_r0245[0]) == 4
+    assert not fetch_notams._ring_has_self_intersection(rings_r0245[0])
+
+
+def test_global_supplement_replaces_merged_and_corrupted_hulls_and_exports_kml(monkeypatch, tmp_path):
+    import csv
+    import json
+    import xml.etree.ElementTree as ET
+    import fetch_notams
+
+    raw_a4637 = (
+        'A4637/26 NOTAMR A4607/26 Q)MUFH/QRDXX/IV/BO/W/000/999/2107N07944W999 '
+        'A)MUFH B)2612202100 C)2701072255 E)DANGER ZONE NOTICE DUE TO SPACE LAUNCH '
+        'AHA-B2 MUFH 2218N08600W 2204N08532W 2000N07916W 2000N07954W 2200N08600W '
+        'MUFH PT 1 2200N08600W 2218N08600W 2000N07844W 2000N08200W 2109N08534W '
+        'MUFH PT 2 1936N07740W 1834N07454W 1830N07500W 1930N07730W F)SFC G)UNL'
+    )
+    raw_a2079 = (
+        'A2079/26 NOTAMN Q) TTZP/QRDCA/IV/BO/W/000/999/1450N05112W999 A) TTZP '
+        'B) 2612202100 C) 2612210035 E) DANGER AREA ACTIVATED DUE TO SPACE X STARSHIP '
+        'AREA 1 CONTINENTAL: 1449N06453W - 1223N05940W - 1105N05706W - 1018N05701W - '
+        '1121N06105W - 1135N06136W - 1231N06326W - 1449N06453W '
+        'AREA 2 OCEANIC: 1153N05711W - 1046N05503W - 0912N05529W - 0936N05700W - '
+        '1008N05700W - 1153N05711W F) SFC G) UNL'
+    )
+    payload = {
+        'NOTAM_DATA': {
+            'CODE': ['A4637/26', 'A2079/26'],
+            'COORDINATES': [
+                'N122000W0860000-N183000W0750000-N183400W0745400-N223306W0774000-N221800W0860000',
+                'N144900W0645300-N123100W0632600-N113500W0613600-N112100W0610500-N093600W0570000-N091200W0552900-N104600W0550300-N115300W0571100',
+            ],
+            'PLATID': ['MUFH_A4637', 'TTZP_A2079'],
+            'RAWMESSAGE': [raw_a4637, raw_a2079],
+            'SOURCE': ['NOTAM', 'NOTAM'],
+            'FIR': ['MUFH', 'TTZP'],
+        }
+    }
+
+    class FakeResponse:
+        status_code = 200
+        def json(self):
+            return payload
+
+    monkeypatch.setattr(fetch_notams.requests, 'get', lambda *args, **kwargs: FakeResponse())
+    monkeypatch.setattr(fetch_notams, '_is_in_time_window', lambda *_: True)
+
+    rows = fetch_notams.fetch_global_notam_supplement()
+    by_id = {row['notam']['notam_id']: row['notam'] for row in rows}
+    assert len(by_id['A4637/26']['polygon']) == 3
+    assert [len(ring) for ring in by_id['A2079/26']['polygon']] == [7, 5]
+    assert 18.0 <= by_id['A4637/26']['latitude'] <= 23.0
+
+    # Verify csv_to_kml preserves a 2-ring MultiGeometry (len(parsed) == 2).
+    csv_path = tmp_path / 'two_ring.csv'
+    kml_path = tmp_path / 'two_ring.kml'
+    with open(csv_path, 'w', newline='', encoding='utf-8') as f:
+        writer = csv.writer(f)
+        writer.writerow(fetch_notams.CSV_HEADERS)
+        n = by_id['A2079/26']
+        writer.writerow([
+            'GLOBAL', 'TTZP_A2079', 'A2079/26', 'TTZP', n['from'], n['to'],
+            str(n['latitude']), str(n['longitude']), '', n['notamCode'],
+            n['raw'], json.dumps(n['polygon'], separators=(',', ':')),
+        ])
+    fetch_notams.csv_to_kml(str(csv_path), str(kml_path))
+    tree = ET.parse(str(kml_path))
+    polygons = tree.findall('.//{http://www.opengis.net/kml/2.2}Polygon')
+    assert len(polygons) == 2
+
+
 if __name__ == '__main__':
     test_normalize_notam_number()
     test_parse_q_line()
@@ -1001,4 +1099,5 @@ if __name__ == '__main__':
     test_global_supplement_parses_key_notams()
     test_global_supplement_parses_current_joey_data_dict_schema()
     test_parse_faa_space_tfr_detail()
+    test_extract_raw_rings_splits_multi_section_and_untangles_slash_quad()
     print('test_fetch_notams_supplemental.py passed')
