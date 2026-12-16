@@ -362,17 +362,6 @@
       </MultiGeometry>
     </Placemark>
     <Placemark>
-      <name>HYDROPAC 3706/26</name>
-      <description>141601Z DEC 26  HYDROPAC 3706/26.  SOLOMON SEA.  PAPUA NEW GUINEA.  1. HAZARDOUS OPERATIONS, SPACE DEBRIS     160200Z TO 160800Z DEC IN AREA BOUND BY     06-49.33S 152-51.38E, 06-40.34S 153-04.94E,     09-14.99S 154-49.64E, 09-24.03S 154-36.04E,     06-49.33S 152-51.38E.  2. CANCEL HYDROPAC 3687/26.  3. CANCEL THIS MSG 160900Z DEC 26.</description>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>152.856333,-6.822167,0 153.082333,-6.672333,0 154.827333,-9.249833,0 154.600667,-9.4005,0 152.856333,-6.822167,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
-    </Placemark>
-    <Placemark>
       <name>HYDROPAC 3711/26</name>
       <description>122351Z DEC 26  HYDROPAC 3711/26.  NORTH PACIFIC.  MIDWAY ISLANDS.  1. HAZARDOUS OPERATIONS, SPACE DEBRIS     2345Z TO 0316Z DAILY 20 THRU 22 DEC     AND 04 THRU 07 JAN 27 IN AREA BOUND BY     23-56.00N 144-37.00E, 26-09.00N 151-14.00E,     27-46.00N 156-36.00E, 29-28.00N 165-10.00E,     30-43.00N 172-44.00E, 31-10.00N 178-00.00E,     31-16.00N 175-01.00W, 31-21.00N 171-27.00W,     30-33.00N 161-15.00W, 29-37.00N 155-40.00W,     28-49.00N 151-35.00W, 26-53.00N 145-26.00W,     26-50.00N 145-28.00</description>
       <Polygon>
@@ -412,17 +401,6 @@
         <outerBoundaryIs>
           <LinearRing>
             <coordinates>83.616667,-41.283333,0 100.316667,-47.35,0 120.133333,-50.466667,0 141.033333,-49.916667,0 140.033333,-52.633333,0 119.0,-53.116667,0 99.183333,-50.0,0 82.75,-44.0,0 83.616667,-41.283333,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
-    </Placemark>
-    <Placemark>
-      <name>HYDROPAC 3677/26</name>
-      <description>111114Z DEC 26  HYDROPAC 3677/26.  EASTERN INDIAN OCEAN.  INDIA.  1. HAZARDOUS OPERATIONS, ROCKET LAUNCHING     160530Z TO 160700Z DEC IN AREA BOUND BY     08-31.98N 076-52.05E, 08-34.48N 076-47.68E,     08-18.85N 075-37.45E, 08-06.23N 075-40.90E,     07-54.42N 075-46.52E, 07-43.73N 075-54.10E,     07-34.50N 076-03.45E, 08-27.07N 076-51.17E.  2. CANCEL THIS MSG 160800Z DEC 26.</description>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>76.8675,8.533,0 76.794667,8.574667,0 75.624167,8.314167,0 75.681667,8.103833,0 75.775333,7.907,0 75.901667,7.728833,0 76.0575,7.575,0 76.852833,8.451167,0 76.8675,8.533,0</coordinates>
           </LinearRing>
         </outerBoundaryIs>
       </Polygon>
