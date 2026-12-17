@@ -3,6 +3,17 @@
   <Document>
     <name>Maritime Warnings</name>
     <Placemark>
+      <name>NAVAREA IV 2026/26</name>
+      <description>130117Z DEC 26  NAVAREA IV 2026/26.  GULF OF AMERICA.  TEXAS.  1. HAZARDOUS OPERATIONS, SPACE DEBRIS     211923Z TO 212229Z DEC, ALTERNATE     1923Z TO 2229Z DAILY 22 AND 23 DEC     AND 05 THRU 08 JAN 27 IN AREA BOUND BY     25-56.00N 097-09.00W, 25-56.00N 097-05.00W,     25-57.00N 096-28.00W, 25-59.00N 096-25.00W,     26-10.00N 096-22.00W, 26-20.00N 096-52.00W,     26-46.00N 097-28.00W, 26-36.00N 097-27.00W,     26-22.00N 097-13.00W, 26-14.00N 097-09.00W,     26-06.00N 097-08.00W, 26-04.00N 097</description>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>-97.15,25.933333,0 -97.083333,25.933333,0 -96.466667,25.95,0 -96.416667,25.983333,0 -96.366667,26.166667,0 -96.866667,26.333333,0 -97.466667,26.766667,0 -97.45,26.6,0 -97.216667,26.366667,0 -97.15,26.233333,0 -97.133333,26.1,0 -97.15,26.066667,0 -97.183333,26.05,0 -97.216667,26.016667,0 -97.2,25.966667,0 -97.15,25.933333,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
       <name>NAVAREA IV 2021/26</name>
       <description>122207Z DEC 26  NAVAREA IV 2021/26.  GULF OF AMERICA.  CARIBBEAN SEA.  TEXAS.  1. HAZARDOUS OPERATIONS, ROCKET LAUNCHING     202100Z TO 202255Z DEC, ALTERNATE     2100Z TO 2255Z DAILY 21 AND 22 DEC     AND 04 THRU 07 JAN 27 IN AREAS BOUND BY:     A. 25-58.00N 097-13.00W, 26-01.00N 097-13.00W,        26-06.00N 097-04.00W, 26-06.00N 096-49.00W,        26-01.00N 095-12.00W, 25-41.00N 093-29.00W,        25-11.00N 091-59.00W, 23-32.00N 088-52.00W,        23-21.00N 088-29.00W, 22-31.00N 086-29.00W,   </description>
       <MultiGeometry>
@@ -43,40 +54,6 @@
       </MultiGeometry>
     </Placemark>
     <Placemark>
-      <name>NAVAREA IV 2009/26</name>
-      <description>112311Z DEC 26  NAVAREA IV 2009/26.  NORTH ATLANTIC.  VIRGINIA.  1. HAZARDOUS OPERATIONS, ROCKET LAUNCHING     151230Z TO 151815Z DEC, ALTERNATE     1730Z TO 2315Z DAILY 16 THRU 17 DEC     IN AREAS WITHIN:     A. 11 MILES OF 37-45.92N 075-19.38W.     B. 106 MILES OF 35-06.89N 070-49.28W.     C. 256 MILES OF 28-31.61N 061-58.80W.     D. 446 MILES OF 09-12.35N 041-36.43W.  2. CANCEL NAVAREA IV 1194/26.  3. CANCEL THIS MSG 180015Z DEC 26.</description>
-      <MultiGeometry>
-        <Polygon>
-          <outerBoundaryIs>
-            <LinearRing>
-              <coordinates>-75.323,37.765333,0</coordinates>
-            </LinearRing>
-          </outerBoundaryIs>
-        </Polygon>
-        <Polygon>
-          <outerBoundaryIs>
-            <LinearRing>
-              <coordinates>-70.821333,35.114833,0</coordinates>
-            </LinearRing>
-          </outerBoundaryIs>
-        </Polygon>
-        <Polygon>
-          <outerBoundaryIs>
-            <LinearRing>
-              <coordinates>-61.98,28.526833,0</coordinates>
-            </LinearRing>
-          </outerBoundaryIs>
-        </Polygon>
-        <Polygon>
-          <outerBoundaryIs>
-            <LinearRing>
-              <coordinates>-41.607167,9.205833,0</coordinates>
-            </LinearRing>
-          </outerBoundaryIs>
-        </Polygon>
-      </MultiGeometry>
-    </Placemark>
-    <Placemark>
       <name>NAVAREA IV 2010/26</name>
       <description>071502Z DEC 26  NAVAREA IV 2010/26.  NORTH ATLANTIC.  EASTERN INDIAN OCEAN.  1. HAZARDOUS OPERATIONS, ROCKET LAUNCHING:     A. 2336Z TO 0106Z DAILY 17 DEC THRU 16 JAN 27        IN AREA BOUND BY        08-52.00N 051-23.00W, 08-48.00N 051-12.00W,        07-38.00N 051-41.00W, 07-42.00N 051-52.00W.     B. 2336Z TO 0106Z DAILY 17 DEC THRU 16 JAN 27        IN AREA BOUND BY        10-35.00N 051-23.00W, 10-29.00N 051-01.00W,        09-03.00N 051-24.00W, 09-09.00N 051-46.00W.     C. 0034Z TO 0150Z DAILY </description>
       <MultiGeometry>
@@ -98,6 +75,53 @@
           <outerBoundaryIs>
             <LinearRing>
               <coordinates>-54.133333,27.0,0 -53.333333,27.066667,0 -52.933333,24.066667,0 -53.7,24.0,0 -54.133333,27.0,0</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </MultiGeometry>
+    </Placemark>
+    <Placemark>
+      <name>NAVAREA XII 898/26</name>
+      <description>152143Z DEC 26  NAVAREA XII 898/26.  NORTH PACIFIC.  CALIFORNIA.  1. HAZARDOUS OPERATIONS, ROCKET LAUNCHING     A. 222016Z TO 230039Z DEC, ALTERNATE        232002Z TO 240025Z, 241947Z TO 250010Z,        251933Z TO 252356Z, 261919Z TO 262342Z,        271904Z TO 272327Z AND 281850Z TO 282313Z        IN AREA BOUND BY        32-05.00N 119-08.00W, 32-30.00N 119-18.00W,        33-15.00N 119-38.00W, 34-12.00N 120-06.00W,        34-31.00N 120-18.00W, 34-40.00N 120-38.00W,        34-36.00N 120-39.00W, 34</description>
+      <MultiGeometry>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>-119.133333,32.083333,0 -119.3,32.5,0 -119.633333,33.25,0 -120.1,34.2,0 -120.3,34.516667,0 -120.633333,34.666667,0 -120.65,34.6,0 -120.616667,34.45,0 -120.566667,34.316667,0 -119.15,32.083333,0 -119.133333,32.083333,0</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>-118.25,30.766667,0 -118.783333,31.383333,0 -118.516667,30.433333,0 -118.2,29.583333,0 -117.9,29.866667,0 -117.65,29.8,0 -118.25,30.766667,0</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>-117.983333,29.033333,0 -118.033333,29.25,0 -118.133333,29.4,0 -118.2,29.583333,0 -117.9,29.866667,0 -117.65,29.8,0 -117.266667,29.6,0 -117.316667,28.833333,0 -117.316667,28.25,0 -117.35,28.266667,0 -117.816667,28.833333,0 -117.983333,29.033333,0</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </MultiGeometry>
+    </Placemark>
+    <Placemark>
+      <name>NAVAREA XII 897/26</name>
+      <description>130100Z DEC 26  NAVAREA XII 897/26.  NORTH PACIFIC.  MIDWAY ISLANDS.  1. HAZARDOUS OPERATIONS, SPACE DEBRIS     2032Z TO 2358Z DAILY 21 THRU 23 DEC     AND 05 THRU 08 JAN 27 IN AREAS BOUND BY:     A. 09-09.00N 153-46.00E, 10-48.00N 156-18.00E,        14-04.00N 162-04.00E, 16-07.00N 165-35.00E,        20-38.00N 174-31.00E, 22-43.00N 179-15.00E,        23-08.00N 180-00.00E, 19-54.98N 180-00.00E,        19-21.00N 178-12.00E, 18-13.00N 174-58.00E,        17-02.00N 170-17.00E, 15-11.00N 165-56.00E,  </description>
+      <MultiGeometry>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>153.766667,9.15,0 156.3,10.8,0 162.066667,14.066667,0 165.583333,16.116667,0 174.516667,20.633333,0 179.25,22.716667,0 180.0,23.133333,0 180.0,19.916333,0 178.2,19.35,0 174.966667,18.216667,0 170.283333,17.033333,0 165.933333,15.183333,0 159.433333,11.916667,0 154.1,8.8,0 153.766667,9.15,0</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>-180.0,23.133333,0 -176.216667,24.85,0 -173.333333,25.883333,0 -171.033333,26.066667,0 -161.233333,28.516667,0 -150.266667,30.55,0 -150.25,29.383333,0 -153.816667,26.016667,0 -154.9,24.766667,0 -157.766667,25.4,0 -161.7,24.9,0 -168.533333,23.183333,0 -173.133333,22.133333,0 -179.116667,20.2,0 -180.0,19.916333,0 -180.0,23.133333,0</coordinates>
             </LinearRing>
           </outerBoundaryIs>
         </Polygon>
@@ -142,26 +166,6 @@
       </MultiGeometry>
     </Placemark>
     <Placemark>
-      <name>NAVAREA XII 880/26</name>
-      <description>091745Z DEC 26  NAVAREA XII 880/26.  NORTH PACIFIC.  CALIFORNIA.  1. HAZARDOUS OPERATIONS, ROCKET LAUNCHING:     A. 160235Z TO 160658Z DEC, ALTERNATE        170221Z TO 170644Z, 180207Z TO 180630Z,        190154Z TO 190617Z, 200140Z TO 200603Z,        210126Z TO 210549Z AND        220112Z TO 220535Z DEC IN AREA BOUND BY        32-05.00N 119-08.00W, 32-30.00N 119-18.00W,        33-15.00N 119-38.00W, 34-12.00N 120-06.00W,        34-31.00N 120-18.00W, 34-40.00N 120-38.00W,        34-36.00N 120-39.00</description>
-      <MultiGeometry>
-        <Polygon>
-          <outerBoundaryIs>
-            <LinearRing>
-              <coordinates>-119.133333,32.083333,0 -119.3,32.5,0 -119.633333,33.25,0 -120.1,34.2,0 -120.3,34.516667,0 -120.633333,34.666667,0 -120.65,34.6,0 -120.616667,34.45,0 -120.566667,34.316667,0 -119.15,32.083333,0 -118.25,30.766667,0 -118.783333,31.383333,0 -118.516667,30.433333,0 -118.2,29.583333,0 -117.9,29.866667,0 -117.65,29.8,0 -119.133333,32.083333,0</coordinates>
-            </LinearRing>
-          </outerBoundaryIs>
-        </Polygon>
-        <Polygon>
-          <outerBoundaryIs>
-            <LinearRing>
-              <coordinates>-117.983333,29.033333,0 -118.033333,29.25,0 -118.133333,29.4,0 -118.2,29.583333,0 -117.9,29.866667,0 -117.65,29.8,0 -117.266667,29.6,0 -117.316667,28.833333,0 -117.316667,28.25,0 -117.35,28.266667,0 -117.816667,28.833333,0 -117.983333,29.033333,0</coordinates>
-            </LinearRing>
-          </outerBoundaryIs>
-        </Polygon>
-      </MultiGeometry>
-    </Placemark>
-    <Placemark>
       <name>HYDROLANT 237/26(54)</name>
       <description>030000Z FEB 26  HYDROLANT 237/26(54).  AEGEAN SEA.  DNC 09.  1. MISSILE OPERATIONS 0530Z TO SUNSET DAILY EVERY     WEDNESDAY THRU SATURDAY UNTIL 14 JUN AND     16 SEB THRU 31 DEC IN AREAS:     A. BOUND BY        35-36.00N 024-07.00E, 36-18.00N 024-07.00E,        36-18.00N 025-59.00E, 36-25.00N 026-12.00E,        36-16.00N 026-40.00E, 35-36.00N 026-41.00E,        35-31.00N 024-11.00E.     B. WITHIN ONE MILE OF 35-32.00N 024-13.00E.     C. WITHIN ONE MILE OF 35-36.33N 024-10.00E.  2. CANCEL THIS M</description>
       <MultiGeometry>
@@ -189,6 +193,26 @@
       </MultiGeometry>
     </Placemark>
     <Placemark>
+      <name>HYDROPAC 3743/26</name>
+      <description>170939Z DEC 26  HYDROPAC 3743/26.  SOUTH PACIFIC.  1. HAZARDOUS OPERATIONS, SPACE DEBRIS     1043Z TO 1349Z DAILY 23 DEC THRU 22 JAN 27     IN AREAS BOUND BY:     A. 33-40.00S 112-40.00W, 34-28.00S 111-54.00W,        48-44.00S 150-12.00W, 47-49.00S 150-31.00W.     B. 15-00.00S 117-46.00W, 15-46.00S 116-50.00W,        19-33.00S 120-14.00W, 18-46.00S 121-10.00W.  2. CANCEL THIS MSG 221449Z JAN 27.</description>
+      <MultiGeometry>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>-112.666667,-33.666667,0 -111.9,-34.466667,0 -150.2,-48.733333,0 -150.516667,-47.816667,0 -112.666667,-33.666667,0</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>-117.766667,-15.0,0 -116.833333,-15.766667,0 -120.233333,-19.55,0 -121.166667,-18.766667,0 -117.766667,-15.0,0</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </MultiGeometry>
+    </Placemark>
+    <Placemark>
       <name>HYDROPAC 3720/26</name>
       <description>160347Z DEC 26  HYDROPAC 3720/26.  SOUTH PACIFIC.  1. HAZARDOUS OPERATIONS, SPACE DEBRIS     202345Z DEC TO 030615Z JAN 27     IN AREAS BOUND BY:     A. 39-30.00S 176-54.00W, 40-06.00S 170-42.00W,        41-18.00S 170-54.00W, 40-42.00S 177-12.00W.     B. 40-48.00S 163-00.00W, 41-00.00S 158-15.00W,        42-00.00S 158-18.00W, 41-48.00S 163-06.00W.  2. CANCEL THIS MSG 030715Z JAN 27.</description>
       <MultiGeometry>
@@ -207,6 +231,48 @@
           </outerBoundaryIs>
         </Polygon>
       </MultiGeometry>
+    </Placemark>
+    <Placemark>
+      <name>HYDROPAC 3739/26</name>
+      <description>152153Z DEC 26  HYDROPAC 3739/26.  SOUTH PACIFIC.  1. HAZARDOUS OPERATIONS, SPACE DEBRIS     222203Z TO 230241Z, 232149Z TO 240227Z,     242134Z TO 250212Z, 252120Z TO 260158Z,     262106Z TO 270144Z, 272051Z TO 280129Z     AND 282037Z TO 290115Z DEC     IN AREA BOUND BY     27-59.00S 122-44.00W, 27-09.00S 120-43.00W,     38-21.00S 115-04.00W, 49-09.00S 107-22.00W,     59-09.00S 095-34.00W, 59-58.00S 099-05.00W,     44-34.00S 114-13.00W.  2. CANCEL THIS MSG 290215Z DEC 26.</description>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>-122.733333,-27.983333,0 -120.716667,-27.15,0 -115.066667,-38.35,0 -107.366667,-49.15,0 -95.566667,-59.15,0 -99.083333,-59.966667,0 -114.216667,-44.566667,0 -122.733333,-27.983333,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name>HYDROPAC 3738/26</name>
+      <description>130100Z DEC 26  HYDROPAC 3738/26.  NORTH PACIFIC.  MIDWAY ISLANDS.  1. HAZARDOUS OPERATIONS, SPACE DEBRIS     2032Z TO 2358Z DAILY 21 THRU 23 DEC     AND 05 THRU 08 JAN 27 IN AREAS BOUND BY:     A. 09-09.00N 153-46.00E, 10-48.00N 156-18.00E,        14-04.00N 162-04.00E, 16-07.00N 165-35.00E,        20-38.00N 174-31.00E, 22-43.00N 179-15.00E,        23-08.00N 180-00.00E, 19-54.98N 180-00.00E,        19-21.00N 178-12.00E, 18-13.00N 174-58.00E,        17-02.00N 170-17.00E, 15-11.00N 165-56.00E,    </description>
+      <MultiGeometry>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>153.766667,9.15,0 156.3,10.8,0 162.066667,14.066667,0 165.583333,16.116667,0 174.516667,20.633333,0 179.25,22.716667,0 180.0,23.133333,0 180.0,19.916333,0 178.2,19.35,0 174.966667,18.216667,0 170.283333,17.033333,0 165.933333,15.183333,0 159.433333,11.916667,0 154.1,8.8,0 153.766667,9.15,0</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>-180.0,23.133333,0 -176.216667,24.85,0 -173.333333,25.883333,0 -171.033333,26.066667,0 -161.233333,28.516667,0 -150.266667,30.55,0 -150.25,29.383333,0 -153.816667,26.016667,0 -154.9,24.766667,0 -157.766667,25.4,0 -161.7,24.9,0 -168.533333,23.183333,0 -173.133333,22.133333,0 -179.116667,20.2,0 -180.0,19.916333,0 -180.0,23.133333,0</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </MultiGeometry>
+    </Placemark>
+    <Placemark>
+      <name>HYDROPAC 3737/26</name>
+      <description>130020Z DEC 26  HYDROPAC 3737/26.  SOUTH PACIFIC.  PITCAIRN ISLANDS.  1. HAZARDOUS OPERATIONS, SPACE DEBRIS     0627Z TO 0952Z DAILY 21 THRU 23 DEC     AND 05 THRU 08 JAN 27 IN AREA BOUND BY     19-51.00S 149-00.00W, 19-23.00S 148-49.00W,     24-58.00S 133-10.00W, 26-58.00S 124-36.00W,     27-51.00S 121-22.00W, 27-09.00S 117-18.00W,     27-09.00S 112-56.00W, 27-26.00S 109-18.00W,     27-01.00S 106-05.00W, 26-51.00S 101-35.00W,     26-32.00S 099-12.00W, 25-17.00S 091-56.00W,     23-54.00S 083-47.</description>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>-149.0,-19.85,0 -148.816667,-19.383333,0 -133.166667,-24.966667,0 -124.6,-26.966667,0 -121.366667,-27.85,0 -117.3,-27.15,0 -112.933333,-27.15,0 -109.3,-27.433333,0 -106.083333,-27.016667,0 -101.583333,-26.85,0 -99.2,-26.533333,0 -91.933333,-25.283333,0 -83.783333,-23.9,0 -82.816667,-27.3,0 -82.783333,-30.35,0 -85.283333,-31.083333,0 -87.583333,-30.75,0 -93.1,-30.966667,0 -102.1,-31.516667,0 -106.883333,-31.25,0 -113.016667,-30.6,0 -119.3,-29.316667,0 -125.1,-28.1,0 -133.983333,-25.9,0 -149.0,-19.85,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
     </Placemark>
     <Placemark>
       <name>HYDROPAC 3711/26</name>
@@ -248,17 +314,6 @@
         <outerBoundaryIs>
           <LinearRing>
             <coordinates>83.616667,-41.283333,0 100.316667,-47.35,0 120.133333,-50.466667,0 141.033333,-49.916667,0 140.033333,-52.633333,0 119.0,-53.116667,0 99.183333,-50.0,0 82.75,-44.0,0 83.616667,-41.283333,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
-    </Placemark>
-    <Placemark>
-      <name>HYDROPAC 3674/26</name>
-      <description>110409Z DEC 26  HYDROPAC 3674/26.  SOUTH PACIFIC.  1. HAZARDOUS OPERATIONS, SPACE DEBRIS     160422Z TO 160900Z, 170408Z TO 170846Z,     180354Z TO 180832Z, 190341Z TO 190819Z,     200327Z TO 200805Z, 210313Z TO 210751Z     AND 220259Z TO 220737Z DEC     IN AREA BOUND BY     27-59.00S 122-44.00W, 27-09.00S 120-43.00W,     38-21.00S 115-04.00W, 49-09.00S 107-22.00W,     59-09.00S 095-34.00W, 59-58.00S 099-05.00W,     44-34.00S 114-13.00W.  2. CANCEL THIS MSG 220837Z DEC 26.</description>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>-122.733333,-27.983333,0 -120.716667,-27.15,0 -115.066667,-38.35,0 -107.366667,-49.15,0 -95.566667,-59.15,0 -99.083333,-59.966667,0 -114.216667,-44.566667,0 -122.733333,-27.983333,0</coordinates>
           </LinearRing>
         </outerBoundaryIs>
       </Polygon>
@@ -432,6 +487,98 @@
         <outerBoundaryIs>
           <LinearRing>
             <coordinates>-97.15,25.933333,0 -97.083333,25.933333,0 -96.466667,25.95,0 -96.416667,25.983333,0 -96.366667,26.166667,0 -96.866667,26.333333,0 -97.466667,26.766667,0 -97.45,26.6,0 -97.216667,26.366667,0 -97.15,26.233333,0 -97.133333,26.1,0 -97.15,26.066667,0 -97.183333,26.05,0 -97.216667,26.016667,0 -97.2,25.966667,0 -97.15,25.933333,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name>USCG NOTMAR 60452</name>
+      <description>USCG NOTMAR 60452  A) USCG  E) Hazardous operations will be conducted for Space X, Starlink g15-19 Launch Operations. Hazardous operation areas are bounded by the following coordinates and times:  Hazard Area A:   32.08333333N, -119.13333333W  32.5N,  -119.3W  33.25N, -119.63333333W  34.2N, -120.1W  34.51666667N, -120.3W  34.66666667N, -120.63333333W  34.6N, -120.65W  34.45N, -120.61666667W  34.31666667N, -120.56666667W  32.08333333N, -119.15W (TO BEGINNING)    Hazard Time:              222016Z </description>
+      <MultiGeometry>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>-119.133333,32.083333,0 -119.3,32.5,0 -119.633333,33.25,0 -120.1,34.2,0 -120.3,34.516667,0 -120.633333,34.666667,0 -120.65,34.6,0 -120.616667,34.45,0 -120.566667,34.316667,0 -119.15,32.083333,0 -119.133333,32.083333,0</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>-118.25,30.766667,0 -118.783333,31.383333,0 -118.516667,30.433333,0 -118.2,29.583333,0 -117.9,29.866667,0 -117.65,29.8,0 -118.25,30.766667,0</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>-117.983333,29.033333,0 -118.033333,29.25,0 -118.133333,29.4,0 -118.2,29.583333,0 -117.9,29.866667,0 -117.65,29.8,0 -117.266667,29.6,0 -117.316667,28.833333,0 -117.316667,28.25,0 -117.35,28.266667,0 -117.816667,28.833333,0 -117.983333,29.033333,0</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </MultiGeometry>
+    </Placemark>
+    <Placemark>
+      <name>NAVAREA IV 2009/26</name>
+      <description>112311Z DEC 26  NAVAREA IV 2009/26.  NORTH ATLANTIC.  VIRGINIA.  1. HAZARDOUS OPERATIONS, ROCKET LAUNCHING     151230Z TO 151815Z DEC, ALTERNATE     1730Z TO 2315Z DAILY 16 THRU 17 DEC     IN AREAS WITHIN:     A. 11 MILES OF 37-45.92N 075-19.38W.     B. 106 MILES OF 35-06.89N 070-49.28W.     C. 256 MILES OF 28-31.61N 061-58.80W.     D. 446 MILES OF 09-12.35N 041-36.43W.  2. CANCEL NAVAREA IV 1194/26.  3. CANCEL THIS MSG 180015Z DEC 26.</description>
+      <MultiGeometry>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>-75.323,37.765333,0</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>-70.821333,35.114833,0</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>-61.98,28.526833,0</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>-41.607167,9.205833,0</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </MultiGeometry>
+    </Placemark>
+    <Placemark>
+      <name>NAVAREA XII 880/26</name>
+      <description>091745Z DEC 26  NAVAREA XII 880/26.  NORTH PACIFIC.  CALIFORNIA.  1. HAZARDOUS OPERATIONS, ROCKET LAUNCHING:     A. 160235Z TO 160658Z DEC, ALTERNATE        170221Z TO 170644Z, 180207Z TO 180630Z,        190154Z TO 190617Z, 200140Z TO 200603Z,        210126Z TO 210549Z AND        220112Z TO 220535Z DEC IN AREA BOUND BY        32-05.00N 119-08.00W, 32-30.00N 119-18.00W,        33-15.00N 119-38.00W, 34-12.00N 120-06.00W,        34-31.00N 120-18.00W, 34-40.00N 120-38.00W,        34-36.00N 120-39.00</description>
+      <MultiGeometry>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>-119.133333,32.083333,0 -119.3,32.5,0 -119.633333,33.25,0 -120.1,34.2,0 -120.3,34.516667,0 -120.633333,34.666667,0 -120.65,34.6,0 -120.616667,34.45,0 -120.566667,34.316667,0 -119.15,32.083333,0 -118.25,30.766667,0 -118.783333,31.383333,0 -118.516667,30.433333,0 -118.2,29.583333,0 -117.9,29.866667,0 -117.65,29.8,0 -119.133333,32.083333,0</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>-117.983333,29.033333,0 -118.033333,29.25,0 -118.133333,29.4,0 -118.2,29.583333,0 -117.9,29.866667,0 -117.65,29.8,0 -117.266667,29.6,0 -117.316667,28.833333,0 -117.316667,28.25,0 -117.35,28.266667,0 -117.816667,28.833333,0 -117.983333,29.033333,0</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </MultiGeometry>
+    </Placemark>
+    <Placemark>
+      <name>HYDROPAC 3674/26</name>
+      <description>110409Z DEC 26  HYDROPAC 3674/26.  SOUTH PACIFIC.  1. HAZARDOUS OPERATIONS, SPACE DEBRIS     160422Z TO 160900Z, 170408Z TO 170846Z,     180354Z TO 180832Z, 190341Z TO 190819Z,     200327Z TO 200805Z, 210313Z TO 210751Z     AND 220259Z TO 220737Z DEC     IN AREA BOUND BY     27-59.00S 122-44.00W, 27-09.00S 120-43.00W,     38-21.00S 115-04.00W, 49-09.00S 107-22.00W,     59-09.00S 095-34.00W, 59-58.00S 099-05.00W,     44-34.00S 114-13.00W.  2. CANCEL THIS MSG 220837Z DEC 26.</description>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>-122.733333,-27.983333,0 -120.716667,-27.15,0 -115.066667,-38.35,0 -107.366667,-49.15,0 -95.566667,-59.15,0 -99.083333,-59.966667,0 -114.216667,-44.566667,0 -122.733333,-27.983333,0</coordinates>
           </LinearRing>
         </outerBoundaryIs>
       </Polygon>
