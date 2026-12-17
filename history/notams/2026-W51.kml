@@ -126,30 +126,6 @@
       </Polygon>
     </Placemark>
     <Placemark>
-      <name>FDC 6/2667</name>
-      <description>FDC 6/2667 AIRSPACE SPACE OPERATIONS TFR. WALLOPS, VA, Thursday, December 17, 2026 Local. NOTAM Number : FDC 6/2667 Download shapefiles Issue Date : December 11, 2026 at 1702 UTC Location : WALLOPS, Virginia Beginning Date and Time : December 17, 2026 at 1720 UTC Ending Date and Time : December 17, 2026 at 2315 UTC Reason for NOTAM : Space Operations Area Type : Space Operations Replaced NOTAM(s) : N/A Pilots May Contact : WASHINGTON (ZDC) ARTCC, 703-771-3470 Jump To: Affected Areas Operating Re</description>
-      <styleUrl>#polyStyle</styleUrl>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>-75.45,37.95,0 -75.35,37.916667,0 -74.983333,37.966667,0 -75.05,37.9,0 -75.15,37.733333,0 -75.333333,37.633333,0 -75.516667,37.666667,0 -75.516667,37.85,0 -75.45,37.95,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
-    </Placemark>
-    <Placemark>
-      <name>FDC 6/2665</name>
-      <description>FDC 6/2665 AIRSPACE SPACE OPERATIONS TFR. WALLOPS, VA, Wednesday, December 16, 2026 Local. NOTAM Number : FDC 6/2665 Download shapefiles Issue Date : December 11, 2026 at 1701 UTC Location : WALLOPS, Virginia Beginning Date and Time : December 16, 2026 at 1720 UTC Ending Date and Time : December 16, 2026 at 2315 UTC Reason for NOTAM : Space Operations Area Type : Space Operations Replaced NOTAM(s) : N/A Pilots May Contact : WASHINGTON (ZDC) ARTCC, 703-771-3470 Jump To: Affected Areas Operating R</description>
-      <styleUrl>#polyStyle</styleUrl>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>-75.45,37.95,0 -75.35,37.916667,0 -74.983333,37.966667,0 -75.05,37.9,0 -75.15,37.733333,0 -75.333333,37.633333,0 -75.516667,37.666667,0 -75.516667,37.85,0 -75.45,37.95,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
-    </Placemark>
-    <Placemark>
       <name>A6507/26</name>
       <description>A6507/26 NOTAMN  Q)ZLHW/QRDCA/IV/BO/W/000/999/3759N10744E012  A)ZLHW B)2612181704 C)2612181725   E) A TEMPORARY DANGER AREA ESTABLISHED BOUNDED BY:  N380200E1072900-N380800E1075600-N375700E1080000-N375100E1073300,   BACK TO START.VERTICAL LIMITS:SFC-UNL.  AIRCRAFT ARE FORBIDDEN TO FLY INTO THE AREA.  F)SFC G)UNL    CREATED: 14 DEC 2026 06:54  SOURCE: ZBBBYNYX</description>
       <styleUrl>#polyStyle</styleUrl>
@@ -337,18 +313,6 @@
         <outerBoundaryIs>
           <LinearRing>
             <coordinates>-121.883333,-30.0,0 -122.733333,-27.983333,0 -120.716667,-27.15,0 -120.0,-28.716667,0 -120.0,-30.0,0 -121.883333,-30.0,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
-    </Placemark>
-    <Placemark>
-      <name>A2078/26</name>
-      <description>A2078/26 NOTAMN  Q) TTZP/QRDCA/IV/BO/W/000/999/1450N05112W999  A) TTZP  B) 2612161730 C) 2612170035  E) DANGER AREA ACTIVATED WITHIN TTZP DUE TO ROCKET LAB BLIZZARD  LAUNCH. THE PIARCO ACC STRONGLY CAUTIONS AIRCRAFT NOT TO OPERATE  WITHIN THE DANGER AREA BOUNDED BY THE FOLLOWING COORDINATES:  1030N04635W - 1235N04845W - 1327N04848W - 1619N04520W - 1618N04430W  - 1226N04054W - 1030N04635W  BACK UP DATES: 261217  F) SFC G) UNL    CREATED: 15 DEC 2026 12:08  SOURCE: TTPPYNYX</description>
-      <styleUrl>#polyStyle</styleUrl>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>-46.583333,10.5,0 -48.75,12.583333,0 -48.8,13.45,0 -45.333333,16.316667,0 -44.5,16.3,0 -40.9,12.433333,0 -46.583333,10.5,0</coordinates>
           </LinearRing>
         </outerBoundaryIs>
       </Polygon>
@@ -542,6 +506,30 @@
         <outerBoundaryIs>
           <LinearRing>
             <coordinates>-121.883333,-30.0,0 -120.0,-30.0,0 -120.0,-28.716667,0 -115.066667,-38.35,0 -107.366667,-49.15,0 -95.566667,-59.15,0 -99.083333,-59.966667,0 -114.216667,-44.566667,0 -121.883333,-30.0,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name>W4424/26</name>
+      <description>W4424/26 NOTAMN   Q)SCIZ/QXXXX/IV/NBO/W/000/999/1604S11721W240  A)SCIZ B)2612201100 C)2701181500  D)DLY BTN 1100-1500  E)ZONE ...D... ACT DUE TO SPACE LAUNCH PSLV-C63 FM SATISH DHAWAN  SPACE CENTRE. BOUNDED BY COORD:  1557S/11958W  1557S/11206W  1617S/11959W  1557S/11958W  INSTRUCTIONS: SANTIAGO OCEANICO CONTROL 10024KHZ  F)SFC G)UNL    CREATED: 16 DEC 2026 18:56  SOURCE: SCSCYNYX</description>
+      <styleUrl>#polyStyle</styleUrl>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>-119.966667,-15.95,0 -112.1,-15.95,0 -119.983333,-16.283333,0 -119.966667,-15.95,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name>FDC 6/2667</name>
+      <description>FDC 6/2667 AIRSPACE SPACE OPERATIONS TFR. WALLOPS, VA, Thursday, December 17, 2026 Local. NOTAM Number : FDC 6/2667 Download shapefiles Issue Date : December 11, 2026 at 1702 UTC Location : WALLOPS, Virginia Beginning Date and Time : December 17, 2026 at 1720 UTC Ending Date and Time : December 17, 2026 at 2315 UTC Reason for NOTAM : Space Operations Area Type : Space Operations Replaced NOTAM(s) : N/A Pilots May Contact : WASHINGTON (ZDC) ARTCC, 703-771-3470 Jump To: Affected Areas Operating Re</description>
+      <styleUrl>#polyStyle</styleUrl>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>-75.45,37.95,0 -75.35,37.916667,0 -74.983333,37.966667,0 -75.05,37.9,0 -75.15,37.733333,0 -75.333333,37.633333,0 -75.516667,37.666667,0 -75.516667,37.85,0 -75.45,37.95,0</coordinates>
           </LinearRing>
         </outerBoundaryIs>
       </Polygon>
