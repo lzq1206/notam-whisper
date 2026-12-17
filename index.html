@@ -2798,13 +2798,9 @@
           /ROCKET\s+DEBRIS\s+RETURN/.test(raw)) {
         return 'rocket-lab-debris-return';
       }
-      const explicitFamily = warningExplicitLaunchFamilyName(row, launch);
-      if (explicitFamily && ['QRDCA', 'QWMLW', 'QXXXX'].includes(qcode)) {
-        return `explicit-launch:${explicitFamily}`;
-      }
-
       // Match explicit provider + mission-token or provider-signed reentry notices
-      // (e.g. MMFR/NTTT/SCIZ SpaceX NROL-132 / TH-4 reentry polygons).
+      // BEFORE generic vehicle-family matching so notices like E4695/26
+      // ("ROCKET LAUNCH ... SPACEX STARSHIP FLT-16") get explicit-mission status.
       const providerPatterns = [
         ['SPACEX', /\bSPACE\s*X\b|\bFALCON\b|\bSTARSHIP\b/, /\bSPACE\s*X\b|\bFALCON\b|\bSTARSHIP\b/],
         ['BLUE_ORIGIN', /\bBLUE\s+ORIGIN\b|\bNEW\s+GLENN\b/, /\bBLUE\s+ORIGIN\b|\bNEW\s+GLENN\b/],
@@ -2858,6 +2854,18 @@
             return `provider-reentry:${matchedProvider[0]}`;
           }
         }
+      }
+
+      const siteText = String(launch.site || '').toUpperCase();
+      if (/\b(?:STARBASE|BOCA\s+CHICA)\b/.test(siteText) &&
+          /\b(?:BOCA\s+CHICA|STARBASE)\b/.test(raw) &&
+          /\b(?:SPACE\s+LAUNCH|ROCKET\s+LAUNCH|SPACE\s+OPERATIONS)\b/.test(raw)) {
+        return 'explicit-mission:SPACEX:BOCA-CHICA';
+      }
+
+      const explicitFamily = warningExplicitLaunchFamilyName(row, launch);
+      if (explicitFamily && ['QRDCA', 'QWMLW', 'QXXXX'].includes(qcode)) {
+        return `explicit-launch:${explicitFamily}`;
       }
       return '';
     }
@@ -3091,14 +3099,20 @@
             }
           }
 
-          // 2. NAVAREA XII (West Coast) / NAVAREA IV (East Coast) rocket launching / debris
-          if (nid.startsWith('NAVAREA XII') || nid.startsWith('NAVAREA IV')) {
+          // 2. NAVAREA XII (West Coast) / NAVAREA IV (East Coast) / Starship HYDROPAC orbital contingencies
+          const isStarshipLaunch = /\bSTARSHIP\b/.test(launchTextUpper);
+          if (nid.startsWith('NAVAREA XII') || nid.startsWith('NAVAREA IV') || (isStarshipLaunch && nid.startsWith('HYDROPAC'))) {
             const isNavXii = nid.startsWith('NAVAREA XII');
-            if ((isNavXii && launchLon > -105) || (!isNavXii && launchLon <= -105)) continue;
+            const isHydropac = nid.startsWith('HYDROPAC');
+            if (!isStarshipLaunch && ((isNavXii && launchLon > -105) || (!isNavXii && launchLon <= -105))) continue;
             if (!/\bROCKET\s+LAUNCH(?:ING)?\b|\bSPACE\s+DEBRIS\b/.test(raw)) continue;
+            if (isHydropac && !/\bSPACE\s+DEBRIS\b/.test(raw)) continue;
             if (launchTs < fromTs - 30 * 60 * 1000 || launchTs > toTs + 30 * 60 * 1000) continue;
 
             // Check explicit DDHHMMZ TO DDHHMMZ or HHMMZ TO HHMMZ DAILY DD THRU DD windows
+            // For Starship orbital contingency notices (HYDROPAC 3710/3711, NAVAREA XII 890),
+            // allow 0..+4h orbital lag from launch window start.
+            const maxLagMin = (isStarshipLaunch && /\bSPACE\s+DEBRIS\b/.test(raw)) ? 240 : 30;
             let timeWindowMatched = false;
             for (const m of raw.matchAll(/(\d{2})(\d{4})Z\s+TO\s+(\d{2})(\d{4})Z/g)) {
               const d1 = Number(m[1]), t1 = toMin(Number(m[2]));
@@ -3113,7 +3127,9 @@
                 const t1 = toMin(Number(m[1])), t2 = toMin(Number(m[2]));
                 const d1 = Number(m[3]), d2 = Number(m[4]);
                 const dayOk = d1 <= d2 ? (launchDay >= d1 && launchDay <= d2) : (launchDay >= d1 || launchDay <= d2);
-                const minOk = t1 <= t2 ? (launchMin >= t1 - 30 && launchMin <= t2 + 30) : (launchMin >= t1 - 30 || launchMin <= t2 + 30);
+                const startDelta = (t1 - launchMin + 1440) % 1440;
+                const minOk = (t1 <= t2 ? (launchMin >= t1 - 30 && launchMin <= t2 + 30) : (launchMin >= t1 - 30 || launchMin <= t2 + 30)) ||
+                  (maxLagMin > 30 && startDelta >= 0 && startDelta <= maxLagMin);
                 if (dayOk && minOk) {
                   timeWindowMatched = true;
                   break;
@@ -3125,6 +3141,40 @@
             const isRocketLaunch = /\bROCKET\s+LAUNCH(?:ING)?\b/.test(raw);
             if (!isRocketLaunch || launchDistanceKm(rowLat, rowLon, launchLat, launchLon) <= 800) {
               related.add(row);
+            }
+          }
+        }
+
+        // For Starship orbital flights, associate regional aviation aerospace-activity
+        // NOTAMs (e.g. RJJJ P6288/26) that share the exact daily HHMM-HHMM window
+        // and corridor with a matched Starship SPACE DEBRIS maritime warning.
+        if (/\bSTARSHIP\b/.test(launchTextUpper)) {
+          const matchedMaritimeWindows = [];
+          for (const mRow of related) {
+            if (!isMsiOrMaritime(mRow)) continue;
+            const mRaw = String(mRow.raw || '').toUpperCase();
+            if (!/\bSPACE\s+DEBRIS\b/.test(mRaw)) continue;
+            const mLat = Number.parseFloat(mRow.lat), mLon = Number.parseFloat(mRow.lon);
+            if (![mLat, mLon].every(Number.isFinite)) continue;
+            for (const wm of mRaw.matchAll(/(\d{4})Z\s+TO\s+(\d{4})Z\s+DAILY/g)) {
+              matchedMaritimeWindows.push({ start: Number(wm[1]), end: Number(wm[2]), lat: mLat, lon: mLon });
+            }
+          }
+          if (matchedMaritimeWindows.length) {
+            for (const row of (rows || [])) {
+              if (isMsiOrMaritime(row) || related.has(row)) continue;
+              const raw = String(row.raw || '').toUpperCase();
+              if (!/\bAEROSPACE\s+(?:FLIGHT|FLT)\s+(?:ACTIVITY|ACT)\b/.test(raw)) continue;
+              const fromTs = Date.parse(row.from_utc), toTs = Date.parse(row.to_utc);
+              if (![fromTs, toTs].every(Number.isFinite) || launchTs < fromTs - 4 * 3600 * 1000 || launchTs > toTs + 4 * 3600 * 1000) continue;
+              const rowLat = Number.parseFloat(row.lat), rowLon = Number.parseFloat(row.lon);
+              if (![rowLat, rowLon].every(Number.isFinite)) continue;
+              const ranges = warningScheduleTimeRanges(row);
+              const matchesMaritime = matchedMaritimeWindows.some(mw =>
+                ranges.some(r => r.start === mw.start && r.end === mw.end) &&
+                launchDistanceKm(rowLat, rowLon, mw.lat, mw.lon) <= 3000
+              );
+              if (matchesMaritime) related.add(row);
             }
           }
         }
@@ -3206,8 +3256,10 @@
       const byKey = new Map();
       const add = row => {
         if (!row) return;
-        const isUsMaritimeLaunchNotice = isMsiOrMaritime(row) &&
-          /^(?:USCG\b|NAVAREA\s+(?:IV|XII)\b)/i.test(String(row.notam_id || '').trim());
+        const isUsMaritimeLaunchNotice = isMsiOrMaritime(row) && (
+          /^(?:USCG\b|NAVAREA\s+(?:IV|XII)\b)/i.test(String(row.notam_id || '').trim()) ||
+          (/^HYDROPAC\b/i.test(String(row.notam_id || '').trim()) && /\bSPACE\s+DEBRIS\b/i.test(String(row.raw || '')))
+        );
         if (isMsiOrMaritime(row) && !isUsMaritimeLaunchNotice) return;
         const key = historicalNotamMapIdentity(row);
         const existing = byKey.get(key);
@@ -3365,10 +3417,38 @@
       return associated.filter(row => filteredDataRows.some(visible => warningRowsMatch(row, visible)));
     }
 
+    // Modeled orbital and contingency tracks sampled from exoplanet5/Starship-FLT16 (export/flt16-rtls.json).
+    const STARSHIP_FLT16_TRAJECTORY_TRACKS = Object.freeze([
+      Object.freeze({ key: "ascent", label: "Ascent", color: "#d95926", dashed: false, points: [[25.997,-97.158,0.0],[25.997,-97.158,0.7],[25.996,-97.156,2.3],[25.994,-97.148,6.2],[25.99,-97.133,11.7],[25.983,-97.108,17.4],[25.971,-97.06,25.1],[25.952,-96.989,34.5],[25.927,-96.894,45.3],[25.897,-96.781,56.3],[25.857,-96.635,68.8],[25.809,-96.459,79.2],[25.752,-96.253,86.1],[25.685,-96.013,90.8],[25.607,-95.736,94.4],[25.517,-95.422,97.6],[25.417,-95.077,100.7],[25.306,-94.699,103.8],[25.183,-94.288,106.8],[25.047,-93.842,109.8],[24.898,-93.359,112.8],[24.734,-92.84,115.7],[24.555,-92.283,118.5],[24.362,-91.694,121.4],[24.155,-91.074,124.2],[23.932,-90.421,127.1],[23.693,-89.734,129.9],[23.456,-89.064,132.5],[23.182,-88.308,135.2],[22.89,-87.516,137.8],[22.579,-86.695,140.3],[22.254,-85.854,142.7],[21.917,-84.998,145.1],[21.569,-84.134,147.5],[21.213,-83.268,150.0],[20.852,-82.406,152.7]] }),
+      Object.freeze({ key: "coast", label: "Suborbital coast", color: "#f2b35a", dashed: false, points: [[20.852,-82.406,152.7],[19.768,-79.913,160.5],[18.648,-77.462,168.2],[17.494,-75.052,175.7],[16.31,-72.681,183.1],[15.099,-70.345,190.2],[13.863,-68.044,197.2],[12.764,-66.056,203.1],[11.489,-63.811,209.6],[10.197,-61.593,215.9],[8.89,-59.398,221.9],[7.571,-57.224,227.7],[6.242,-55.069,233.1],[4.904,-52.929,238.3],[3.561,-50.802,243.2],[2.214,-48.684,247.8],[0.865,-46.574,252.1],[-0.484,-44.468,256.1],[-1.83,-42.364,259.7],[-3.172,-40.259,262.9],[-4.507,-38.15,265.9],[-5.669,-36.3,268.1],[-6.988,-34.177,270.4],[-8.294,-32.042,272.3],[-9.587,-29.894,273.8],[-10.863,-27.729,275.0],[-12.121,-25.545,275.7],[-13.359,-23.339,276.1]] }),
+      Object.freeze({ key: "descent", label: "Return to Starbase", color: "#4fc3f7", dashed: false, points: [[-30.632,76.142,280.5],[-30.634,80.059,280.3],[-30.504,83.968,279.6],[-30.243,87.862,278.4],[-29.854,91.73,276.6],[-29.339,95.564,274.4],[-28.702,99.355,271.7],[-27.947,103.098,268.4],[-27.078,106.785,264.7],[-26.101,110.414,260.6],[-25.022,113.981,256.0],[-23.846,117.484,251.1],[-22.579,120.924,245.7],[-21.229,124.302,240.0],[-19.8,127.619,233.9],[-18.299,130.878,227.5],[-16.733,134.083,220.8],[-15.107,137.239,213.9],[-13.428,140.35,206.7],[-11.701,143.421,199.4],[-9.933,146.459,191.9],[-8.13,149.469,184.3],[-6.296,152.457,176.5],[-4.438,155.431,168.7],[-2.562,158.395,160.9],[-0.673,161.359,153.1],[1.222,164.327,145.3],[3.118,167.307,137.6],[5.008,170.307,130.0],[6.887,173.333,122.6],[8.748,176.391,115.3],[10.584,179.489,108.2],[12.388,-177.366,101.3],[14.153,-174.169,94.8],[15.869,-170.915,88.8],[17.526,-167.606,83.7],[19.109,-164.248,80.4],[20.604,-160.854,79.4],[22.001,-157.43,80.5],[23.298,-153.972,82.7],[24.496,-150.471,84.8],[25.593,-146.921,85.8],[26.585,-143.32,85.3],[27.467,-139.671,83.3],[28.234,-135.984,80.0],[28.878,-132.28,76.1],[29.392,-128.597,73.1],[29.771,-124.981,72.1],[30.018,-121.454,72.4],[30.13,-118.018,71.7],[30.11,-114.689,69.0],[29.962,-111.514,65.6],[29.689,-108.564,63.1],[29.308,-105.884,61.7],[28.844,-103.486,59.4],[28.339,-101.384,55.7],[27.843,-99.613,51.8],[27.289,-98.243,47.7],[26.638,-97.367,42.9],[26.2,-96.844,36.2],[26.03,-97.093,24.8],[25.999,-97.155,12.3],[25.997,-97.158,4.5],[25.997,-97.158,0.0]] }),
+      Object.freeze({ key: "indian", label: "Indian Ocean contingency", color: "#ff5252", dashed: true, points: [[20.852,-82.406,152.7],[19.265,-78.795,164.0],[17.663,-75.391,174.6],[15.94,-71.946,185.1],[14.161,-68.576,195.3],[12.334,-65.273,204.9],[10.532,-62.141,213.7],[8.633,-58.946,222.3],[6.709,-55.795,230.2],[4.766,-52.678,237.6],[2.879,-49.694,244.0],[0.918,-46.62,250.1],[-1.043,-43.556,255.4],[-2.93,-40.598,259.8],[-4.872,-37.527,263.6],[-6.796,-34.44,266.7],[-8.695,-31.33,269.0],[-10.499,-28.298,270.4],[-12.331,-25.118,271.1],[-14.12,-21.891,271.0],[-15.858,-18.61,270.1],[-17.481,-15.384,268.5],[-19.099,-11.976,265.9],[-20.645,-8.495,262.6],[-22.061,-5.06,258.6],[-23.441,-1.421,253.8],[-24.725,2.302,248.1],[-25.904,6.112,241.7],[-26.935,9.871,234.9],[-27.884,13.847,227.1],[-28.704,17.903,218.7],[-29.366,21.889,209.9],[-29.911,26.081,200.2],[-30.307,30.329,190.0],[-30.549,34.62,179.3],[-30.632,38.792,168.5],[-30.561,43.13,156.9],[-30.329,47.47,145.0],[-29.936,51.797,132.7],[-29.405,55.952,120.6],[-28.703,60.217,108.0],[-27.849,64.433,95.2],[-26.89,68.447,82.8],[-25.787,72.517,70.4],[-24.702,76.395,60.2],[-23.918,79.844,54.0],[-23.272,82.5,48.9],[-22.375,84.286,40.2],[-21.615,84.891,29.4],[-21.399,84.929,17.0],[-21.375,84.933,6.1],[-21.374,84.933,0.0]] }),
+      Object.freeze({ key: "hawaii1", label: "Early Hawaii contingency", color: "#ffb84f", dashed: true, points: [[-30.521,21.57,280.5],[-30.2,26.328,280.1],[-29.689,31.041,278.9],[-28.991,35.697,276.9],[-28.115,40.283,274.2],[-27.07,44.787,270.7],[-25.863,49.202,266.5],[-24.55,53.394,261.8],[-23.059,57.623,256.2],[-21.439,61.758,250.1],[-19.703,65.801,243.4],[-17.861,69.758,236.1],[-15.924,73.636,228.4],[-13.904,77.444,220.2],[-11.812,81.19,211.6],[-9.658,84.885,202.7],[-7.452,88.541,193.6],[-5.205,92.168,184.2],[-2.928,95.778,174.7],[-0.63,99.384,165.1],[1.607,102.888,155.7],[3.914,106.521,146.1],[6.209,110.188,136.6],[8.48,113.9,127.2],[10.717,117.671,118.1],[12.907,121.512,109.1],[15.035,125.435,100.6],[17.089,129.451,92.5],[19.049,133.563,85.3],[20.89,137.762,80.2],[22.58,142.022,78.6],[24.102,146.325,80.3],[25.416,150.544,82.9],[26.607,154.955,84.6],[27.63,159.429,84.0],[28.476,163.956,81.0],[29.134,168.508,76.3],[29.588,173.018,72.2],[29.828,177.396,71.1],[29.868,-178.402,71.4],[29.731,-174.378,69.7],[29.434,-170.575,65.7],[28.994,-167.095,62.6],[28.445,-164.014,60.8],[27.825,-161.343,57.4],[27.196,-159.187,52.8],[26.569,-157.467,48.0],[26.015,-156.267,42.3],[25.633,-155.621,32.9],[25.508,-155.441,17.2],[25.499,-155.428,5.9],[25.499,-155.428,0.0]] }),
+      Object.freeze({ key: "chile", label: "Mid-mission Chile contingency", color: "#7ad97a", dashed: true, points: [[30.433,85.85,280.5],[30.626,90.623,280.2],[30.62,95.548,279.1],[30.416,100.32,277.3],[30.002,105.207,274.6],[29.409,109.904,271.2],[28.605,114.681,266.9],[27.647,119.242,262.0],[26.484,123.854,256.3],[25.196,128.239,250.1],[23.717,132.66,243.1],[22.144,136.855,235.8],[20.394,141.08,227.7],[18.581,145.093,219.3],[16.609,149.143,210.3],[14.605,152.999,201.3],[12.458,156.904,191.6],[10.308,160.641,182.1],[8.033,164.445,172.1],[5.78,168.105,162.3],[3.424,171.857,152.2],[1.113,175.49,142.4],[-1.28,179.24,132.4],[-3.604,-177.102,122.9],[-5.987,-173.3,113.4],[-8.277,-169.565,104.5],[-10.6,-165.657,95.7],[-12.804,-161.798,87.9],[-15.0,-157.755,81.6],[-17.035,-153.783,78.8],[-19.006,-149.661,80.0],[-20.792,-145.622,82.9],[-22.5,-141.396,85.4],[-24.026,-137.219,85.7],[-25.452,-132.831,83.4],[-26.684,-128.502,79.0],[-27.78,-124.009,74.1],[-28.658,-119.693,71.9],[-29.373,-115.352,72.5],[-29.895,-111.242,72.0],[-30.268,-107.131,68.7],[-30.479,-103.338,65.0],[-30.563,-99.739,63.3],[-30.541,-96.579,61.2],[-30.443,-93.693,57.1],[-30.305,-91.329,53.0],[-30.152,-89.388,48.5],[-30.02,-87.998,42.6],[-29.93,-87.165,33.4],[-29.902,-86.919,17.6],[-29.9,-86.9,5.9],[-29.9,-86.9,0.0]] }),
+      Object.freeze({ key: "hawaii2", label: "Late Hawaii contingency", color: "#c792ea", dashed: true, points: [[-25.335,20.35,278.9],[-26.597,24.714,278.9],[-27.705,29.171,278.3],[-28.649,33.718,276.8],[-29.419,38.348,274.6],[-30.007,43.047,271.7],[-30.406,47.8,268.0],[-30.61,52.591,263.6],[-30.617,57.4,258.5],[-30.426,62.207,252.8],[-30.038,66.994,246.5],[-29.456,71.742,239.5],[-28.685,76.434,232.1],[-27.733,81.057,224.1],[-26.608,85.601,215.6],[-25.32,90.057,206.8],[-23.879,94.42,197.7],[-22.298,98.69,188.2],[-20.587,102.868,178.6],[-18.758,106.957,168.8],[-16.824,110.964,158.9],[-14.796,114.895,149.0],[-12.687,118.76,139.2],[-10.507,122.568,129.5],[-8.269,126.33,120.0],[-5.984,130.058,110.7],[-3.592,133.876,101.5],[-1.248,137.571,93.1],[1.102,141.263,85.6],[3.433,144.951,80.2],[5.71,148.621,78.4],[7.909,152.27,80.1],[10.031,155.915,83.0],[12.08,159.581,84.8],[14.055,163.285,84.3],[15.946,167.036,81.3],[17.734,170.829,76.5],[19.383,174.631,72.2],[20.852,178.381,71.0],[22.132,-177.946,71.4],[23.235,-174.35,69.8],[24.157,-170.861,65.9],[24.871,-167.572,62.6],[25.373,-164.571,60.9],[25.685,-161.887,57.5],[25.825,-159.585,52.8],[25.816,-157.747,48.0],[25.701,-156.414,42.3],[25.56,-155.661,32.9],[25.503,-155.444,17.1],[25.499,-155.428,5.9],[25.499,-155.428,0.0]] }),
+    ]);
+
+    function isStarshipFlight16Launch(launch) {
+      const text = [launch?.mission, launch?.name, launch?.vehicle].filter(Boolean).join(' ').toUpperCase();
+      return /\bSTARSHIP\b/.test(text) && /\b(?:FLIGHT|FLT)[-\s]*16\b/.test(text);
+    }
     function selectedLaunchWarningSegments() {
       const launch = selectedLaunchDirection;
       if (!launch || !launchToggle.checked || !launchPassesGlowOnlyFilter(launch)) return [];
-      const warnings = selectedLaunchWarningRows(launch)
+      const relatedRows = selectedLaunchWarningRows(launch);
+      if (isStarshipFlight16Launch(launch) && relatedRows.length > 0) {
+        return STARSHIP_FLT16_TRAJECTORY_TRACKS.map(track => ({
+          row: { notam_id: track.label },
+          distanceKm: 0,
+          from: launch,
+          to: launch,
+          points: track.points,
+          color: track.color,
+          dashed: track.dashed,
+          isOrbitalTrack: true,
+        }));
+      }
+      const warnings = relatedRows
         .filter(row => {
           if (launchWarningIsNearPad(row, launch)) return false;
           if (!isMsiOrMaritime(row)) return true;
@@ -3397,7 +3477,10 @@
     function renderLaunchDirection2D() {
       launchDirectionLayer2D.clearLayers();
       if (is3D) return;
-      selectedLaunchWarningSegments().forEach(({ points }) => {
+      selectedLaunchWarningSegments().forEach(({ points, color, dashed, isOrbitalTrack }) => {
+        const lineColor = color || '#67e8f9';
+        const dashArray = isOrbitalTrack ? (dashed ? '8 6' : null) : '9 6';
+        const weight = isOrbitalTrack ? (dashed ? 2.5 : 3) : 3;
         // Split at the date line so no false line crosses the whole map, then
         // replicate into adjacent world copies so both sides of ±180° stay visible.
         const segments = splitDatelineCoordinates(points, false, true);
@@ -3406,8 +3489,8 @@
             if (rawSegment.length < 2) return;
             const segment = lonOffset === 0 ? rawSegment : shiftLonPath(rawSegment, lonOffset);
             L.polyline(segment, {
-              pane: 'launchDirectionPane', color: '#67e8f9', weight: 3,
-              opacity: 0.95, dashArray: '9 6', interactive: false
+              pane: 'launchDirectionPane', color: lineColor, weight,
+              opacity: isOrbitalTrack && dashed ? 0.85 : 0.95, dashArray, interactive: false
             }).addTo(launchDirectionLayer2D);
             if (index !== segments.length - 1) return;
             const tip = map.latLngToLayerPoint(segment[segment.length - 1]);
@@ -3421,8 +3504,8 @@
             L.polygon([
               map.layerPointToLatLng(tip), map.layerPointToLatLng(left), map.layerPointToLatLng(right)
             ], {
-              pane: 'launchDirectionPane', color: '#67e8f9', weight: 1,
-              fillColor: '#67e8f9', fillOpacity: 0.95, interactive: false
+              pane: 'launchDirectionPane', color: lineColor, weight: 1,
+              fillColor: lineColor, fillOpacity: 0.95, interactive: false
             }).addTo(launchDirectionLayer2D);
           });
         });
@@ -3434,13 +3517,21 @@
       cesiumLaunchDirectionEntities.forEach(entity => cesiumViewer.entities.remove(entity));
       cesiumLaunchDirectionEntities = [];
       if (!is3D) return;
-      selectedLaunchWarningSegments().forEach(({ points }) => {
-        const degreesHeights = points.flatMap(([lat, lon]) => [lon, lat, 1500]);
+      selectedLaunchWarningSegments().forEach(({ points, color, dashed, isOrbitalTrack }) => {
+        const degreesHeights = points.flatMap(point => [
+          point[1],
+          point[0],
+          Number.isFinite(point[2]) ? Math.max(1500, point[2] * 1000) : 1500
+        ]);
+        const lineColor = color ? (Cesium.Color.fromCssColorString(color) || Cesium.Color.CYAN) : Cesium.Color.CYAN;
+        const material = (isOrbitalTrack && dashed)
+          ? new Cesium.PolylineDashMaterialProperty({ color: lineColor.withAlpha(0.9), dashLength: 16 })
+          : new Cesium.PolylineArrowMaterialProperty(lineColor);
         cesiumLaunchDirectionEntities.push(cesiumViewer.entities.add({
           polyline: {
             positions: Cesium.Cartesian3.fromDegreesArrayHeights(degreesHeights),
-            width: 4,
-            material: new Cesium.PolylineArrowMaterialProperty(Cesium.Color.CYAN)
+            width: isOrbitalTrack && dashed ? 3 : 4,
+            material
           }
         }));
       });
@@ -5618,9 +5709,16 @@
         && Number.isFinite(lon) && Math.abs(lon - LONG_MARCH_6A_ORBIT_DETAILS_TARGET.lon) <= 0.01;
     }
 
+    const STARSHIP_FLT16_ORBIT_DETAILS_URL = 'https://exoplanet5.github.io/Starship-FLT16/';
+
     function buildLaunchOrbitDetailsLink(launch) {
-      if (!isLongMarch6AOrbitDetailsTarget(launch)) return '';
-      return `<div style="margin-top:6px;font-size:11px;"><a href="${LONG_MARCH_6A_ORBIT_DETAILS_URL}" target="_blank" rel="noopener noreferrer">火箭具体轨道详情与各地轨迹预测请参考 Mickey 网站</a></div>`;
+      if (isLongMarch6AOrbitDetailsTarget(launch)) {
+        return `<div style="margin-top:6px;font-size:11px;"><a href="${LONG_MARCH_6A_ORBIT_DETAILS_URL}" target="_blank" rel="noopener noreferrer">火箭具体轨道详情与各地轨迹预测请参考 Mickey 网站</a></div>`;
+      }
+      if (isStarshipFlight16Launch(launch)) {
+        return `<div style="margin-top:6px;font-size:11px;"><a href="${STARSHIP_FLT16_ORBIT_DETAILS_URL}" target="_blank" rel="noopener noreferrer">Starship Flight 16 详细轨道模拟与可见性预测请参考 Mickey 网站</a></div>`;
+      }
+      return '';
     }
 
     async function loadLaunchData(options = {}) {
