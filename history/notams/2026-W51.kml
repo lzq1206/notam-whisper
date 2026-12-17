@@ -366,27 +366,6 @@
       </Polygon>
     </Placemark>
     <Placemark>
-      <name>A2079/26</name>
-      <description>A2079/26 NOTAMN  Q) TTZP/QRDCA/IV/BO/W/000/999/1450N05112W999  A) TTZP  B) 2612202100 C) 2612210035  E) DANGER AREA ACTIVATED WITHIN TTZP DUE TO THE SPACE X STARSHIP  FLIGHT 16 LAUNCH. THE PIARCO ACC STRONGLY CAUTIONS AIRCRAFT NOT TO  OPERATE WITHIN THE FOLLOWING AREAS:  AREA 1 CONTINENTAL: 1449N06453W - 1223N05940W - 1105N05706W -  1018N05701W - 1121N06105W - 1135N06136W - 1231N06326W - 1449N06453W  AREA 2 OCEANIC: 1153N05711W - 1046N05503W - 0912N05529W -  0936N05700W - 1008N05700W - 1153N0571</description>
-      <styleUrl>#polyStyle</styleUrl>
-      <MultiGeometry>
-        <Polygon>
-          <outerBoundaryIs>
-            <LinearRing>
-              <coordinates>-64.883333,14.816667,0 -59.666667,12.383333,0 -57.1,11.083333,0 -57.016667,10.3,0 -61.083333,11.35,0 -61.6,11.583333,0 -63.433333,12.516667,0 -64.883333,14.816667,0</coordinates>
-            </LinearRing>
-          </outerBoundaryIs>
-        </Polygon>
-        <Polygon>
-          <outerBoundaryIs>
-            <LinearRing>
-              <coordinates>-57.183333,11.883333,0 -55.05,10.766667,0 -55.483333,9.2,0 -57.0,9.6,0 -57.0,10.133333,0 -57.183333,11.883333,0</coordinates>
-            </LinearRing>
-          </outerBoundaryIs>
-        </Polygon>
-      </MultiGeometry>
-    </Placemark>
-    <Placemark>
       <name>A4637/26</name>
       <description>A4637/26 NOTAMR A4607/26  Q)MUFH/QRDXX/IV/BO/W/000/999/2107N07944W999  A)MUFH B)2612202100 C)2701072255  D)20 21 22 04 05 06 07 2100/2255  E)DANGER ZONE NOTICE DUE TO SPACE LAUNCH FROM BOCA CHICA IN THE      AREAS      AHA-B2 MUFH      2218N08600W 2204N08532W 2151N08517W 2148N08503W 2146N08453W      2145N08449W 2132N08357W 2125N08328W 2117N08310W 2116N08308W      2116N08301W 2114N08254W 2108N08224W 2042N08100W 2000N07916W      2000N07954W 2029N08212W 2053N08407W 2125N08542W 2200N08600W      MUFH</description>
       <styleUrl>#polyStyle</styleUrl>
@@ -415,18 +394,6 @@
       </MultiGeometry>
     </Placemark>
     <Placemark>
-      <name>B5591/26</name>
-      <description>B5591/26 NOTAMN  Q) MMFR/QRDCA/IV/BO/W/000/999/  A) MMFR  B) 2612160235  C) 2612220555  D) 16 0235-0718, 17 0221-0704, 18 0207-0650, 19 0154-0637,      20 0140-0623, 21 0126-0609, 22 0112-0555  E) DANGEROUS AREA FOR REENTRY OF ROCKET SPACEX R-8 STAGE 1     LATERAL LIMIT AREA FORMED BY THE UNION OF THE FLW POINTS:     3138N 11903W - 3144N 11850W - 2948N 11739W - 2936N 11716W -     2850N 11719W - 2815N 11719W - 2814N 11720W - 2850N 11749W -     2902N 11759W - 2915N 11802W - 2924N 11808W - 2935N 11</description>
-      <styleUrl>#polyStyle</styleUrl>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>-119.05,31.633333,0 -118.833333,31.733333,0 -117.65,29.8,0 -117.266667,29.6,0 -117.316667,28.833333,0 -117.316667,28.25,0 -117.333333,28.233333,0 -117.816667,28.833333,0 -117.983333,29.033333,0 -118.033333,29.25,0 -118.133333,29.4,0 -118.2,29.583333,0 -119.05,31.633333,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
-    </Placemark>
-    <Placemark>
       <name>B5691/26</name>
       <description>B5691/26 NOTAMN  Q) MMFR/QRDCA/IV/BO/W/000/999/  A) MMFR  B) 2612191635  C) 2612260016  D) 19 1635-2118, 20 2045-0128, 21 2030-0113, 22 2016-0059,      23 2002-0045, 24 1947-0030, 25 1933-0016  E) DANGEROUS AREA FOR REENTRY OF ROCKET SPACEX 15-21 STAGE 1      LATERAL LIMIT AREA FORMED BY THE UNION OF THE FLW POINTS:     3138N 11903W - 3144N 11850W - 2948N 11739W - 2936N 11716W -     2850N 11719W - 2815N 11719W - 2814N 11720W - 2850N 11749W -     2902N 11759W - 2915N 11802W - 2924N 11808W - 2935N</description>
       <styleUrl>#polyStyle</styleUrl>
@@ -434,18 +401,6 @@
         <outerBoundaryIs>
           <LinearRing>
             <coordinates>-119.05,31.633333,0 -118.833333,31.733333,0 -117.65,29.8,0 -117.266667,29.6,0 -117.316667,28.833333,0 -117.316667,28.25,0 -117.333333,28.233333,0 -117.816667,28.833333,0 -117.983333,29.033333,0 -118.033333,29.25,0 -118.133333,29.4,0 -118.2,29.583333,0 -119.05,31.633333,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
-    </Placemark>
-    <Placemark>
-      <name>G0413/26</name>
-      <description>G0413/26 NOTAMN  Q) SOOO/QWMLW/IV/BO /W /000/999/0848N04113W295  A) SOOO B) 2612141730 C) 2612180034  D) 14-17 1730-0034  E) RISK OF ELEMENTS FALLOUT DURING LAUNCH OF ROCKET LAB :  CONTROL RESTRICTIONS AND REROUTING SET UP.  LATERAL LIMITS :  104900N 0454000W  120800N 0414600W  064400N 0364800W  063500N 0370500W  062500N 0372000W  054100N 0384000W  050000N 0400000W  F) SFC G) UNL    CREATED: 07 DEC 2026 14:02  SOURCE: EUECYIYN</description>
-      <styleUrl>#polyStyle</styleUrl>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>-45.666667,10.816667,0 -41.766667,12.133333,0 -36.8,6.733333,0 -37.083333,6.583333,0 -37.333333,6.416667,0 -38.666667,5.683333,0 -40.0,5.0,0 -45.666667,10.816667,0</coordinates>
           </LinearRing>
         </outerBoundaryIs>
       </Polygon>
@@ -482,18 +437,6 @@
         <outerBoundaryIs>
           <LinearRing>
             <coordinates>-49.333333,8.133333,0 -49.3,8.1,0 -49.95,7.55,0 -49.983333,7.583333,0 -49.333333,8.133333,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
-    </Placemark>
-    <Placemark>
-      <name>N0104/26</name>
-      <description>N0104/26 NOTAMN  Q) SBAO/QRDCA/IV/BO/W/000/999/0450N03744W138  A) SBAO  B) 2612141730 C) 2612180034  D) DAILY 1730-0034  E) TEMPORARY DANGEROUS AREA (REENTRY OF THE BLIZZARD MISSION ROCKET) WI COORD 050000N0400000W - 054100N0384000W - 062500N0372000W - 063500N0370500W - 064400N0364800W - 051500N0352800W - 025600N0380100W - 050000N0400000W ACT  F) SFC G) UNL    CREATED: 09 DEC 2026 16:38  SOURCE: SBRJYNYX</description>
-      <styleUrl>#polyStyle</styleUrl>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>-40.0,5.0,0 -38.666667,5.683333,0 -37.333333,6.416667,0 -37.083333,6.583333,0 -36.8,6.733333,0 -35.466667,5.25,0 -38.016667,2.933333,0 -40.0,5.0,0</coordinates>
           </LinearRing>
         </outerBoundaryIs>
       </Polygon>
@@ -554,6 +497,63 @@
         <outerBoundaryIs>
           <LinearRing>
             <coordinates>-119.966667,-15.95,0 -112.1,-15.95,0 -119.983333,-16.283333,0 -119.966667,-15.95,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name>A2079/26</name>
+      <description>A2079/26 NOTAMN  Q) TTZP/QRDCA/IV/BO/W/000/999/1450N05112W999  A) TTZP  B) 2612202100 C) 2612210035  E) DANGER AREA ACTIVATED WITHIN TTZP DUE TO THE SPACE X STARSHIP  FLIGHT 16 LAUNCH. THE PIARCO ACC STRONGLY CAUTIONS AIRCRAFT NOT TO  OPERATE WITHIN THE FOLLOWING AREAS:  AREA 1 CONTINENTAL: 1449N06453W - 1223N05940W - 1105N05706W -  1018N05701W - 1121N06105W - 1135N06136W - 1231N06326W - 1449N06453W  AREA 2 OCEANIC: 1153N05711W - 1046N05503W - 0912N05529W -  0936N05700W - 1008N05700W - 1153N0571</description>
+      <styleUrl>#polyStyle</styleUrl>
+      <MultiGeometry>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>-64.883333,14.816667,0 -59.666667,12.383333,0 -57.1,11.083333,0 -57.016667,10.3,0 -61.083333,11.35,0 -61.6,11.583333,0 -63.433333,12.516667,0 -64.883333,14.816667,0</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>-57.183333,11.883333,0 -55.05,10.766667,0 -55.483333,9.2,0 -57.0,9.6,0 -57.0,10.133333,0 -57.183333,11.883333,0</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </MultiGeometry>
+    </Placemark>
+    <Placemark>
+      <name>B5591/26</name>
+      <description>B5591/26 NOTAMN  Q) MMFR/QRDCA/IV/BO/W/000/999/  A) MMFR  B) 2612160235  C) 2612220555  D) 16 0235-0718, 17 0221-0704, 18 0207-0650, 19 0154-0637,      20 0140-0623, 21 0126-0609, 22 0112-0555  E) DANGEROUS AREA FOR REENTRY OF ROCKET SPACEX R-8 STAGE 1     LATERAL LIMIT AREA FORMED BY THE UNION OF THE FLW POINTS:     3138N 11903W - 3144N 11850W - 2948N 11739W - 2936N 11716W -     2850N 11719W - 2815N 11719W - 2814N 11720W - 2850N 11749W -     2902N 11759W - 2915N 11802W - 2924N 11808W - 2935N 11</description>
+      <styleUrl>#polyStyle</styleUrl>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>-119.05,31.633333,0 -118.833333,31.733333,0 -117.65,29.8,0 -117.266667,29.6,0 -117.316667,28.833333,0 -117.316667,28.25,0 -117.333333,28.233333,0 -117.816667,28.833333,0 -117.983333,29.033333,0 -118.033333,29.25,0 -118.133333,29.4,0 -118.2,29.583333,0 -119.05,31.633333,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name>G0413/26</name>
+      <description>G0413/26 NOTAMN  Q) SOOO/QWMLW/IV/BO /W /000/999/0848N04113W295  A) SOOO B) 2612141730 C) 2612180034  D) 14-17 1730-0034  E) RISK OF ELEMENTS FALLOUT DURING LAUNCH OF ROCKET LAB :  CONTROL RESTRICTIONS AND REROUTING SET UP.  LATERAL LIMITS :  104900N 0454000W  120800N 0414600W  064400N 0364800W  063500N 0370500W  062500N 0372000W  054100N 0384000W  050000N 0400000W  F) SFC G) UNL    CREATED: 07 DEC 2026 14:02  SOURCE: EUECYIYN</description>
+      <styleUrl>#polyStyle</styleUrl>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>-45.666667,10.816667,0 -41.766667,12.133333,0 -36.8,6.733333,0 -37.083333,6.583333,0 -37.333333,6.416667,0 -38.666667,5.683333,0 -40.0,5.0,0 -45.666667,10.816667,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name>N0104/26</name>
+      <description>N0104/26 NOTAMN  Q) SBAO/QRDCA/IV/BO/W/000/999/0450N03744W138  A) SBAO  B) 2612141730 C) 2612180034  D) DAILY 1730-0034  E) TEMPORARY DANGEROUS AREA (REENTRY OF THE BLIZZARD MISSION ROCKET) WI COORD 050000N0400000W - 054100N0384000W - 062500N0372000W - 063500N0370500W - 064400N0364800W - 051500N0352800W - 025600N0380100W - 050000N0400000W ACT  F) SFC G) UNL    CREATED: 09 DEC 2026 16:38  SOURCE: SBRJYNYX</description>
+      <styleUrl>#polyStyle</styleUrl>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>-40.0,5.0,0 -38.666667,5.683333,0 -37.333333,6.416667,0 -37.083333,6.583333,0 -36.8,6.733333,0 -35.466667,5.25,0 -38.016667,2.933333,0 -40.0,5.0,0</coordinates>
           </LinearRing>
         </outerBoundaryIs>
       </Polygon>
