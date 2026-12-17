@@ -297,39 +297,6 @@
       </Polygon>
     </Placemark>
     <Placemark>
-      <name>USCG NOTMAR 59425</name>
-      <description>USCG NOTMAR 59425  A) USCG  E) Space Operations/Safety Zone/Government Supported (Safety)    From: 2026-12-14 To: 2026-12-21    Wallops Flight Facility, Wallops Island, Virginia, has advised that the areas in the Atlantic Ocean including the existing Danger Zone off Wallops Island and Chincoteague Inlet will be hazardous to navigation because of a rocket launch on 16 DEC with backup launch date of 17 DEC. Contact Wallops Plot via Marine Band VHF-FM channels 12 and 22 or at (757) 824-1685. MSI #5</description>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>-75.43,37.87,0 -75.48,37.86,0 -75.51,37.85,0 -75.51,37.82,0 -75.47,37.79,0 -75.25,37.67,0 -75.17,37.66,0 -75.2,37.8,0 -75.28,37.86,0 -75.43,37.87,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
-    </Placemark>
-    <Placemark>
-      <name>USCG NOTMAR 59426</name>
-      <description>USCG NOTMAR 59426  A) USCG  E) Space Operations/Safety Zone/Commercial (Safety)    From: 2026-12-14 To: 2026-12-21    Location:  36-40-48.000N/071-45-36.000W  34-36-00.000N/069-13-12.000W  33-31-48.000N/070-05-60.000W  35-35-24.000N/072-39-36.000W  36-40-48.000N/071-45-36.000W  Wallops Flight Facility, Wallops Island, Virginia, has advised that the areas in the Atlantic Ocean including the existing Danger Zone off Wallops Island and Chincoteague Inlet will be hazardous to navigation because of a</description>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>-71.76,36.68,0 -69.22,34.6,0 -70.1,33.53,0 -72.66,35.59,0 -71.76,36.68,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
-    </Placemark>
-    <Placemark>
-      <name>USCG NOTMAR 59427</name>
-      <description>USCG NOTMAR 59427  A) USCG  E) Space Operations/Safety Zone/Commercial (Safety)    From: 2026-12-15 To: 2026-12-21    Location:  31-35-24.000N/064-25-12.000W  26-55-12.000N/058-41-24.000W  25-16-48.000N/059-53-60.000W  29-54-36.000N/065-49-12.000W  31-35-24.000N/064-25-12.000W    Wallops Flight Facility, Wallops Island, Virginia, has advised that the areas in the Atlantic Ocean including the existing Danger Zone off Wallops Island and Chincoteague Inlet will be hazardous to navigation because of</description>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>-64.42,31.59,0 -58.69,26.92,0 -59.9,25.28,0 -65.82,29.91,0 -64.42,31.59,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
-    </Placemark>
-    <Placemark>
       <name>USCG NOTMAR 59435</name>
       <description>USCG NOTMAR 59435  A) USCG  E) Space Operations/Safety Zone/Commercial (Safety)    From: 2026-12-14 To: 2026-12-21    Location:  15-27-36.000N/044-58-12.000W  05-15-00.000N/035-27-36.000W  02-56-24.000N/038-01-12.000W  13-01-12.000N/047-52-48.000W  15-27-36.000N/044-58-12.000W  Wallops Flight Facility, Wallops Island, Virginia, has advised that the areas in the Atlantic Ocean including the existing Danger Zone off Wallops Island and Chincoteague Inlet will be hazardous to navigation because of a</description>
       <Polygon>
@@ -465,6 +432,39 @@
         <outerBoundaryIs>
           <LinearRing>
             <coordinates>-97.15,25.933333,0 -97.083333,25.933333,0 -96.466667,25.95,0 -96.416667,25.983333,0 -96.366667,26.166667,0 -96.866667,26.333333,0 -97.466667,26.766667,0 -97.45,26.6,0 -97.216667,26.366667,0 -97.15,26.233333,0 -97.133333,26.1,0 -97.15,26.066667,0 -97.183333,26.05,0 -97.216667,26.016667,0 -97.2,25.966667,0 -97.15,25.933333,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name>USCG NOTMAR 59425</name>
+      <description>USCG NOTMAR 59425  A) USCG  E) Space Operations/Safety Zone/Government Supported (Safety)    From: 2026-12-14 To: 2026-12-21    Wallops Flight Facility, Wallops Island, Virginia, has advised that the areas in the Atlantic Ocean including the existing Danger Zone off Wallops Island and Chincoteague Inlet will be hazardous to navigation because of a rocket launch on 16 DEC with backup launch date of 17 DEC. Contact Wallops Plot via Marine Band VHF-FM channels 12 and 22 or at (757) 824-1685. MSI #5</description>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>-75.43,37.87,0 -75.48,37.86,0 -75.51,37.85,0 -75.51,37.82,0 -75.47,37.79,0 -75.25,37.67,0 -75.17,37.66,0 -75.2,37.8,0 -75.28,37.86,0 -75.43,37.87,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name>USCG NOTMAR 59426</name>
+      <description>USCG NOTMAR 59426  A) USCG  E) Space Operations/Safety Zone/Commercial (Safety)    From: 2026-12-14 To: 2026-12-21    Location:  36-40-48.000N/071-45-36.000W  34-36-00.000N/069-13-12.000W  33-31-48.000N/070-05-60.000W  35-35-24.000N/072-39-36.000W  36-40-48.000N/071-45-36.000W  Wallops Flight Facility, Wallops Island, Virginia, has advised that the areas in the Atlantic Ocean including the existing Danger Zone off Wallops Island and Chincoteague Inlet will be hazardous to navigation because of a</description>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>-71.76,36.68,0 -69.22,34.6,0 -70.1,33.53,0 -72.66,35.59,0 -71.76,36.68,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name>USCG NOTMAR 59427</name>
+      <description>USCG NOTMAR 59427  A) USCG  E) Space Operations/Safety Zone/Commercial (Safety)    From: 2026-12-15 To: 2026-12-21    Location:  31-35-24.000N/064-25-12.000W  26-55-12.000N/058-41-24.000W  25-16-48.000N/059-53-60.000W  29-54-36.000N/065-49-12.000W  31-35-24.000N/064-25-12.000W    Wallops Flight Facility, Wallops Island, Virginia, has advised that the areas in the Atlantic Ocean including the existing Danger Zone off Wallops Island and Chincoteague Inlet will be hazardous to navigation because of</description>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>-64.42,31.59,0 -58.69,26.92,0 -59.9,25.28,0 -65.82,29.91,0 -64.42,31.59,0</coordinates>
           </LinearRing>
         </outerBoundaryIs>
       </Polygon>
