@@ -3,6 +3,26 @@
   <Document>
     <name>Maritime Warnings</name>
     <Placemark>
+      <name>NAVAREA IV 2028/26</name>
+      <description>180350Z DEC 26  NAVAREA IV 2028/26.  NORTH ATLANTIC.  1. HAZARDOUS OPERATIONS, ROCKET LAUNCHING     0844Z TO 1014Z DAILY 23 DEC THRU 22 JAN 27     IN AREAS BOUND BY:     A. 08-08.00N 049-20.00W, 08-06.00N 049-18.00W,        07-33.00N 049-57.00W, 07-35.00N 049-59.00W.     B. 18-13.00N 039-42.00W, 18-02.00N 039-30.00W,        15-46.00N 041-55.00W, 15-58.00N 042-07.00W.  2. CANCEL THIS MSG 221114Z JAN 27.</description>
+      <MultiGeometry>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>-49.333333,8.133333,0 -49.3,8.1,0 -49.95,7.55,0 -49.983333,7.583333,0 -49.333333,8.133333,0</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>-39.7,18.216667,0 -39.5,18.033333,0 -41.916667,15.766667,0 -42.116667,15.966667,0 -39.7,18.216667,0</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </MultiGeometry>
+    </Placemark>
+    <Placemark>
       <name>NAVAREA IV 2026/26</name>
       <description>130117Z DEC 26  NAVAREA IV 2026/26.  GULF OF AMERICA.  TEXAS.  1. HAZARDOUS OPERATIONS, SPACE DEBRIS     211923Z TO 212229Z DEC, ALTERNATE     1923Z TO 2229Z DAILY 22 AND 23 DEC     AND 05 THRU 08 JAN 27 IN AREA BOUND BY     25-56.00N 097-09.00W, 25-56.00N 097-05.00W,     25-57.00N 096-28.00W, 25-59.00N 096-25.00W,     26-10.00N 096-22.00W, 26-20.00N 096-52.00W,     26-46.00N 097-28.00W, 26-36.00N 097-27.00W,     26-22.00N 097-13.00W, 26-14.00N 097-09.00W,     26-06.00N 097-08.00W, 26-04.00N 097</description>
       <Polygon>
@@ -204,8 +224,57 @@
       </MultiGeometry>
     </Placemark>
     <Placemark>
-      <name>HYDROPAC 3743/26</name>
-      <description>170939Z DEC 26  HYDROPAC 3743/26.  SOUTH PACIFIC.  1. HAZARDOUS OPERATIONS, SPACE DEBRIS     1043Z TO 1349Z DAILY 23 DEC THRU 22 JAN 27     IN AREAS BOUND BY:     A. 33-40.00S 112-40.00W, 34-28.00S 111-54.00W,        48-44.00S 150-12.00W, 47-49.00S 150-31.00W.     B. 15-00.00S 117-46.00W, 15-46.00S 116-50.00W,        19-33.00S 120-14.00W, 18-46.00S 121-10.00W.  2. CANCEL THIS MSG 221449Z JAN 27.</description>
+      <name>HYDROPAC 3768/26</name>
+      <description>181854Z DEC 26  HYDROPAC 3768/26.  SOUTH CHINA SEA.  SULU SEA.  PHILIPPINES.  1. HAZARDOUS OPERATIONS, SPACE DEBRIS 202240Z     TO 210440Z IN AREAS BOUND BY:  A. 12-05.40N 116-49.20E, 12-57.60N 116-07.80E,     13-18.00N 116-34.80E, 12-26.40N 117-16.20E.  B. 07-04.80N 120-44.40E, 07-57.00N 120-03.60E,     08-17.40N 120-30.60E, 07-25.20N 121-10.80E.  C. 07-05.40N 120-37.20E, 07-57.60N 119-57.00E,     08-24.00N 120-32.40E, 07-31.80N 121-12.60E.  2. CANCEL THIS MSG 210540Z DEC 26.</description>
+      <MultiGeometry>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>116.82,12.09,0 116.13,12.96,0 116.58,13.3,0 117.27,12.44,0 116.82,12.09,0</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>120.74,7.08,0 120.06,7.95,0 120.51,8.29,0 121.18,7.42,0 120.74,7.08,0</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>120.62,7.09,0 119.95,7.96,0 120.54,8.4,0 121.21,7.53,0 120.62,7.09,0</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </MultiGeometry>
+    </Placemark>
+    <Placemark>
+      <name>HYDROPAC 3767/26</name>
+      <description>181841Z DEC 26  HYDROPAC 3767/26.  ARAFURA SEA.  GULF OF CARPENTARIA.  INDONESIA.  1. HAZARDOUS OPERATIONS, SPACE DEBRIS     211732Z TO 212337Z DEC     IN AREA BOUND BY     09-54.12S 137-20.34E, 09-31.50S 137-57.72E,     13-22.32S 140-22.14E, 13-45.18S 139-44.46E.  2. CANCEL THIS MSG 220001Z DEC 26.</description>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>137.339,-9.902,0 137.962,-9.525,0 140.369,-13.372,0 139.741,-13.753,0 137.339,-9.902,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name>HYDROPAC 3754/26</name>
+      <description>180950Z DEC 26  HYDROPAC 3754/26.  ARAFURA SEA.  GULF OF CARPENTARIA.  INDONESIA.  1. HAZARDOUS OPERATIONS, SPACE DEBRIS     1800Z TO 1930Z DAILY 21 THRU 23 DEC     IN AREA BOUND BY     09-54.00S 137-20.00E, 09-31.00S 137-57.00E,     13-23.00S 140-23.00E, 13-46.00S 139-45.00E.  2. CANCEL THIS MSG 232030Z DEC 26.</description>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>137.333333,-9.9,0 137.95,-9.516667,0 140.383333,-13.383333,0 139.75,-13.766667,0 137.333333,-9.9,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name>HYDROPAC 3753/26</name>
+      <description>180350Z DEC 26  HYDROPAC 3753/26.  SOUTH PACIFIC.  1. HAZARDOUS OPERATIONS, ROCKET LAUNCHING     A. 1043Z TO 1159Z DAILY 23 DEC THRU 22 JAN 27        IN AREA BOUND BY        33-40.00S 112-40.00W, 34-28.00S 111-54.00W,        48-44.00S 150-12.00W, 47-49.00S 150-31.00W.     B. 1233Z TO 1349Z DAILY 23 DEC THRU 22 JAN 27        IN AREA BOUND BY        15-00.00S 117-46.00W, 15-46.00S 116-50.00W,        19-33.00S 120-14.00W, 18-46.00S 121-10.00W.  2.  CANCEL THIS MSG 230059Z JAN 27.</description>
       <MultiGeometry>
         <Polygon>
           <outerBoundaryIs>
@@ -224,20 +293,62 @@
       </MultiGeometry>
     </Placemark>
     <Placemark>
-      <name>HYDROPAC 3720/26</name>
-      <description>160347Z DEC 26  HYDROPAC 3720/26.  SOUTH PACIFIC.  1. HAZARDOUS OPERATIONS, SPACE DEBRIS     202345Z DEC TO 030615Z JAN 27     IN AREAS BOUND BY:     A. 39-30.00S 176-54.00W, 40-06.00S 170-42.00W,        41-18.00S 170-54.00W, 40-42.00S 177-12.00W.     B. 40-48.00S 163-00.00W, 41-00.00S 158-15.00W,        42-00.00S 158-18.00W, 41-48.00S 163-06.00W.  2. CANCEL THIS MSG 030715Z JAN 27.</description>
+      <name>HYDROPAC 3752/26</name>
+      <description>180257Z DEC 26  HYDROPAC 3752/26.  GULF OF CARPENTARIA.  ARAFURA SEA.  AUSTRALIA.  1. HAZARDOUS OPERATIONS, SPACE DEBRIS     211737Z TO 212337Z DEC IN AREA BOUND BY     09-54.12S 137-20.34E, 09-31.50S 137-57.72E,     13-22.32S 140-22.14E, 13-45.18S 139-44.46E.  2. CANCEL HYDROPAC 3720/26.  3. CANCEL THIS MSG 220037Z DEC 26.</description>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>137.339,-9.902,0 137.962,-9.525,0 140.369,-13.372,0 139.741,-13.753,0 137.339,-9.902,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name>HYDROPAC 3751/26</name>
+      <description>180229Z DEC 26  HYDROPAC 3751/26.  SOUTH PACIFIC.  1. HAZARDOUS OPERATIONS, SPACE DEBRIS     202345Z DEC TO 030615Z JAN 27     IN AREAS BOUND BY:     A. 39-06.00S 176-36.00W, 39-12.00S 172-06.00W,        40-48.00S 172-06.00W, 40-42.00S 176-42.00W.     B. 39-06.00S 163-12.00W, 38-36.00S 158-18.00W,        40-12.00S 157-54.00W, 40-42.00S 163-00.00W.  2. CANCEL THIS MSG 030715Z JAN 27.</description>
       <MultiGeometry>
         <Polygon>
           <outerBoundaryIs>
             <LinearRing>
-              <coordinates>-176.9,-39.5,0 -170.7,-40.1,0 -170.9,-41.3,0 -177.2,-40.7,0 -176.9,-39.5,0</coordinates>
+              <coordinates>-176.6,-39.1,0 -172.1,-39.2,0 -172.1,-40.8,0 -176.7,-40.7,0 -176.6,-39.1,0</coordinates>
             </LinearRing>
           </outerBoundaryIs>
         </Polygon>
         <Polygon>
           <outerBoundaryIs>
             <LinearRing>
-              <coordinates>-163.0,-40.8,0 -158.25,-41.0,0 -158.3,-42.0,0 -163.1,-41.8,0 -163.0,-40.8,0</coordinates>
+              <coordinates>-163.2,-39.1,0 -158.3,-38.6,0 -157.9,-40.2,0 -163.0,-40.7,0 -163.2,-39.1,0</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+      </MultiGeometry>
+    </Placemark>
+    <Placemark>
+      <name>HYDROPAC 3750/26</name>
+      <description>180217Z DEC 26  HYDROPAC 3750/26.  SOUTH PACIFIC.  NEW ZEALAND.  1. HAZARDOUS OPERATIONS, ROCKET LAUNCHING     202345Z DEC TO 030615Z JAN 27     IN AREA BOUND BY     39-12.00S 177-48.00E, 39-12.00S 177-57.00E,     39-15.00S 178-36.00E, 39-30.00S 178-30.00E,     39-24.00S 177-45.00E.  2. CANCEL THIS MSG 030715Z JAN 27.</description>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>177.8,-39.2,0 177.95,-39.2,0 178.6,-39.25,0 178.5,-39.5,0 177.75,-39.4,0 177.8,-39.2,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name>HYDROPAC 3743/26</name>
+      <description>170939Z DEC 26  HYDROPAC 3743/26.  SOUTH PACIFIC.  1. HAZARDOUS OPERATIONS, SPACE DEBRIS     1043Z TO 1349Z DAILY 23 DEC THRU 22 JAN 27     IN AREAS BOUND BY:     A. 33-40.00S 112-40.00W, 34-28.00S 111-54.00W,        48-44.00S 150-12.00W, 47-49.00S 150-31.00W.     B. 15-00.00S 117-46.00W, 15-46.00S 116-50.00W,        19-33.00S 120-14.00W, 18-46.00S 121-10.00W.  2. CANCEL THIS MSG 221449Z JAN 27.</description>
+      <MultiGeometry>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>-112.666667,-33.666667,0 -111.9,-34.466667,0 -150.2,-48.733333,0 -150.516667,-47.816667,0 -112.666667,-33.666667,0</coordinates>
+            </LinearRing>
+          </outerBoundaryIs>
+        </Polygon>
+        <Polygon>
+          <outerBoundaryIs>
+            <LinearRing>
+              <coordinates>-117.766667,-15.0,0 -116.833333,-15.766667,0 -120.233333,-19.55,0 -121.166667,-18.766667,0 -117.766667,-15.0,0</coordinates>
             </LinearRing>
           </outerBoundaryIs>
         </Polygon>
