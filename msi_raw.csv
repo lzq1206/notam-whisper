@@ -3887,7 +3887,7 @@ A.  Reentry Hazard Area:
 26-03-00N 097-11-00W,
 26-01-00N 097-13-00W and
 25-58-00N 097-12-00W.
-Primary and backup reentry day hazard periods include:
+The reentry and landing of Starship Flight 16 will take place approximately 22.5 hours after the initial launch.  Primary and backup reentry day hazard periods include:
  • 21/1923Z Dec 26 to 21/2229Z Dec 26
  • 22/1923Z Dec 26 to 22/2229Z Dec 26
  • 23/1923Z Dec 26 to 23/2229Z Dec 26
@@ -3960,3 +3960,15 @@ Hazard Time:
 281850Z DEC TO 282333Z DEC 2026---- (BACKUP DAY) 
 
 Mariners are advised to remain clear of these areas for the duration of operations. For more details or comments contact Space X at regulatory@spacex.com or on VHF-FM Chan. 05, 06 or 16."
+USCG NOTMAR 60714,USCG NOTMAR,2026-12-18T00:00:00Z,2027-01-08T23:59:00Z,"USCG NOTMAR 60714
+A) USCG
+E) Gulf of America – Safety Zone – Space Launch --- From: 2026-12-20 To: 2027-01-07 --- The U.S. Coast Guard Captain of the Port Corpus Christi is establishing a Safety Zone in the near shore region of the space launch hazard area in the Gulf of America.  The Safety Zone will be active on December 20, 2026, from 12:30 p.m. to 5:00 p.m., local time.  Back-up dates include December 21 - 22, 2026, and January 4 - 7, 2027, from 12:30 p.m. to 5:00 p.m., each day.  The Safety Zone consists of all navigable waters of the Gulf of America, from the surface to bottom, and is bound by the following positions: 26-02-36N 097-09-08W, 26-03-00N 097-07-00W, 26-07-48.0N 096-56-02.2W, then following the 12 nautical mile Territorial Sea Line to the United States of America/Mexico Maritime Boundary Line, following the United States of America/Mexico Maritime Boundary Line to position 25-57-24.2N 097-08-49.0W, and following the coast back to 26-02-36N 097-09-08W.  All vessels are prohibited from entering the Safety Zone, unless granted permission by the U.S. Coast Guard.  Mariners with urgent concerns can contact the U.S. Coast Guard Sector Corpus Christi Command Center at (800) 874-2143."
+USCG NOTMAR 60715,USCG NOTMAR,2026-12-18T00:00:00Z,2027-01-08T23:59:00Z,"USCG NOTMAR 60715
+A) USCG
+E) South Bay – Safety Zone – Space Launch --- From: 2026-12-20 To: 2027-01-07 --- The U.S. Coast Guard Captain of the Port Corpus Christi is establishing a Safety Zone in South Bay.  The Safety Zone will be active on December 20, 2026, from 12:30 p.m. to 5:00 p.m., local time.  Back-up dates include December 21 - 22, 2026, and January 4 - 7, 2027, from 12:30 p.m. to 5:00 p.m., each day.  The Safety Zone consists of all navigable waters of South Bay, from the surface to bottom, and is bound by the following positions: 26-02-45.0N 097-11-06.3W, 26-02-45.0N 097-10-53.4W, and following the South Bay internal coastline to the point of origin.  All vessels are prohibited from entering the Safety Zone, unless granted permission by the U.S. Coast Guard.  Mariners with urgent concerns can contact the U.S. Coast Guard Sector Corpus Christi Command Center at (800) 874-2143."
+USCG NOTMAR 60718,USCG NOTMAR,2026-12-18T00:00:00Z,2027-01-09T23:59:00Z,"USCG NOTMAR 60718
+A) USCG
+E) Gulf of America - South Bay - Space Reentry Operation Safety Zone --- From: 2026-12-21 To: 2027-01-08 --- The U.S. Coast Guard Captain of the Port Corpus Christi is establishing a Safety Zone in portions of the Gulf of America and South Bay for space vehicle reentry operations.  The reentry and landing of Starship Flight 16 will take place approximately 22.5 hours after the initial launch.  The Safety Zone will be active for the reentry and landing on December 21, 2026, from 12:00 p.m. to 4:30 p.m., local time.  Back-up dates include December 22 - 23, 2026, and January 5 - 8, 2027, from 12:00 p.m. to 4:30 p.m., each day.  The Safety Zone will cover all navigable waters in the Gulf of America and South Bay within the following points: 
+25-57-00N 097-10-54W, 25-58-00N 097-12-00W, 26-01-00N 097-13-00W, 26-03-00N 097-11-00W, 26-04-00N 097-09-00W, 26-06-00N 097-08-00W, 26-14-00N 097-09-00W, 26-19-00N 097-12-00W, 
+following the shoreline to 26-39-00N 097-18-00W, then to 26-26-00N 097-00-00W, following the 12 nautical mile/TTS line to the United States of America/Mexico Maritime Boundary Line, following the United States of America/Mexico Maritime Boundary Line to the shoreline, and back to the beginning point.  
+All vessels are prohibited from entering the Safety Zone, unless granted permission by the U.S. Coast Guard.  Mariners should monitor all marine radio broadcasts and avoid the area during the specified reentry times.  Mariners with urgent concerns can contact the U.S. Coast Guard Sector Corpus Christi Command Center at (800) 874-2143."

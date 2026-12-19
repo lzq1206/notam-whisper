@@ -613,5 +613,38 @@
         </Polygon>
       </MultiGeometry>
     </Placemark>
+    <Placemark>
+      <name>USCG NOTMAR 60714</name>
+      <description>USCG NOTMAR 60714  A) USCG  E) Gulf of America – Safety Zone – Space Launch --- From: 2026-12-20 To: 2027-01-07 --- The U.S. Coast Guard Captain of the Port Corpus Christi is establishing a Safety Zone in the near shore region of the space launch hazard area in the Gulf of America.  The Safety Zone will be active on December 20, 2026, from 12:30 p.m. to 5:00 p.m., local time.  Back-up dates include December 21 - 22, 2026, and January 4 - 7, 2027, from 12:30 p.m. to 5:00 p.m., each day.  The Safe</description>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>-97.152222,26.043333,0 -97.116667,26.05,0 -96.933944,26.13,0 -97.152222,26.043333,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name>USCG NOTMAR 60715</name>
+      <description>USCG NOTMAR 60715  A) USCG  E) South Bay – Safety Zone – Space Launch --- From: 2026-12-20 To: 2027-01-07 --- The U.S. Coast Guard Captain of the Port Corpus Christi is establishing a Safety Zone in South Bay.  The Safety Zone will be active on December 20, 2026, from 12:30 p.m. to 5:00 p.m., local time.  Back-up dates include December 21 - 22, 2026, and January 4 - 7, 2027, from 12:30 p.m. to 5:00 p.m., each day.  The Safety Zone consists of all navigable waters of South Bay, from the surface t</description>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>-97.171111,26.047222,0 -97.178889,26.042778,0 -97.181389,26.045833,0 -97.185,26.045833,0 -97.195278,26.035833,0 -97.210556,26.024722,0 -97.210833,26.009722,0 -97.189722,26.011111,0 -97.188333,26.016667,0 -97.176111,26.013333,0 -97.176389,26.008611,0 -97.175,26.011667,0 -97.169722,26.014722,0 -97.157222,26.0025,0 -97.155,26.004722,0 -97.171111,26.047222,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
+      <name>USCG NOTMAR 60718</name>
+      <description>USCG NOTMAR 60718  A) USCG  E) Gulf of America - South Bay - Space Reentry Operation Safety Zone --- From: 2026-12-21 To: 2027-01-08 --- The U.S. Coast Guard Captain of the Port Corpus Christi is establishing a Safety Zone in portions of the Gulf of America and South Bay for space vehicle reentry operations.  The reentry and landing of Starship Flight 16 will take place approximately 22.5 hours after the initial launch.  The Safety Zone will be active for the reentry and landing on December 21, </description>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>-97.181667,25.95,0 -97.2,25.966667,0 -97.216667,26.016667,0 -97.183333,26.05,0 -97.15,26.066667,0 -97.133333,26.1,0 -97.15,26.233333,0 -97.2,26.316667,0 -97.3,26.65,0 -97.0,26.433333,0 -97.181667,25.95,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
   </Document>
 </kml>
