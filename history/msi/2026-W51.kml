@@ -747,17 +747,6 @@
       </Polygon>
     </Placemark>
     <Placemark>
-      <name>HYDROPAC 3642/26</name>
-      <description>080334Z DEC 26  HYDROPAC 3642/26.  SOUTH PACIFIC.  1. HAZARDOUS OPERATIONS, SPACE DEBRIS     130205Z TO 130643Z, 140156Z TO 140634Z,     150147Z TO 150625Z, 160138Z TO 160616Z,     170129Z TO 170607Z, 180120Z TO 180558Z,     AND 190111Z TO 190549Z DEC     IN AREA BOUND BY     27-48.00S 136-13.00W, 27-19.00S 133-10.00W,     43-24.00S 129-14.00W, 59-13.00S 122-24.00W,     59-42.00S 127-43.00W, 43-51.00S 133-07.00W.  2. CANCEL THIS MSG 190649Z DEC 26.</description>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>-136.216667,-27.8,0 -133.166667,-27.316667,0 -129.233333,-43.4,0 -122.4,-59.216667,0 -127.716667,-59.7,0 -133.116667,-43.85,0 -136.216667,-27.8,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
-    </Placemark>
-    <Placemark>
       <name>HYDROPAC 3624/26</name>
       <description>070056Z DEC 26  HYDROPAC 3624/26.  SOUTH PACIFIC.  1. HAZARDOUS OPERATIONS, SPACE DEBRIS     110600Z TO 241430Z DEC IN AREA BOUND BY     40-48.00S 163-00.00W, 41-00.00S 158-15.00W,     42-00.00S 158-18.00W, 41-48.00S 163-06.00W.  2. CANCEL THIS MSG 241530Z DEC 26.</description>
       <Polygon>
