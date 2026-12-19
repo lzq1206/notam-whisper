@@ -556,4 +556,35 @@ if (starshipRelated.length !== 3 || !starshipRelated.includes('R0254/26') || !st
   throw new Error(`Expected [R0254/26, A2079/26, USCG NOTMAR 60401] for Starship Flight 16, got ${JSON.stringify(starshipRelated)}`);
 }
 
+const d9067 = {
+  "country": "GLOBAL",
+  "id": "joey-YBBB_I_YBBBZEZX_D9067_26",
+  "notam_id": "D9067/26",
+  "fir": "YBBB",
+  "from_utc": "2026-12-21T18:31:00Z",
+  "to_utc": "2026-12-23T19:30:00Z",
+  "lat": "-11.641667",
+  "lon": "138.854166",
+  "radius_nm": "",
+  "qcode": "QRDCA",
+  "raw": "D9067/26 NOTAMN  Q) YBBB/QRDCA/IV/BO/W/000/999/1140S13852E150  A) YBBB  B) 2612211831 C) 2612231930  D) 2612211831 TO 2612211908     2612221800 TO 2612221930     2612231800 TO 2612231930  E) TEMPO DANGER AREA ACT  DUE CHINESE AEROSPACE FLIGHT ACTIVITIES WILL TAKE PLACE  FLW RECEIVED FM CIVIL AVIATION ADMINISTRATION OF CHINA:  THE FLIGHT SAFETY OF ACFT MAY BE AFFECTED IN THE FOLLOWING 'AREA PS'  BOUNDED BY: 0954S 13720E - 0931S 13757E - 1323S 14023E -   1346S 13945E - 0954S 13720E  CTC OFFICE OF AIRSPACE REGULATION TEL: 02 6217 1177 OPTION 5  F) SFC G) UNL    CREATED: 18 DEC 2026 00:03  SOURCE: YBBBZEZX",
+  "polygon": "[[-9.9,137.333333],[-9.516667,137.95],[-13.383333,140.383333],[-13.766667,139.75]]"
+};
+const kuaizhouDec21 = {
+  mission: 'Kuaizhou 11 | Unknown Payload', vehicle: 'Kuaizhou 11', providerName: 'ExPace',
+  lat: 40.969117, lon: 100.343333, ts: Date.parse('2026-12-21T18:35:00Z'),
+  windowStartTs: Date.parse('2026-12-21T18:28:00Z'), windowEndTs: Date.parse('2026-12-21T18:50:00Z')
+};
+const matchesD9067 = (changes, row = d9067) =>
+  relatedWarningRowsForLaunch({ ...kuaizhouDec21, ...changes }, [row]).length === 1;
+if (!matchesD9067({}) || !matchesD9067({ ts: Date.parse('2026-12-22T18:05:00Z') })) {
+  throw new Error('D9067/26 must match Kuaizhou 11 in the dated UTC intervals');
+}
+if (matchesD9067({ ts: Date.parse('2026-12-21T20:00:00Z') }) ||
+    matchesD9067({ ts: Date.parse('2026-12-22T12:00:00Z') }) ||
+    matchesD9067({ vehicle: 'Falcon 9', providerName: 'SpaceX' }) ||
+    matchesD9067({}, { ...d9067, raw: d9067.raw.replace(/D\).*?E\)/, 'E)') })) {
+  throw new Error('D9067/26 requires both Chinese launch attribution and an active schedule');
+}
+
 console.log('test_index_china_fall_area_matching.js passed');

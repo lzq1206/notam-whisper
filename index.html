@@ -2272,10 +2272,10 @@
       return ranges;
     }
 
-    function warningScheduleAllowsLaunch(row, launch) {
+    function warningScheduleAllowsLaunch(row, launch, requireSchedule = false) {
       const raw = String(row.raw || '').toUpperCase();
       const scheduleMatch = raw.match(/\bD\)\s*(.*?)(?=\s+E\)|$)/s);
-      if (!scheduleMatch) return true;
+      if (!scheduleMatch) return !requireSchedule;
       const schedule = scheduleMatch[1].replace(/\s+/g, ' ').trim();
       const launchTs = Number(launch.ts);
       if (!Number.isFinite(launchTs)) return false;
@@ -2286,7 +2286,22 @@
         /\b(?:RE-?ENTRY|SPACE\s+DEBRIS|DEBRIS\s+RETURN|SPLASHDOWN|STAGE\s*2)\b/.test(raw) &&
         !/\bCAAC\b|CHINA/.test(raw) &&
         !/STAGE\s*1\b/.test(raw);
-      const isExplicitMissionMatch = warningLaunchAssociationClass(row, launch).startsWith('explicit-mission:');
+      const association = warningLaunchAssociationClass(row, launch);
+      // SOOO fallout notices repeat a short UTC window over several days.
+      // Apply the B/C tolerance to each occurrence, including overnight ones.
+      if (association.startsWith('named-fallout:')) {
+        requireSchedule = true;
+        if (/^(?:DAILY\s+)?\d{4}Z?\s*(?:TO|-|\/)\s*\d{4}Z?$/.test(schedule)) {
+          const ranges = warningScheduleTimeRanges(row);
+          if (!ranges.length) return false;
+          const { start, end } = ranges[0];
+          const minutes = hhmm => Math.floor(hhmm / 100) * 60 + hhmm % 100;
+          const duration = (minutes(end) - minutes(start) + 1440) % 1440;
+          const elapsed = (launchTs / 60000 - minutes(start) + 1440) % 1440;
+          return duration > 0 && (elapsed <= duration + 30 || elapsed >= 1440 - 30);
+        }
+      }
+      const isExplicitMissionMatch = association.startsWith('explicit-mission:');
       const lagMinutes = isOrbitalReentryLagAllowed
         ? (isExplicitMissionMatch
           ? [0, 30, 60, 90, 120, 150, 180, 210, 240, 300, 360, 420, 480, 540, 600, 660, 720, 780, 840, 900, 960, 1020, 1080, 1140, 1200, 1260, 1320, 1380, 1440]
@@ -2380,7 +2395,7 @@
             if (!dayRanges.some(([first, last]) => utcDay >= first && utcDay <= last)) return false;
           }
         }
-        if (!timeRanges.length) return true;
+        if (!timeRanges.length) return !requireSchedule;
         const launchTime = launchDate.getUTCHours() * 100 + launchDate.getUTCMinutes();
         return timeRanges.some(({ start, end }) =>
           start <= end ? launchTime >= start && launchTime <= end : launchTime >= start || launchTime <= end
@@ -2407,13 +2422,13 @@
         return /UNBURNED\s+DEBRIS\s+EXPECTED\s+TO\s+FALL/.test(raw) &&
           /AEROSPACE\s+FLT\s+ACT\s+BY\s+CHINA/.test(raw);
       }
+      if ((qcode === 'QWMLW' || qcode === 'QRDCA') &&
+          /CHINESE\s+AEROSPACE(?:\s+FLIGHT)?\s+ACTIVITIES/.test(raw) &&
+          /CIVIL\s+AVIATION\s+ADMINISTRATION\s+OF\s+CHINA/.test(raw)) return true;
       if (qcode === 'QWMLW') {
-        const isFallAreaDebris = /AEROSPACE\s+FLT\s+ACT/.test(raw) &&
+        return /AEROSPACE\s+FLT\s+ACT/.test(raw) &&
           /FALL\s+AREA\s+(?:OF|FOR)\s+UNBURNED\s+DEBRIS/.test(raw) &&
           /(?:CONDUCTED\s+BY\s+CHINA|CHINA\s+AEROSPACE)/.test(raw);
-        const isCaacAerospace = /CHINESE\s+AEROSPACE(?:\s+FLIGHT)?\s+ACTIVITIES/.test(raw) &&
-          /CIVIL\s+AVIATION\s+ADMINISTRATION\s+OF\s+CHINA/.test(raw);
-        return isFallAreaDebris || isCaacAerospace;
       }
       if (qcode === 'QRDCA') {
         return /SPACE\s+DEBRIS\s+RETURN/.test(raw) &&
@@ -2445,11 +2460,10 @@
         return overlap >= windowDuration * 0.75 && warningScheduleAllowsLaunch(row, launch);
       }
       // Multi-day oceanic debris-return windows (e.g. NTTT CAAC reentry notices)
-      // must carry an explicit D) daily schedule that allows this launch instant.
+      // must match an explicit D) schedule, including full YYMMDDHHMM intervals.
       const maxMultiDayMs = 14 * 24 * 60 * minute;
       return duration <= maxMultiDayMs &&
-        warningScheduleTimeRanges(row).length > 0 &&
-        warningScheduleAllowsLaunch(row, launch);
+        warningScheduleAllowsLaunch(row, launch, true);
     }
 
     function warningRectanglePointsToLaunch(row, launch) {
@@ -2794,6 +2808,19 @@
       const launchText = [launch.vehicle, launch.mission, launch.name]
         .filter(Boolean).join(' ').toUpperCase();
       if (isChinaAerospaceDebrisNotice(row, launch)) return 'china-aerospace-debris';
+      // Kourou notices use both "LAUNCH OF ROCKET ARIANE6" and
+      // "ROCKET VEGA(VV31) LAUNCH". The flight code need not be in the feed.
+      if (qcode === 'QWMLW' && /\bSOOO\b/.test(row.fir || raw) &&
+          /\bELEMENTS\s+FALLOUT\b/.test(raw) && /\bLAUNCH\b/.test(raw) &&
+          /\bD\)/.test(raw) && launchDistanceKm(launch.lat, launch.lon, 5.24, -52.78) <= 30) {
+        const vehicle = String(launch.vehicle || launchText.split('|')[0]).toUpperCase();
+        if (/\bROCKET\s+ARIANE[ -]?6\b/.test(raw) && /\bARIANE[ -]?6[24]?\b/.test(vehicle)) {
+          return 'named-fallout:ARIANE6';
+        }
+        if (/\bROCKET\s+VEGA\b/.test(raw) && /\bVEGA\b/.test(vehicle)) {
+          return 'named-fallout:VEGA';
+        }
+      }
       if (/ROCKET\s+LAB/.test(provider) && /ROCKET\s+LAB/.test(raw) &&
           /ROCKET\s+DEBRIS\s+RETURN/.test(raw)) {
         return 'rocket-lab-debris-return';
@@ -2996,6 +3023,7 @@
           warningRectanglePointsToLaunch(row, launchForWarningGeometry(row)) ||
           warningMultiRegionCorridorMatches(row, launch) ||
           assocClass.startsWith('explicit-mission:') ||
+          assocClass.startsWith('named-fallout:') ||
           assocClass.startsWith('provider-reentry:');
       }));
 
