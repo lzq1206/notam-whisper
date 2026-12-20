@@ -30055,3 +30055,60 @@ AttributeError: module 'datetime' has no attribute 'UTC'
 2026-12-20T20:12:04.286382 -   Got 42 items from SeaLagom (HYDROARC)
 2026-12-20T20:12:05.288367 - Fetching USCG NOTMAR supplement: https://raw.githubusercontent.com/Joey0609/notams/main/data_dict.json
 2026-12-20T20:12:05.438319 -   Got 12 active USCG space NOTMARs
+2026-12-20T23:39:47.973883 - Fetching TXT: https://msi.nga.mil/api/publications/download?type=view&key=16694640/SFH00000/DailyMemIV.txt
+2026-12-20T23:39:50.221489 -   HTTP 503
+2026-12-20T23:39:54.324660 -   HTTP 503
+2026-12-20T23:40:00.421211 -   HTTP 503
+2026-12-20T23:40:05.426992 - Fetching TXT: https://msi.nga.mil/api/publications/download?type=view&key=16694640/SFH00000/DailyMemXII.txt
+2026-12-20T23:40:07.604613 -   HTTP 503
+2026-12-20T23:40:11.837162 -   HTTP 503
+2026-12-20T23:40:17.911680 -   HTTP 503
+2026-12-20T23:40:22.917485 - Fetching TXT: https://msi.nga.mil/api/publications/download?type=view&key=16694640/SFH00000/DailyMemLAN.txt
+2026-12-20T23:40:25.053422 -   HTTP 503
+2026-12-20T23:40:29.189992 -   HTTP 503
+2026-12-20T23:40:35.327886 -   HTTP 503
+2026-12-20T23:40:40.333612 - Fetching TXT: https://msi.nga.mil/api/publications/download?type=view&key=16694640/SFH00000/DailyMemPAC.txt
+2026-12-20T23:40:42.482498 -   HTTP 503
+2026-12-20T23:40:46.547225 -   HTTP 503
+2026-12-20T23:40:52.725506 -   HTTP 503
+2026-12-20T23:40:57.731378 - Fetching TXT: https://msi.nga.mil/api/publications/download?type=view&key=16694640/SFH00000/DailyMemARC.txt
+2026-12-20T23:41:00.067471 -   HTTP 503
+2026-12-20T23:41:04.621291 -   HTTP 503
+2026-12-20T23:41:11.098345 -   HTTP 503
+2026-12-20T23:41:16.104211 - Fetching HTML: https://msi.nga.mil/queryResults?publications/smaps?navArea=4&status=active&category=14&output=html
+2026-12-20T23:41:18.200361 -   HTTP 503
+2026-12-20T23:41:22.357979 -   HTTP 503
+2026-12-20T23:41:28.476948 -   HTTP 503
+2026-12-20T23:41:33.481104 - Fetching HTML: https://msi.nga.mil/queryResults?publications/smaps?navArea=C&status=active&category=14&output=html
+2026-12-20T23:41:35.646860 -   HTTP 503
+2026-12-20T23:41:39.803627 -   HTTP 503
+2026-12-20T23:41:45.876516 -   HTTP 503
+2026-12-20T23:41:50.882185 - Fetching HTML: https://msi.nga.mil/queryResults?publications/smaps?navArea=12&status=active&category=14&output=html
+2026-12-20T23:41:53.003021 -   HTTP 503
+2026-12-20T23:41:57.103378 -   HTTP 503
+2026-12-20T23:42:03.192048 -   HTTP 503
+2026-12-20T23:42:08.197878 - Fetching HTML: https://msi.nga.mil/queryResults?publications/smaps?navArea=P&status=active&category=14&output=html
+2026-12-20T23:42:10.517451 -   HTTP 503
+2026-12-20T23:42:14.744216 -   HTTP 503
+2026-12-20T23:42:20.897196 -   HTTP 503
+2026-12-20T23:42:25.902862 - Fetching HTML: https://msi.nga.mil/queryResults?publications/smaps?navArea=A&status=active&category=14&output=html
+2026-12-20T23:42:27.988646 -   HTTP 503
+2026-12-20T23:42:32.111007 -   HTTP 503
+2026-12-20T23:42:38.193956 -   HTTP 503
+2026-12-20T23:42:43.195267 - Primary NGA MSI sources returned 0 records; falling back to SeaLagom feeds.
+2026-12-20T23:42:43.195332 - Fetching SeaLagom fallback (NAVAREA IV): https://www.sealagom.com/feeds/navarea/4.json
+2026-12-20T23:42:49.935255 -   Got 99 items from SeaLagom (NAVAREA IV)
+2026-12-20T23:42:50.937287 - Fetching SeaLagom fallback (NAVAREA XII): https://www.sealagom.com/feeds/navarea/12.json
+2026-12-20T23:43:05.125364 -   Got 22 items from SeaLagom (NAVAREA XII)
+2026-12-20T23:43:06.127319 - Fetching SeaLagom fallback (HYDROLANT): https://www.sealagom.com/feeds/coastal/14.json
+2026-12-20T23:43:36.171357 -   Request error: HTTPSConnectionPool(host='www.sealagom.com', port=443): Read timed out. (read timeout=30)
+2026-12-20T23:44:08.216467 -   Request error: HTTPSConnectionPool(host='www.sealagom.com', port=443): Read timed out. (read timeout=30)
+2026-12-20T23:44:42.266547 -   Request error: HTTPSConnectionPool(host='www.sealagom.com', port=443): Read timed out. (read timeout=30)
+2026-12-20T23:44:43.267749 - Fetching SeaLagom fallback (HYDROPAC): https://www.sealagom.com/feeds/coastal/21.json
+2026-12-20T23:45:13.307565 -   Request error: HTTPSConnectionPool(host='www.sealagom.com', port=443): Read timed out. (read timeout=30)
+2026-12-20T23:45:45.353896 -   Request error: HTTPSConnectionPool(host='www.sealagom.com', port=443): Read timed out. (read timeout=30)
+2026-12-20T23:46:19.377963 -   Request error: HTTPSConnectionPool(host='www.sealagom.com', port=443): Read timed out. (read timeout=30)
+2026-12-20T23:46:20.379195 - Fetching SeaLagom fallback (HYDROARC): https://www.sealagom.com/feeds/coastal/22.json
+2026-12-20T23:46:46.007742 -   Got 42 items from SeaLagom (HYDROARC)
+2026-12-20T23:46:47.009557 - Fetching USCG NOTMAR supplement: https://raw.githubusercontent.com/Joey0609/notams/main/data_dict.json
+2026-12-20T23:46:47.116670 -   Got 12 active USCG space NOTMARs
