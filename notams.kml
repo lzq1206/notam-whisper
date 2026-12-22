@@ -54,18 +54,6 @@
       </Polygon>
     </Placemark>
     <Placemark>
-      <name>FDC 6/4851</name>
-      <description>FDC 6/4851 AIRSPACE SPACE OPERATIONS TFR. Starbase, TX, Tuesday, December 22, 2026 Local. NOTAM Number : FDC 6/4851 Download shapefiles Issue Date : December 22, 2026 at 0031 UTC Location : Starbase, Texas Beginning Date and Time : December 22, 2026 at 1921 UTC Ending Date and Time : December 22, 2026 at 2128 UTC Reason for NOTAM : Space Operations Area Type : Space Operations Replaced NOTAM(s) : 6/4158: To update a change in times. Pilots May Contact : HOUSTON (ZHU) ARTCC, 281-230-5560 Jump To:</description>
-      <styleUrl>#polyStyle</styleUrl>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>-97.166667,25.933333,0 -97.2,26.016667,0 -97.116667,26.066667,0 -96.916667,26.1,0 -96.916667,26.0,0 -97.0,26.0,0 -97.166667,25.933333,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
-    </Placemark>
-    <Placemark>
       <name>A6577/26</name>
       <description>A6577/26 NOTAMN  Q)ZJSA/QRDCA/IV/BO/W/000/999/1822N11134E032  A)ZJSA B)2612241421 C)2612241446   E) A TEMPORARY DANGER AREA ESTABLISHED BOUNDED BY:   N182700E1110200-N185300E1113900-N181900E1120800-N175200E1112900,BAC  K TO START.VERTICAL LIMITS:SFC-UNL.  AIRCRAFT ARE FORBIDDEN TO FLY INTO THE AREA.  F)SFC G)UNL    CREATED: 17 DEC 2026 08:33  SOURCE: ZBBBYNYX</description>
       <styleUrl>#polyStyle</styleUrl>
@@ -459,8 +447,8 @@
       </Polygon>
     </Placemark>
     <Placemark>
-      <name>R0261/26</name>
-      <description>R0261/26 NOTAMN   Q)SCIZ/QRDCA/IV/BO/W/000/999/4430S11055W999  A)SCIZ B)2612222203 C)2701030003  D)22 2203-0241, 23 2149-0227, 24 2134-0212, 25 2120-0158,   26 2106-0144, 27 2051-0129, 28 2037-0115, 30 2008-0046,  31 1954-0032, 01 1939-0017, 02 1925-0003  E)ZONE ...D... ACT DUE TO SPACEX STARLINK 15-19 STAGE2. BOUNDED BY  COORD:  3000S/12153W  3000S/12000W  2843S/12000W  3821S/11504W  4909S/10722W  5909S/09534W  5958S/09905W  4434S/11413W  3000S/12153W  INSTRUCTIONS: SANTIAGO OCEANICO CONTROL 10</description>
+      <name>R0263/26</name>
+      <description>R0263/26 NOTAMN   Q)SCIZ/QRDCA/IV/BO/W/000/999/4430S11055W999  A)SCIZ B)2612222203 C)2701030003  D)DEC 22 BTN 2203-0241, 23 BTN 2149-0227, 24 BTN 2134-0212, 25 BTN  2120-0158, 26 BTN 2106-0144, 27 BTN 2051-0129, 28 BTN 2037-0115,  30 BTN 2008-0046, 31 BTN 1954-0032, JAN 01 BTN 1939-0017, 02 BTN   1925-0003  E)ZONE ...D... ACT DUE TO SPACEX STARLINK 15-19 STAGE2. BOUNDED BY  COORD:  3000S/12153W  3000S/12000W  2843S/12000W  3821S/11504W  4909S/10722W  5909S/09534W  5958S/09905W  4434S/11413W  300</description>
       <styleUrl>#polyStyle</styleUrl>
       <Polygon>
         <outerBoundaryIs>
