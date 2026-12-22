@@ -56,26 +56,6 @@
       </Polygon>
     </Placemark>
     <Placemark>
-      <name>NAVAREA IV 2021/26</name>
-      <description>122207Z DEC 26  NAVAREA IV 2021/26.  GULF OF AMERICA.  CARIBBEAN SEA.  TEXAS.  1. HAZARDOUS OPERATIONS, ROCKET LAUNCHING     202100Z TO 202255Z DEC, ALTERNATE     2100Z TO 2255Z DAILY 21 AND 22 DEC     AND 04 THRU 07 JAN 27 IN AREAS BOUND BY:     A. 25-58.00N 097-13.00W, 26-01.00N 097-13.00W,        26-06.00N 097-04.00W, 26-06.00N 096-49.00W,        26-01.00N 095-12.00W, 25-41.00N 093-29.00W,        25-11.00N 091-59.00W, 23-32.00N 088-52.00W,        23-21.00N 088-29.00W, 22-31.00N 086-29.00W,   </description>
-      <MultiGeometry>
-        <Polygon>
-          <outerBoundaryIs>
-            <LinearRing>
-              <coordinates>-97.216667,25.966667,0 -97.216667,26.016667,0 -97.066667,26.1,0 -96.816667,26.1,0 -95.2,26.016667,0 -93.483333,25.683333,0 -91.983333,25.183333,0 -88.866667,23.533333,0 -88.483333,23.35,0 -86.483333,22.516667,0 -85.116667,21.683333,0 -84.983333,21.633333,0 -84.533333,21.55,0 -83.816667,21.433333,0 -82.633333,20.983333,0 -81.7,20.716667,0 -83.233333,20.6,0 -84.9,21.1,0 -86.7,21.716667,0 -87.433333,21.983333,0 -89.316667,22.266667,0 -89.733333,22.266667,0 -91.683333,22.35,0 -93.483333,23.266667,0 -95.316667,24.6,0 -96.816667,25.633333,0 -97.083333,25.8,0 -97.216667,25.966667,0</coordinates>
-            </LinearRing>
-          </outerBoundaryIs>
-        </Polygon>
-        <Polygon>
-          <outerBoundaryIs>
-            <LinearRing>
-              <coordinates>-92.966667,25.2,0 -93.866667,25.516667,0 -95.4,25.7,0 -96.533333,26.033333,0 -96.816667,26.066667,0 -97.066667,26.1,0 -97.216667,26.016667,0 -97.216667,25.966667,0 -97.083333,25.8,0 -96.783333,25.683333,0 -95.083333,25.033333,0 -94.133333,24.483333,0 -93.533333,24.333333,0 -92.866667,24.416667,0 -92.716667,24.75,0 -92.966667,25.2,0</coordinates>
-            </LinearRing>
-          </outerBoundaryIs>
-        </Polygon>
-      </MultiGeometry>
-    </Placemark>
-    <Placemark>
       <name>NAVAREA IV 2010/26</name>
       <description>071502Z DEC 26  NAVAREA IV 2010/26.  NORTH ATLANTIC.  EASTERN INDIAN OCEAN.  1. HAZARDOUS OPERATIONS, ROCKET LAUNCHING:     A. 2336Z TO 0106Z DAILY 17 DEC THRU 16 JAN 27        IN AREA BOUND BY        08-52.00N 051-23.00W, 08-48.00N 051-12.00W,        07-38.00N 051-41.00W, 07-42.00N 051-52.00W.     B. 2336Z TO 0106Z DAILY 17 DEC THRU 16 JAN 27        IN AREA BOUND BY        10-35.00N 051-23.00W, 10-29.00N 051-01.00W,        09-03.00N 051-24.00W, 09-09.00N 051-46.00W.     C. 0034Z TO 0150Z DAILY </description>
       <MultiGeometry>
@@ -199,6 +179,17 @@
       </MultiGeometry>
     </Placemark>
     <Placemark>
+      <name>HYDROPAC 3799/26</name>
+      <description>220506Z DEC 26  HYDROPAC 3799/26.  EASTERN INDIAN OCEAN.  SOUTH PACIFIC.  TASMANIA.  1. HAZARDOUS OPERATIONS, SPACE DEBRIS     2100Z TO 0900Z DAILY 22 THRU 26 DEC     IN AREA BOUND BY     55-12.00S 162-28.00E, 50-00.27S 154-09.10E,     44-50.00S 146-43.00E, 44-17.00S 147-40.00E,     49-23.50S 155-08.62E, 54-16.42S 163-00.00E,     54-49.08S 163-00.00E.  2. CANCEL THIS MSG 271000Z DEC 26.</description>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>162.466667,-55.2,0 154.151667,-50.0045,0 146.716667,-44.833333,0 147.666667,-44.283333,0 155.143667,-49.391667,0 163.0,-54.273667,0 163.0,-54.818,0 162.466667,-55.2,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
       <name>HYDROPAC 3794/26</name>
       <description>211435Z DEC 26  HYDROPAC 3794/26.  SOUTH PACIFIC.  1. HAZARDOUS OPERATIONS, SPACE DEBRIS     232149Z TO 240227Z, 242134Z TO 250212Z,     252120Z TO 260158Z, 262105Z TO 270143Z,     272051Z TO 280129Z, 282037Z TO 290115Z     AND 292022Z TO 300100Z DEC IN AREA BOUND BY     27-59.00S 122-44.00W, 27-09.00S 120-43.00W,     38-21.00S 115-04.00W, 49-09.00S 107-22.00W,     59-09.00S 095-34.00W, 59-58.00S 099-05.00W,     44-34.00S 114-13.00W.  2. CANCEL HYDROPAC 3777/26.  3. CANCEL THIS MSG 300200Z DEC 2</description>
       <Polygon>
@@ -241,17 +232,6 @@
       </Polygon>
     </Placemark>
     <Placemark>
-      <name>HYDROPAC 3767/26</name>
-      <description>181841Z DEC 26  HYDROPAC 3767/26.  ARAFURA SEA.  GULF OF CARPENTARIA.  INDONESIA.  1. HAZARDOUS OPERATIONS, SPACE DEBRIS     211732Z TO 212337Z DEC     IN AREA BOUND BY     09-54.12S 137-20.34E, 09-31.50S 137-57.72E,     13-22.32S 140-22.14E, 13-45.18S 139-44.46E.  2. CANCEL THIS MSG 220001Z DEC 26.</description>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>137.339,-9.902,0 137.962,-9.525,0 140.369,-13.372,0 139.741,-13.753,0 137.339,-9.902,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
-    </Placemark>
-    <Placemark>
       <name>HYDROPAC 3754/26</name>
       <description>180950Z DEC 26  HYDROPAC 3754/26.  ARAFURA SEA.  GULF OF CARPENTARIA.  INDONESIA.  1. HAZARDOUS OPERATIONS, SPACE DEBRIS     1800Z TO 1930Z DAILY 21 THRU 23 DEC     IN AREA BOUND BY     09-54.00S 137-20.00E, 09-31.00S 137-57.00E,     13-23.00S 140-23.00E, 13-46.00S 139-45.00E.  2. CANCEL THIS MSG 232030Z DEC 26.</description>
       <Polygon>
@@ -281,17 +261,6 @@
           </outerBoundaryIs>
         </Polygon>
       </MultiGeometry>
-    </Placemark>
-    <Placemark>
-      <name>HYDROPAC 3752/26</name>
-      <description>180257Z DEC 26  HYDROPAC 3752/26.  GULF OF CARPENTARIA.  ARAFURA SEA.  AUSTRALIA.  1. HAZARDOUS OPERATIONS, SPACE DEBRIS     211737Z TO 212337Z DEC IN AREA BOUND BY     09-54.12S 137-20.34E, 09-31.50S 137-57.72E,     13-22.32S 140-22.14E, 13-45.18S 139-44.46E.  2. CANCEL HYDROPAC 3720/26.  3. CANCEL THIS MSG 220037Z DEC 26.</description>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>137.339,-9.902,0 137.962,-9.525,0 140.369,-13.372,0 139.741,-13.753,0 137.339,-9.902,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
     </Placemark>
     <Placemark>
       <name>HYDROPAC 3751/26</name>
@@ -365,34 +334,12 @@
       </MultiGeometry>
     </Placemark>
     <Placemark>
-      <name>HYDROPAC 3737/26</name>
-      <description>130020Z DEC 26  HYDROPAC 3737/26.  SOUTH PACIFIC.  PITCAIRN ISLANDS.  1. HAZARDOUS OPERATIONS, SPACE DEBRIS     0627Z TO 0952Z DAILY 21 THRU 23 DEC     AND 05 THRU 08 JAN 27 IN AREA BOUND BY     19-51.00S 149-00.00W, 19-23.00S 148-49.00W,     24-58.00S 133-10.00W, 26-58.00S 124-36.00W,     27-51.00S 121-22.00W, 27-09.00S 117-18.00W,     27-09.00S 112-56.00W, 27-26.00S 109-18.00W,     27-01.00S 106-05.00W, 26-51.00S 101-35.00W,     26-32.00S 099-12.00W, 25-17.00S 091-56.00W,     23-54.00S 083-47.</description>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>-149.0,-19.85,0 -148.816667,-19.383333,0 -133.166667,-24.966667,0 -124.6,-26.966667,0 -121.366667,-27.85,0 -117.3,-27.15,0 -112.933333,-27.15,0 -109.3,-27.433333,0 -106.083333,-27.016667,0 -101.583333,-26.85,0 -99.2,-26.533333,0 -91.933333,-25.283333,0 -83.783333,-23.9,0 -82.816667,-27.3,0 -82.783333,-30.35,0 -85.283333,-31.083333,0 -87.583333,-30.75,0 -93.1,-30.966667,0 -102.1,-31.516667,0 -106.883333,-31.25,0 -113.016667,-30.6,0 -119.3,-29.316667,0 -125.1,-28.1,0 -133.983333,-25.9,0 -149.0,-19.85,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
-    </Placemark>
-    <Placemark>
       <name>HYDROPAC 3711/26</name>
       <description>122351Z DEC 26  HYDROPAC 3711/26.  NORTH PACIFIC.  MIDWAY ISLANDS.  1. HAZARDOUS OPERATIONS, SPACE DEBRIS     2345Z TO 0316Z DAILY 20 THRU 22 DEC     AND 04 THRU 07 JAN 27 IN AREA BOUND BY     23-56.00N 144-37.00E, 26-09.00N 151-14.00E,     27-46.00N 156-36.00E, 29-28.00N 165-10.00E,     30-43.00N 172-44.00E, 31-10.00N 178-00.00E,     31-16.00N 175-01.00W, 31-21.00N 171-27.00W,     30-33.00N 161-15.00W, 29-37.00N 155-40.00W,     28-49.00N 151-35.00W, 26-53.00N 145-26.00W,     26-50.00N 145-28.00</description>
       <Polygon>
         <outerBoundaryIs>
           <LinearRing>
             <coordinates>144.616667,23.933333,0 151.233333,26.15,0 156.6,27.766667,0 165.166667,29.466667,0 172.733333,30.716667,0 178.0,31.166667,0 -175.016667,31.266667,0 -171.45,31.35,0 -161.25,30.55,0 -155.666667,29.616667,0 -151.583333,28.816667,0 -145.433333,26.883333,0 -145.466667,26.833333,0 -154.533333,24.05,0 -156.183333,23.766667,0 -159.316667,24.866667,0 -167.816667,27.633333,0 -175.0,29.383333,0 -176.6,29.583333,0 -179.966667,29.616667,0 176.216667,29.466667,0 170.166667,29.183333,0 163.75,28.2,0 156.283333,26.65,0 144.816667,23.45,0 144.616667,23.933333,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
-    </Placemark>
-    <Placemark>
-      <name>HYDROPAC 3710/26</name>
-      <description>122301Z DEC 26  HYDROPAC 3710/26.  INDIAN OCEAN.  1. HAZARDOUS OPERATIONS, SPACE DEBRIS     2108Z TO 2330Z DAILY 20 THRU 22 DEC     AND 04 THRU 07 JAN 27 IN AREA BOUND BY     24-58.00S 070-56.00E, 23-03.00S 076-59.00E,     21-45.00S 080-57.00E, 18-56.00S 087-42.00E,     16-14.00S 093-37.00E, 15-16.00S 095-26.00E,     15-18.00S 095-31.00E, 15-25.00S 095-50.00E,     15-30.00S 096-12.00E, 15-34.00S 096-34.00E,     15-33.00S 097-14.00E, 15-30.00S 097-33.00E,     15-28.00S 097-42.00E, 15-26.00S 097-5</description>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>70.933333,-24.966667,0 76.983333,-23.05,0 80.95,-21.75,0 87.7,-18.933333,0 93.616667,-16.233333,0 95.433333,-15.266667,0 95.516667,-15.3,0 95.833333,-15.416667,0 96.2,-15.5,0 96.566667,-15.566667,0 97.233333,-15.55,0 97.55,-15.5,0 97.7,-15.466667,0 97.833333,-15.433333,0 97.966667,-15.4,0 98.05,-15.366667,0 98.183333,-15.316667,0 98.233333,-15.3,0 98.516667,-15.933333,0 96.633333,-17.066667,0 91.033333,-19.933333,0 84.1,-23.033333,0 79.1,-24.983333,0 72.133333,-27.483333,0 70.933333,-24.966667,0</coordinates>
           </LinearRing>
         </outerBoundaryIs>
       </Polygon>
@@ -480,39 +427,8 @@
       </MultiGeometry>
     </Placemark>
     <Placemark>
-      <name>USCG NOTMAR 60391</name>
-      <description>USCG NOTMAR 60391  A) USCG  E) Gulf of America - Hazardous Space Operations --- On December 21, 2026, between 2100Z and 2255Z, rocket launching operations are scheduled to take place near Boca Chica, TX.  Back-up launch dates and times include the following: • 222100Z DEC 26 to 222255Z DEC 26  • 042100Z JAN 27 to 042255Z JAN 27  • 052100Z JAN 27 to 052255Z JAN 27 • 062100Z JAN 27 to 062255Z JAN 27 • 072100Z JAN 27 to 072255Z JAN 27 • Navigation hazards from rocket launching activity may include,</description>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>-97.066667,26.1,0 -97.216667,26.016667,0 -97.216667,25.966667,0 -97.083333,25.8,0 -96.783333,25.683333,0 -95.083333,25.033333,0 -94.133333,24.483333,0 -93.533333,24.333333,0 -92.866667,24.416667,0 -92.716667,24.75,0 -92.966667,25.2,0 -93.866667,25.516667,0 -95.4,25.7,0 -96.533333,26.033333,0 -96.816667,26.066667,0 -97.066667,26.1,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
-    </Placemark>
-    <Placemark>
-      <name>USCG NOTMAR 60396</name>
-      <description>USCG NOTMAR 60396  A) USCG  E) Gulf of America - Caribbean Sea --- Space launch operations, which may be hazardous to surface vessels, will be conducted within portions of the following hazard areas for Starship Flight 16:  A.  High Risk Hazard Area:  25-12-00N 092-58-00W,  25-31-00N 093-52-00W,  25-42-00N 095-24-00W,  26-02-00N 096-32-00W,  26-04-00N 096-49-00W,  26-06-00N 097-04-00W,  26-01-00N 097-13-00W,  25-58-00N 097-13-00W,  25-48-00N 097-05-00W,  25-41-00N 096-47-00W,  25-02-00N 095-05-0</description>
-      <MultiGeometry>
-        <Polygon>
-          <outerBoundaryIs>
-            <LinearRing>
-              <coordinates>-92.966667,25.2,0 -93.866667,25.516667,0 -95.4,25.7,0 -96.533333,26.033333,0 -96.816667,26.066667,0 -97.066667,26.1,0 -97.216667,26.016667,0 -97.216667,25.966667,0 -97.083333,25.8,0 -96.783333,25.683333,0 -95.083333,25.033333,0 -94.133333,24.483333,0 -93.533333,24.333333,0 -92.866667,24.416667,0 -92.716667,24.75,0 -92.966667,25.2,0</coordinates>
-            </LinearRing>
-          </outerBoundaryIs>
-        </Polygon>
-        <Polygon>
-          <outerBoundaryIs>
-            <LinearRing>
-              <coordinates>-97.216667,25.966667,0 -97.216667,26.016667,0 -97.066667,26.1,0 -96.816667,26.1,0 -95.2,26.016667,0 -93.483333,25.683333,0 -91.983333,25.183333,0 -88.866667,23.533333,0 -88.483333,23.35,0 -86.483333,22.516667,0 -85.116667,21.683333,0 -84.983333,21.633333,0 -84.533333,21.55,0 -83.816667,21.433333,0 -82.633333,20.983333,0 -81.7,20.716667,0 -83.233333,20.6,0 -84.9,21.1,0 -86.7,21.716667,0 -87.433333,21.983333,0 -89.316667,22.266667,0 -89.733333,22.266667,0 -91.683333,22.35,0 -93.483333,23.266667,0 -95.316667,24.6,0 -96.816667,25.633333,0 -97.083333,25.8,0 -97.216667,25.966667,0</coordinates>
-            </LinearRing>
-          </outerBoundaryIs>
-        </Polygon>
-      </MultiGeometry>
-    </Placemark>
-    <Placemark>
       <name>USCG NOTMAR 60401</name>
-      <description>USCG NOTMAR 60401  A) USCG  E) Gulf of America - Laguna Madre - Hazardous Space Operations --- Space reentry operations, which may be hazardous to surface vessels, may take place within portions of the following hazard area for Starship Flight 16:  A.  Reentry Hazard Area:  25-56-00N 097-09-00W,  25-56-00N 097-05-00W,  25-57-00N 096-28-00W,  25-59-00N 096-25-00W,  26-10-00N 096-22-00W,  26-20-00N 096-52-00W,  26-46-00N 097-28-00W,  26-36-00N 097-27-00W,  26-22-00N 097-13-00W,  26-14-00N 097-09-0</description>
+      <description>USCG NOTMAR 60401  A) USCG  E) Gulf of America - Laguna Madre - Hazardous Space Operations --- On: 2026-12-22 --- Space reentry operations, which may be hazardous to surface vessels, may take place within portions of the following hazard area for Starship Flight 16:  25-56-00N 097-09-00W,  25-56-00N 097-05-00W,  25-57-00N 096-28-00W,  25-59-00N 096-25-00W,  26-10-00N 096-22-00W,  26-20-00N 096-52-00W,  26-46-00N 097-28-00W,  26-36-00N 097-27-00W,  26-22-00N 097-13-00W,  26-14-00N 097-09-00W,  26</description>
       <Polygon>
         <outerBoundaryIs>
           <LinearRing>
@@ -549,30 +465,8 @@
       </MultiGeometry>
     </Placemark>
     <Placemark>
-      <name>USCG NOTMAR 60714</name>
-      <description>USCG NOTMAR 60714  A) USCG  E) Gulf of America – Safety Zone – Space Launch --- From: 2026-12-21 To: 2027-01-07 --- The U.S. Coast Guard Captain of the Port Corpus Christi is establishing a Safety Zone in the near shore region of the space launch hazard area in the Gulf of America.  The Safety Zone will be active on December 21, 2026, from 12:30 p.m. to 5:00 p.m., local time.  Back-up dates include December 22, 2026, and January 4 - 7, 2027, from 12:30 p.m. to 5:00 p.m., each day.  The Safety Zo</description>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>-97.152222,26.043333,0 -97.116667,26.05,0 -96.933944,26.13,0 -97.152222,26.043333,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
-    </Placemark>
-    <Placemark>
-      <name>USCG NOTMAR 60715</name>
-      <description>USCG NOTMAR 60715  A) USCG  E) South Bay – Safety Zone – Space Launch --- From: 2026-12-21 To: 2027-01-07 --- The U.S. Coast Guard Captain of the Port Corpus Christi is establishing a Safety Zone in South Bay.  The Safety Zone will be active on December 21, 2026, from 12:30 p.m. to 5:00 p.m., local time.  Back-up dates include December 22, 2026, and January 4 - 7, 2027, from 12:30 p.m. to 5:00 p.m., each day.  The Safety Zone consists of all navigable waters of South Bay, from the surface to bot</description>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>-97.171111,26.047222,0 -97.178889,26.042778,0 -97.181389,26.045833,0 -97.185,26.045833,0 -97.195278,26.035833,0 -97.210556,26.024722,0 -97.210833,26.009722,0 -97.189722,26.011111,0 -97.188333,26.016667,0 -97.176111,26.013333,0 -97.176389,26.008611,0 -97.175,26.011667,0 -97.169722,26.014722,0 -97.157222,26.0025,0 -97.155,26.004722,0 -97.171111,26.047222,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
-    </Placemark>
-    <Placemark>
       <name>USCG NOTMAR 60718</name>
-      <description>USCG NOTMAR 60718  A) USCG  E) Gulf of America - South Bay - Space Reentry Operation Safety Zone --- From: 2026-12-22 To: 2027-01-08 --- The U.S. Coast Guard Captain of the Port Corpus Christi is establishing a Safety Zone in portions of the Gulf of America and South Bay for space vehicle reentry operations.  The reentry and landing of Starship Flight 16 will take place approximately 22.5 hours after the initial launch.  The Safety Zone will be active for the reentry and landing on December 22, </description>
+      <description>USCG NOTMAR 60718  A) USCG  E) Gulf of America - South Bay - Space Reentry Operation Safety Zone --- On: 2026-12-22 --- The U.S. Coast Guard Captain of the Port Corpus Christi is establishing a Safety Zone in portions of the Gulf of America and South Bay for space vehicle reentry operations.  The reentry and landing of Starship Flight 16 will take place approximately 22.5 hours after the initial launch.  The Safety Zone will be active for the reentry and landing on December 22, 2026, from 12:00 </description>
       <Polygon>
         <outerBoundaryIs>
           <LinearRing>
