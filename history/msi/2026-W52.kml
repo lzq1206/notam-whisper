@@ -230,17 +230,6 @@
       </Polygon>
     </Placemark>
     <Placemark>
-      <name>HYDROPAC 3767/26</name>
-      <description>181841Z DEC 26  HYDROPAC 3767/26.  ARAFURA SEA.  GULF OF CARPENTARIA.  INDONESIA.  1. HAZARDOUS OPERATIONS, SPACE DEBRIS     211732Z TO 212337Z DEC     IN AREA BOUND BY     09-54.12S 137-20.34E, 09-31.50S 137-57.72E,     13-22.32S 140-22.14E, 13-45.18S 139-44.46E.  2. CANCEL THIS MSG 220001Z DEC 26.</description>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>137.339,-9.902,0 137.962,-9.525,0 140.369,-13.372,0 139.741,-13.753,0 137.339,-9.902,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
-    </Placemark>
-    <Placemark>
       <name>HYDROPAC 3754/26</name>
       <description>180950Z DEC 26  HYDROPAC 3754/26.  ARAFURA SEA.  GULF OF CARPENTARIA.  INDONESIA.  1. HAZARDOUS OPERATIONS, SPACE DEBRIS     1800Z TO 1930Z DAILY 21 THRU 23 DEC     IN AREA BOUND BY     09-54.00S 137-20.00E, 09-31.00S 137-57.00E,     13-23.00S 140-23.00E, 13-46.00S 139-45.00E.  2. CANCEL THIS MSG 232030Z DEC 26.</description>
       <Polygon>
@@ -270,17 +259,6 @@
           </outerBoundaryIs>
         </Polygon>
       </MultiGeometry>
-    </Placemark>
-    <Placemark>
-      <name>HYDROPAC 3752/26</name>
-      <description>180257Z DEC 26  HYDROPAC 3752/26.  GULF OF CARPENTARIA.  ARAFURA SEA.  AUSTRALIA.  1. HAZARDOUS OPERATIONS, SPACE DEBRIS     211737Z TO 212337Z DEC IN AREA BOUND BY     09-54.12S 137-20.34E, 09-31.50S 137-57.72E,     13-22.32S 140-22.14E, 13-45.18S 139-44.46E.  2. CANCEL HYDROPAC 3720/26.  3. CANCEL THIS MSG 220037Z DEC 26.</description>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>137.339,-9.902,0 137.962,-9.525,0 140.369,-13.372,0 139.741,-13.753,0 137.339,-9.902,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
     </Placemark>
     <Placemark>
       <name>HYDROPAC 3751/26</name>
@@ -442,17 +420,6 @@
       </Polygon>
     </Placemark>
     <Placemark>
-      <name>USCG NOTMAR 59905</name>
-      <description>USCG NOTMAR 59905  A) USCG  E) Hazardous operations will be conducted for STRATOLAUNCH, Operation Gaia Hazardous operation areas are bounded by the following coordinates and times:    Hazard Area A:  33.55N, -121.3833333W  34.78333333N, -123.2166667W  35.63333333N, -124.1166667W  35.81666667N, -124W  35.68333333N, -123.5666667W  34.96666667N, -122.5333333W  35.2N, -121.3W  35.2N, -120.9833333W  34.81666667N, -120.5666667W  33.96666667N, -120.8166667W    Hazard Times:                             </description>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>-121.383333,33.55,0 -123.216667,34.783333,0 -124.116667,35.633333,0 -124.0,35.816667,0 -123.566667,35.683333,0 -122.533333,34.966667,0 -121.3,35.2,0 -120.983333,35.2,0 -120.566667,34.816667,0 -120.816667,33.966667,0 -121.383333,33.55,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
-    </Placemark>
-    <Placemark>
       <name>USCG NOTMAR 60385</name>
       <description>USCG NOTMAR 60385  A) USCG  E) Hazardous operations will be conducted for Space X, Starlink g15-21 Launch Operations. Hazardous operation areas are bounded by the following coordinates and times:  Hazard Area A:   32.08333333N	-119.13333333W  32.5N	-119.3W  33.25N	-119.63333333W  34.2N	-120.1W  34.51666667N	-120.3W  34.66666667N	-120.63333333W  34.6N	-120.65W  34.45N	-120.61666667W  34.31666667N	-120.56666667W  32.08333333N	-119.15W  (TO BEGINNING)     Hazard Time:               191635Z DEC TO 1</description>
       <MultiGeometry>
@@ -582,6 +549,17 @@
       </Polygon>
     </Placemark>
     <Placemark>
+      <name>USCG NOTMAR 59905</name>
+      <description>USCG NOTMAR 59905  A) USCG  E) Hazardous operations will be conducted for STRATOLAUNCH, Operation Gaia Hazardous operation areas are bounded by the following coordinates and times:    Hazard Area A:  33.55N, -121.3833333W  34.78333333N, -123.2166667W  35.63333333N, -124.1166667W  35.81666667N, -124W  35.68333333N, -123.5666667W  34.96666667N, -122.5333333W  35.2N, -121.3W  35.2N, -120.9833333W  34.81666667N, -120.5666667W  33.96666667N, -120.8166667W    Hazard Times:                             </description>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>-121.383333,33.55,0 -123.216667,34.783333,0 -124.116667,35.633333,0 -124.0,35.816667,0 -123.566667,35.683333,0 -122.533333,34.966667,0 -121.3,35.2,0 -120.983333,35.2,0 -120.566667,34.816667,0 -120.816667,33.966667,0 -121.383333,33.55,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
       <name>NAVAREA IV 2016/26</name>
       <description>120947Z DEC 26  NAVAREA IV 2016/26.  NORTH ATLANTIC.  FLORIDA.  1. HAZARDOUS OPERATIONS, ROCKET LAUNCHING     190849Z TO 191216Z DEC, ALTERNATE     200822Z TO 201149Z, 210800Z TO 211127Z,     220745Z TO 221112Z, 230718Z TO 231045Z,     240656Z TO 241023Z AND     250641Z TO 251008Z DEC IN AREAS BOUND BY:     A. 28-37.05N 080-36.13W, 28-56.00N 080-12.00W,        28-52.00N 080-07.00W, 28-34.00N 080-21.00W,        28-28.48N 080-32.05W.     B. 31-39.00N 077-45.00W, 33-30.00N 075-33.00W,        33-37.</description>
       <MultiGeometry>
@@ -684,17 +662,6 @@
         <outerBoundaryIs>
           <LinearRing>
             <coordinates>83.616667,-41.283333,0 100.316667,-47.35,0 120.133333,-50.466667,0 141.033333,-49.916667,0 140.033333,-52.633333,0 119.0,-53.116667,0 99.183333,-50.0,0 82.75,-44.0,0 83.616667,-41.283333,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
-    </Placemark>
-    <Placemark>
-      <name>USCG NOTMAR 59435</name>
-      <description>USCG NOTMAR 59435  A) USCG  E) Space Operations/Safety Zone/Commercial (Safety)    From: 2026-12-14 To: 2026-12-21    Location:  15-27-36.000N/044-58-12.000W  05-15-00.000N/035-27-36.000W  02-56-24.000N/038-01-12.000W  13-01-12.000N/047-52-48.000W  15-27-36.000N/044-58-12.000W  Wallops Flight Facility, Wallops Island, Virginia, has advised that the areas in the Atlantic Ocean including the existing Danger Zone off Wallops Island and Chincoteague Inlet will be hazardous to navigation because of a</description>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>-44.97,15.46,0 -35.46,5.25,0 -38.02,2.94,0 -47.88,13.02,0 -44.97,15.46,0</coordinates>
           </LinearRing>
         </outerBoundaryIs>
       </Polygon>
