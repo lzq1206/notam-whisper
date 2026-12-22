@@ -1,5 +1,6 @@
 Launch Date and Time (UTC),Launch Site (Abbrv.),Latitude,Longitude,Launch Vehicle,Official Payload Name,Success,Launch Site (Full)
-2026 DEC 21 2113,Starbase,25.99677,-97.15799,Starship V3,Starship | Starlink Group 31-3 (Starship Flight 16),,"Orbital Launch Pad 2 / SpaceX Starbase, TX, USA"
+2026 DEC 22 2100,Plesetsk,62.925556,40.577778,Soyuz 2.1b Fregat,Soyuz 2.1b/Fregat | Kosmos (EKS 7/Tundra 7?),,"Unknown Pad / Plesetsk Cosmodrome, Russian Federation"
+2026 DEC 21 2113,Starbase,25.99677,-97.15799,Starship V3,Starship | Starlink Group 31-3 (Starship Flight 16),S,"Orbital Launch Pad 2 / SpaceX Starbase, TX, USA"
 2026 DEC 21 1837,JSLC,40.969117,100.343333,Kuaizhou 1A,CentiSpace-1 Group 07-01 & 02,S,"Launch Area 95A / Jiuquan Satellite Launch Center, People's Republic of China"
 2026 DEC 21 0046,LC-1,19.597275,110.930753,Long March 8A,SatNet LEO Group 32,S,"Commercial LC-1 / Wenchang Space Launch Site, People's Republic of China"
 2026 DEC 19 1118,CCSFS,28.56194122,-80.57735736,Falcon 9 Block 5,Amazon Leo (LF-04),S,"Space Launch Complex 40 / Cape Canaveral SFS, FL, USA"
