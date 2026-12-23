@@ -427,17 +427,6 @@
       </MultiGeometry>
     </Placemark>
     <Placemark>
-      <name>USCG NOTMAR 60401</name>
-      <description>USCG NOTMAR 60401  A) USCG  E) Gulf of America - Laguna Madre - Hazardous Space Operations --- On: 2026-12-22 --- Space reentry operations, which may be hazardous to surface vessels, may take place within portions of the following hazard area for Starship Flight 16:  25-56-00N 097-09-00W,  25-56-00N 097-05-00W,  25-57-00N 096-28-00W,  25-59-00N 096-25-00W,  26-10-00N 096-22-00W,  26-20-00N 096-52-00W,  26-46-00N 097-28-00W,  26-36-00N 097-27-00W,  26-22-00N 097-13-00W,  26-14-00N 097-09-00W,  26</description>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>-97.15,25.933333,0 -97.083333,25.933333,0 -96.466667,25.95,0 -96.416667,25.983333,0 -96.366667,26.166667,0 -96.866667,26.333333,0 -97.466667,26.766667,0 -97.45,26.6,0 -97.216667,26.366667,0 -97.15,26.233333,0 -97.133333,26.1,0 -97.15,26.066667,0 -97.183333,26.05,0 -97.216667,26.016667,0 -97.2,25.966667,0 -97.15,25.933333,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
-    </Placemark>
-    <Placemark>
       <name>USCG NOTMAR 60452</name>
       <description>USCG NOTMAR 60452  A) USCG  E) Hazardous operations will be conducted for Space X, Starlink g15-19 Launch Operations. Hazardous operation areas are bounded by the following coordinates and times:  Hazard Area A:   32.08333333N, -119.13333333W  32.5N,  -119.3W  33.25N, -119.63333333W  34.2N, -120.1W  34.51666667N, -120.3W  34.66666667N, -120.63333333W  34.6N, -120.65W  34.45N, -120.61666667W  34.31666667N, -120.56666667W  32.08333333N, -119.15W (TO BEGINNING)    Hazard Time:              222016Z </description>
       <MultiGeometry>
@@ -463,17 +452,6 @@
           </outerBoundaryIs>
         </Polygon>
       </MultiGeometry>
-    </Placemark>
-    <Placemark>
-      <name>USCG NOTMAR 60718</name>
-      <description>USCG NOTMAR 60718  A) USCG  E) Gulf of America - South Bay - Space Reentry Operation Safety Zone --- On: 2026-12-22 --- The U.S. Coast Guard Captain of the Port Corpus Christi is establishing a Safety Zone in portions of the Gulf of America and South Bay for space vehicle reentry operations.  The reentry and landing of Starship Flight 16 will take place approximately 22.5 hours after the initial launch.  The Safety Zone will be active for the reentry and landing on December 22, 2026, from 12:00 </description>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>-97.181667,25.95,0 -97.2,25.966667,0 -97.216667,26.016667,0 -97.183333,26.05,0 -97.15,26.066667,0 -97.133333,26.1,0 -97.15,26.233333,0 -97.2,26.316667,0 -97.3,26.65,0 -97.0,26.433333,0 -97.181667,25.95,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
     </Placemark>
     <Placemark>
       <name>USCG NOTMAR 60824</name>

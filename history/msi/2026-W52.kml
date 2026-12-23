@@ -416,17 +416,6 @@
       </MultiGeometry>
     </Placemark>
     <Placemark>
-      <name>USCG NOTMAR 60401</name>
-      <description>USCG NOTMAR 60401  A) USCG  E) Gulf of America - Laguna Madre - Hazardous Space Operations --- On: 2026-12-22 --- Space reentry operations, which may be hazardous to surface vessels, may take place within portions of the following hazard area for Starship Flight 16:  25-56-00N 097-09-00W,  25-56-00N 097-05-00W,  25-57-00N 096-28-00W,  25-59-00N 096-25-00W,  26-10-00N 096-22-00W,  26-20-00N 096-52-00W,  26-46-00N 097-28-00W,  26-36-00N 097-27-00W,  26-22-00N 097-13-00W,  26-14-00N 097-09-00W,  26</description>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>-97.15,25.933333,0 -97.083333,25.933333,0 -96.466667,25.95,0 -96.416667,25.983333,0 -96.366667,26.166667,0 -96.866667,26.333333,0 -97.466667,26.766667,0 -97.45,26.6,0 -97.216667,26.366667,0 -97.15,26.233333,0 -97.133333,26.1,0 -97.15,26.066667,0 -97.183333,26.05,0 -97.216667,26.016667,0 -97.2,25.966667,0 -97.15,25.933333,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
-    </Placemark>
-    <Placemark>
       <name>USCG NOTMAR 60452</name>
       <description>USCG NOTMAR 60452  A) USCG  E) Hazardous operations will be conducted for Space X, Starlink g15-19 Launch Operations. Hazardous operation areas are bounded by the following coordinates and times:  Hazard Area A:   32.08333333N, -119.13333333W  32.5N,  -119.3W  33.25N, -119.63333333W  34.2N, -120.1W  34.51666667N, -120.3W  34.66666667N, -120.63333333W  34.6N, -120.65W  34.45N, -120.61666667W  34.31666667N, -120.56666667W  32.08333333N, -119.15W (TO BEGINNING)    Hazard Time:              222016Z </description>
       <MultiGeometry>
@@ -452,6 +441,17 @@
           </outerBoundaryIs>
         </Polygon>
       </MultiGeometry>
+    </Placemark>
+    <Placemark>
+      <name>USCG NOTMAR 60401</name>
+      <description>USCG NOTMAR 60401  A) USCG  E) Gulf of America - Laguna Madre - Hazardous Space Operations --- On: 2026-12-22 --- Space reentry operations, which may be hazardous to surface vessels, may take place within portions of the following hazard area for Starship Flight 16:  25-56-00N 097-09-00W,  25-56-00N 097-05-00W,  25-57-00N 096-28-00W,  25-59-00N 096-25-00W,  26-10-00N 096-22-00W,  26-20-00N 096-52-00W,  26-46-00N 097-28-00W,  26-36-00N 097-27-00W,  26-22-00N 097-13-00W,  26-14-00N 097-09-00W,  26</description>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>-97.15,25.933333,0 -97.083333,25.933333,0 -96.466667,25.95,0 -96.416667,25.983333,0 -96.366667,26.166667,0 -96.866667,26.333333,0 -97.466667,26.766667,0 -97.45,26.6,0 -97.216667,26.366667,0 -97.15,26.233333,0 -97.133333,26.1,0 -97.15,26.066667,0 -97.183333,26.05,0 -97.216667,26.016667,0 -97.2,25.966667,0 -97.15,25.933333,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
     </Placemark>
     <Placemark>
       <name>USCG NOTMAR 60718</name>
@@ -555,17 +555,6 @@
         <outerBoundaryIs>
           <LinearRing>
             <coordinates>-97.171111,26.047222,0 -97.178889,26.042778,0 -97.181389,26.045833,0 -97.185,26.045833,0 -97.195278,26.035833,0 -97.210556,26.024722,0 -97.210833,26.009722,0 -97.189722,26.011111,0 -97.188333,26.016667,0 -97.176111,26.013333,0 -97.176389,26.008611,0 -97.175,26.011667,0 -97.169722,26.014722,0 -97.157222,26.0025,0 -97.155,26.004722,0 -97.171111,26.047222,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
-    </Placemark>
-    <Placemark>
-      <name>USCG NOTMAR 59905</name>
-      <description>USCG NOTMAR 59905  A) USCG  E) Hazardous operations will be conducted for STRATOLAUNCH, Operation Gaia Hazardous operation areas are bounded by the following coordinates and times:    Hazard Area A:  33.55N, -121.3833333W  34.78333333N, -123.2166667W  35.63333333N, -124.1166667W  35.81666667N, -124W  35.68333333N, -123.5666667W  34.96666667N, -122.5333333W  35.2N, -121.3W  35.2N, -120.9833333W  34.81666667N, -120.5666667W  33.96666667N, -120.8166667W    Hazard Times:                             </description>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>-121.383333,33.55,0 -123.216667,34.783333,0 -124.116667,35.633333,0 -124.0,35.816667,0 -123.566667,35.683333,0 -122.533333,34.966667,0 -121.3,35.2,0 -120.983333,35.2,0 -120.566667,34.816667,0 -120.816667,33.966667,0 -121.383333,33.55,0</coordinates>
           </LinearRing>
         </outerBoundaryIs>
       </Polygon>
