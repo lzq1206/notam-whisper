@@ -190,17 +190,6 @@
       </Polygon>
     </Placemark>
     <Placemark>
-      <name>HYDROPAC 3754/26</name>
-      <description>180950Z DEC 26  HYDROPAC 3754/26.  ARAFURA SEA.  GULF OF CARPENTARIA.  INDONESIA.  1. HAZARDOUS OPERATIONS, SPACE DEBRIS     1800Z TO 1930Z DAILY 21 THRU 23 DEC     IN AREA BOUND BY     09-54.00S 137-20.00E, 09-31.00S 137-57.00E,     13-23.00S 140-23.00E, 13-46.00S 139-45.00E.  2. CANCEL THIS MSG 232030Z DEC 26.</description>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>137.333333,-9.9,0 137.95,-9.516667,0 140.383333,-13.383333,0 139.75,-13.766667,0 137.333333,-9.9,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
-    </Placemark>
-    <Placemark>
       <name>HYDROPAC 3753/26</name>
       <description>180350Z DEC 26  HYDROPAC 3753/26.  SOUTH PACIFIC.  1. HAZARDOUS OPERATIONS, ROCKET LAUNCHING     A. 1043Z TO 1159Z DAILY 23 DEC THRU 22 JAN 27        IN AREA BOUND BY        33-40.00S 112-40.00W, 34-28.00S 111-54.00W,        48-44.00S 150-12.00W, 47-49.00S 150-31.00W.     B. 1233Z TO 1349Z DAILY 23 DEC THRU 22 JAN 27        IN AREA BOUND BY        15-00.00S 117-46.00W, 15-46.00S 116-50.00W,        19-33.00S 120-14.00W, 18-46.00S 121-10.00W.  2.  CANCEL THIS MSG 230059Z JAN 27.</description>
       <MultiGeometry>
@@ -503,28 +492,6 @@
         <outerBoundaryIs>
           <LinearRing>
             <coordinates>91.516667,-13.266667,0 93.2,-13.616667,0 87.116667,-38.433333,0 85.016667,-38.033333,0 91.516667,-13.266667,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
-    </Placemark>
-    <Placemark>
-      <name>USCG NOTMAR 60401</name>
-      <description>USCG NOTMAR 60401  A) USCG  E) Gulf of America - Laguna Madre - Hazardous Space Operations --- On: 2026-12-22 --- Space reentry operations, which may be hazardous to surface vessels, may take place within portions of the following hazard area for Starship Flight 16:  25-56-00N 097-09-00W,  25-56-00N 097-05-00W,  25-57-00N 096-28-00W,  25-59-00N 096-25-00W,  26-10-00N 096-22-00W,  26-20-00N 096-52-00W,  26-46-00N 097-28-00W,  26-36-00N 097-27-00W,  26-22-00N 097-13-00W,  26-14-00N 097-09-00W,  26</description>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>-97.15,25.933333,0 -97.083333,25.933333,0 -96.466667,25.95,0 -96.416667,25.983333,0 -96.366667,26.166667,0 -96.866667,26.333333,0 -97.466667,26.766667,0 -97.45,26.6,0 -97.216667,26.366667,0 -97.15,26.233333,0 -97.133333,26.1,0 -97.15,26.066667,0 -97.183333,26.05,0 -97.216667,26.016667,0 -97.2,25.966667,0 -97.15,25.933333,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
-    </Placemark>
-    <Placemark>
-      <name>USCG NOTMAR 60718</name>
-      <description>USCG NOTMAR 60718  A) USCG  E) Gulf of America - South Bay - Space Reentry Operation Safety Zone --- On: 2026-12-22 --- The U.S. Coast Guard Captain of the Port Corpus Christi is establishing a Safety Zone in portions of the Gulf of America and South Bay for space vehicle reentry operations.  The reentry and landing of Starship Flight 16 will take place approximately 22.5 hours after the initial launch.  The Safety Zone will be active for the reentry and landing on December 22, 2026, from 12:00 </description>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>-97.181667,25.95,0 -97.2,25.966667,0 -97.216667,26.016667,0 -97.183333,26.05,0 -97.15,26.066667,0 -97.133333,26.1,0 -97.15,26.233333,0 -97.2,26.316667,0 -97.3,26.65,0 -97.0,26.433333,0 -97.181667,25.95,0</coordinates>
           </LinearRing>
         </outerBoundaryIs>
       </Polygon>
