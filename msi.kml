@@ -137,6 +137,17 @@
       </MultiGeometry>
     </Placemark>
     <Placemark>
+      <name>HYDROPAC 3826/26</name>
+      <description>240912Z DEC 26  HYDROPAC 3826/26.  SOUTH PACIFIC.  PAPUA NEW GUINEA.  1. HAZARDOUS OPERATIONS, SPACE DEBRIS     270001Z TO 270600Z DEC     IN AREA BOUND BY     05-53.60S 162-24.92E, 03-24.63S 160-19.07E,     02-56.60S 160-52.02E, 05-25.65S 162-57.90E.  2. CANCEL THIS MSG 270700Z DEC 26.</description>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>162.415333,-5.893333,0 160.317833,-3.4105,0 160.867,-2.943333,0 162.965,-5.4275,0 162.415333,-5.893333,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
       <name>HYDROPAC 3799/26</name>
       <description>220506Z DEC 26  HYDROPAC 3799/26.  EASTERN INDIAN OCEAN.  SOUTH PACIFIC.  TASMANIA.  1. HAZARDOUS OPERATIONS, SPACE DEBRIS     2100Z TO 0900Z DAILY 22 THRU 26 DEC     IN AREA BOUND BY     55-12.00S 162-28.00E, 50-00.27S 154-09.10E,     44-50.00S 146-43.00E, 44-17.00S 147-40.00E,     49-23.50S 155-08.62E, 54-16.42S 163-00.00E,     54-49.08S 163-00.00E.  2. CANCEL THIS MSG 271000Z DEC 26.</description>
       <Polygon>
@@ -196,17 +207,6 @@
         <outerBoundaryIs>
           <LinearRing>
             <coordinates>-122.733333,-27.983333,0 -120.716667,-27.15,0 -115.066667,-38.35,0 -107.366667,-49.15,0 -95.566667,-59.15,0 -99.083333,-59.966667,0 -114.216667,-44.566667,0 -122.733333,-27.983333,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
-    </Placemark>
-    <Placemark>
-      <name>HYDROPAC 3754/26</name>
-      <description>180950Z DEC 26  HYDROPAC 3754/26.  ARAFURA SEA.  GULF OF CARPENTARIA.  INDONESIA.  1. HAZARDOUS OPERATIONS, SPACE DEBRIS     1800Z TO 1930Z DAILY 21 THRU 23 DEC     IN AREA BOUND BY     09-54.00S 137-20.00E, 09-31.00S 137-57.00E,     13-23.00S 140-23.00E, 13-46.00S 139-45.00E.  2. CANCEL THIS MSG 232030Z DEC 26.</description>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>137.333333,-9.9,0 137.95,-9.516667,0 140.383333,-13.383333,0 139.75,-13.766667,0 137.333333,-9.9,0</coordinates>
           </LinearRing>
         </outerBoundaryIs>
       </Polygon>
