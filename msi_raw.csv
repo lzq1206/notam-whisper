@@ -3654,7 +3654,7 @@ Hazardous operations space debris daily from December 20, 2026 to January 8, 202
 08-48N 154-06E"
 USCG NOTMAR 60385,USCG NOTMAR,2026-12-19T16:35:00Z,2026-12-29T23:18:00Z,"USCG NOTMAR 60385
 A) USCG
-E) Hazardous operations will be conducted for Space X, Starlink g15-19 Launch Operations. Hazardous operation areas are bounded by the following coordinates and times:
+E) Hazardous operations will be conducted for Space X, Starlink g15-21 Launch Operations. Hazardous operation areas are bounded by the following coordinates and times:
 Hazard Area A: 
 32.08333333N, -119.13333333W
 32.5N, -119.3W
@@ -3728,7 +3728,7 @@ Hazard Times:
 291835Z DEC TO 292318Z DEC 2026---- (BACKUP DAY) 
 
 Mariners are advised to remain clear of these areas for the duration of operations. For more details or comments contact Space X at regulatory@spacex.com or on VHF-FM Chan. 05, 06 or 16."
-USCG NOTMAR 60452,USCG NOTMAR,2026-12-22T20:16:00Z,2026-12-28T23:33:00Z,"USCG NOTMAR 60452
+USCG NOTMAR 60452,USCG NOTMAR,2026-12-22T20:16:00Z,2027-01-02T22:21:00Z,"USCG NOTMAR 60452
 A) USCG
 E) Hazardous operations will be conducted for Space X, Starlink g15-19 Launch Operations. Hazardous operation areas are bounded by the following coordinates and times:
 Hazard Area A: 
@@ -3751,6 +3751,11 @@ Hazard Time:
 261919Z DEC TO 262342Z DEC 2026---- (BACKUP DAY) 
 271904Z DEC TO 272327Z DEC 2026---- (BACKUP DAY) 
 281850Z DEC TO 282313Z DEC 2026---- (BACKUP DAY) 
+291836Z DEC TO 292259Z DEC 2026---- (BACKUP DAY) 
+301821Z DEC TO 302244Z DEC 2026---- (PRIMARY) 
+311807Z DEC TO 312230Z DEC 2026---- (BACKUP DAY) 
+011752Z JAN TO 012215Z JAN 2027---- (BACKUP DAY) 
+021738Z JAN TO 022201Z JAN 2027---- (BACKUP DAY) 
 
 Hazard Area B:
 30.76666667N, -118.25W
@@ -3768,6 +3773,11 @@ Hazard Time:
 261919Z DEC TO 262343Z DEC 2026---- (BACKUP DAY) 
 271904Z DEC TO 272328Z DEC 2026---- (BACKUP DAY) 
 281850Z DEC TO 282314Z DEC 2026---- (BACKUP DAY) 
+291836Z DEC TO 292259Z DEC 2026---- (BACKUP DAY) 
+301821Z DEC TO 302245Z DEC 2026---- (PRIMARY) 
+311807Z DEC TO 312231Z DEC 2026---- (BACKUP DAY) 
+011752Z JAN TO 012216Z JAN 2027---- (BACKUP DAY) 
+021738Z JAN TO 022202Z JAN 2027---- (BACKUP DAY) 
 
 Hazard Area C:
 29.03333333N, -117.98333333W
@@ -3790,6 +3800,11 @@ Hazard Time:
 261919Z DEC TO 270002Z DEC 2026---- (BACKUP DAY) 
 271904Z DEC TO 272347Z DEC 2026---- (BACKUP DAY) 
 281850Z DEC TO 282333Z DEC 2026---- (BACKUP DAY) 
+291836Z DEC TO 292259Z DEC 2026---- (BACKUP DAY) 
+301821Z DEC TO 302304Z DEC 2026---- (PRIMARY) 
+311807Z DEC TO 312250Z DEC 2026---- (BACKUP DAY) 
+011752Z JAN TO 012235Z JAN 2027---- (BACKUP DAY) 
+021738Z JAN TO 022221Z JAN 2027---- (BACKUP DAY) 
 
 Mariners are advised to remain clear of these areas for the duration of operations. For more details or comments contact Space X at regulatory@spacex.com or on VHF-FM Chan. 05, 06 or 16."
 USCG NOTMAR 60824,USCG NOTMAR,2026-12-28T01:48:00Z,2027-01-03T05:08:00Z,"USCG NOTMAR 60824
