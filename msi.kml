@@ -137,6 +137,17 @@
       </MultiGeometry>
     </Placemark>
     <Placemark>
+      <name>HYDROPAC 3836/26</name>
+      <description>250422Z DEC 26  HYDROPAC 3836/26.  SOUTH PACIFIC.  1. HAZARDOUS OPERATIONS, SPACE DEBRIS     302008Z TO 310046Z DEC,     311954Z DEC TO 010032Z JAN,     011939Z TO 020017Z AND     021925Z TO 030003Z JAN 27 IN AREA BOUND BY     27-59.00S 122-44.00W, 27-09.00S 120-43.00W,     38-21.00S 115-04.00W, 49-09.00S 107-22.00W,     59-09.00S 095-34.00W, 59-58.00S 099-05.00W,     44-34.00S 114-13.00W.  2. CANCEL THIS MSG 030103Z JAN 27.</description>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>-122.733333,-27.983333,0 -120.716667,-27.15,0 -115.066667,-38.35,0 -107.366667,-49.15,0 -95.566667,-59.15,0 -99.083333,-59.966667,0 -114.216667,-44.566667,0 -122.733333,-27.983333,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
+    </Placemark>
+    <Placemark>
       <name>HYDROPAC 3826/26</name>
       <description>240912Z DEC 26  HYDROPAC 3826/26.  SOUTH PACIFIC.  PAPUA NEW GUINEA.  1. HAZARDOUS OPERATIONS, SPACE DEBRIS     270001Z TO 270600Z DEC     IN AREA BOUND BY     05-53.60S 162-24.92E, 03-24.63S 160-19.07E,     02-56.60S 160-52.02E, 05-25.65S 162-57.90E.  2. CANCEL THIS MSG 270700Z DEC 26.</description>
       <Polygon>
