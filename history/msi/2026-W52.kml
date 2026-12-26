@@ -668,46 +668,8 @@
       </MultiGeometry>
     </Placemark>
     <Placemark>
-      <name>NAVAREA XII 887/26</name>
-      <description>122122Z DEC 26  NAVAREA XII 887/26.  NORTH PACIFIC.  CALIFORNIA.  1. HAZARDOUS OPERATIONS, ROCKET LAUNCHING:     A. 191635Z TO 192058Z DEC, ALTERNATE        202045Z TO 210108Z, 212030Z TO 220053Z,        222016Z TO 230039Z, 232002Z TO 240025Z,        241947Z TO 250010Z AND        251933Z TO 252356Z DEC IN AREA BOUND BY        32-05.00N 119-08.00W, 32-30.00N 119-18.00W,        33-15.00N 119-38.00W, 34-12.00N 120-06.00W,        34-31.00N 120-18.00W, 34-40.00N 120-38.00W,        34-36.00N 120-39.00</description>
-      <MultiGeometry>
-        <Polygon>
-          <outerBoundaryIs>
-            <LinearRing>
-              <coordinates>-119.133333,32.083333,0 -119.3,32.5,0 -119.633333,33.25,0 -120.1,34.2,0 -120.3,34.516667,0 -120.633333,34.666667,0 -120.65,34.6,0 -120.616667,34.45,0 -120.566667,34.316667,0 -119.15,32.083333,0 -119.133333,32.083333,0</coordinates>
-            </LinearRing>
-          </outerBoundaryIs>
-        </Polygon>
-        <Polygon>
-          <outerBoundaryIs>
-            <LinearRing>
-              <coordinates>-118.25,30.766667,0 -118.783333,31.383333,0 -118.516667,30.433333,0 -118.2,29.583333,0 -117.9,29.866667,0 -117.65,29.8,0 -118.25,30.766667,0</coordinates>
-            </LinearRing>
-          </outerBoundaryIs>
-        </Polygon>
-        <Polygon>
-          <outerBoundaryIs>
-            <LinearRing>
-              <coordinates>-117.983333,29.033333,0 -118.033333,29.25,0 -118.133333,29.4,0 -118.2,29.583333,0 -117.9,29.866667,0 -117.65,29.8,0 -117.266667,29.6,0 -117.316667,28.833333,0 -117.316667,28.25,0 -117.35,28.266667,0 -117.816667,28.833333,0 -117.983333,29.033333,0</coordinates>
-            </LinearRing>
-          </outerBoundaryIs>
-        </Polygon>
-      </MultiGeometry>
-    </Placemark>
-    <Placemark>
       <name>HYDROPAC 3739/26</name>
       <description>152153Z DEC 26  HYDROPAC 3739/26.  SOUTH PACIFIC.  1. HAZARDOUS OPERATIONS, SPACE DEBRIS     222203Z TO 230241Z, 232149Z TO 240227Z,     242134Z TO 250212Z, 252120Z TO 260158Z,     262106Z TO 270144Z, 272051Z TO 280129Z     AND 282037Z TO 290115Z DEC     IN AREA BOUND BY     27-59.00S 122-44.00W, 27-09.00S 120-43.00W,     38-21.00S 115-04.00W, 49-09.00S 107-22.00W,     59-09.00S 095-34.00W, 59-58.00S 099-05.00W,     44-34.00S 114-13.00W.  2. CANCEL THIS MSG 290215Z DEC 26.</description>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>-122.733333,-27.983333,0 -120.716667,-27.15,0 -115.066667,-38.35,0 -107.366667,-49.15,0 -95.566667,-59.15,0 -99.083333,-59.966667,0 -114.216667,-44.566667,0 -122.733333,-27.983333,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
-    </Placemark>
-    <Placemark>
-      <name>HYDROPAC 3697/26</name>
-      <description>122046Z DEC 26  HYDROPAC 3697/26.  SOUTH PACIFIC.  1. HAZARDOUS OPERATIONS, SPACE DEBRIS     191822Z TO 192300Z, 202232Z TO 210310Z,     212217Z TO 220255Z, 222203Z TO 230241Z,     232149Z TO 240227Z, 242134Z TO 250212Z,     AND 252120Z TO 260158Z DEC     IN AREA BOUND BY     27-59.00S 122-44.00W, 27-09.00S 120-43.00W,     38-21.00S 115-04.00W, 49-09.00S 107-22.00W,     59-09.00S 095-34.00W, 59-58.00S 099-05.00W,     44-34.00S 114-13.00W.  2. CANCEL HYDROPAC 3673/26.  3. CANCEL THIS MSG 260258Z </description>
       <Polygon>
         <outerBoundaryIs>
           <LinearRing>
