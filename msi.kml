@@ -99,33 +99,6 @@
       </MultiGeometry>
     </Placemark>
     <Placemark>
-      <name>NAVAREA XII 902/26</name>
-      <description>201729Z DEC 26  NAVAREA XII 902/26.  NORTH PACIFIC.  CALIFORNIA.  1. HAZARDOUS OPERATIONS, ROCKET LAUNCHING     A. 232002Z TO 240025Z DEC, ALTERNATE        241947Z TO 250010Z, 251933Z TO 252356Z,        261918Z TO 262341Z, 271904Z TO 272327Z,        281850Z TO 282313Z, AND 291835Z TO 292258Z        IN AREA BOUND BY        34-19.00N 120-34.00W, 34-27.00N 120-37.00W,        34-36.00N 120-39.00W, 34-40.00N 120-38.00W,        34-31.00N 120-18.00W, 34-12.00N 120-06.00W,        33-15.00N 119-38.00W, 3</description>
-      <MultiGeometry>
-        <Polygon>
-          <outerBoundaryIs>
-            <LinearRing>
-              <coordinates>-120.566667,34.316667,0 -120.616667,34.45,0 -120.65,34.6,0 -120.633333,34.666667,0 -120.3,34.516667,0 -120.1,34.2,0 -119.633333,33.25,0 -119.3,32.5,0 -119.133333,32.083333,0 -119.15,32.083333,0 -120.566667,34.316667,0</coordinates>
-            </LinearRing>
-          </outerBoundaryIs>
-        </Polygon>
-        <Polygon>
-          <outerBoundaryIs>
-            <LinearRing>
-              <coordinates>-118.516667,30.433333,0 -118.783333,31.383333,0 -118.25,30.766667,0 -117.65,29.8,0 -117.9,29.866667,0 -118.2,29.583333,0 -118.516667,30.433333,0</coordinates>
-            </LinearRing>
-          </outerBoundaryIs>
-        </Polygon>
-        <Polygon>
-          <outerBoundaryIs>
-            <LinearRing>
-              <coordinates>-118.033333,29.25,0 -118.133333,29.4,0 -118.2,29.583333,0 -117.9,29.866667,0 -117.65,29.8,0 -117.266667,29.6,0 -117.316667,28.833333,0 -117.316667,28.25,0 -117.35,28.266667,0 -117.816667,28.833333,0 -117.983333,29.033333,0 -118.033333,29.25,0</coordinates>
-            </LinearRing>
-          </outerBoundaryIs>
-        </Polygon>
-      </MultiGeometry>
-    </Placemark>
-    <Placemark>
       <name>NAVAREA XII 745/26</name>
       <description>221200Z OCT 26  NAVAREA XII 745/26.  NORTH PACIFIC.  HAWAII.  1. INTERMITTENT MISSILE FIRING OPERATIONS CONDUCTED     BY THE PACIFIC MISSILE RANGE FACILITY (PMRF),     BARKING SANDS, KAUAI, HAWAII, IN WHISKEY     188 (W-188) OPERATING AREA. OPERATIONS ARE     CONDUCTED PERIODICALLY THROUGHOUT EACH WEEK     IN AREA BOUND BY     22-00.00N 159-51.00W, 22-00.00N 160-00.00W,     22-04.00N 160-06.00W, 21-59.50N 160-21.00W,     22-05.00N 161-35.00W, 22-45.00N 161-25.00W,     22-56.00N 161-49.00W, 23-34</description>
       <Polygon>
@@ -166,39 +139,6 @@
     <Placemark>
       <name>HYDROPAC 3836/26</name>
       <description>250422Z DEC 26  HYDROPAC 3836/26.  SOUTH PACIFIC.  1. HAZARDOUS OPERATIONS, SPACE DEBRIS     302008Z TO 310046Z DEC,     311954Z DEC TO 010032Z JAN,     011939Z TO 020017Z AND     021925Z TO 030003Z JAN 27 IN AREA BOUND BY     27-59.00S 122-44.00W, 27-09.00S 120-43.00W,     38-21.00S 115-04.00W, 49-09.00S 107-22.00W,     59-09.00S 095-34.00W, 59-58.00S 099-05.00W,     44-34.00S 114-13.00W.  2. CANCEL THIS MSG 030103Z JAN 27.</description>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>-122.733333,-27.983333,0 -120.716667,-27.15,0 -115.066667,-38.35,0 -107.366667,-49.15,0 -95.566667,-59.15,0 -99.083333,-59.966667,0 -114.216667,-44.566667,0 -122.733333,-27.983333,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
-    </Placemark>
-    <Placemark>
-      <name>HYDROPAC 3826/26</name>
-      <description>240912Z DEC 26  HYDROPAC 3826/26.  SOUTH PACIFIC.  PAPUA NEW GUINEA.  1. HAZARDOUS OPERATIONS, SPACE DEBRIS     270001Z TO 270600Z DEC     IN AREA BOUND BY     05-53.60S 162-24.92E, 03-24.63S 160-19.07E,     02-56.60S 160-52.02E, 05-25.65S 162-57.90E.  2. CANCEL THIS MSG 270700Z DEC 26.</description>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>162.415333,-5.893333,0 160.317833,-3.4105,0 160.867,-2.943333,0 162.965,-5.4275,0 162.415333,-5.893333,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
-    </Placemark>
-    <Placemark>
-      <name>HYDROPAC 3799/26</name>
-      <description>220506Z DEC 26  HYDROPAC 3799/26.  EASTERN INDIAN OCEAN.  SOUTH PACIFIC.  TASMANIA.  1. HAZARDOUS OPERATIONS, SPACE DEBRIS     2100Z TO 0900Z DAILY 22 THRU 26 DEC     IN AREA BOUND BY     55-12.00S 162-28.00E, 50-00.27S 154-09.10E,     44-50.00S 146-43.00E, 44-17.00S 147-40.00E,     49-23.50S 155-08.62E, 54-16.42S 163-00.00E,     54-49.08S 163-00.00E.  2. CANCEL THIS MSG 271000Z DEC 26.</description>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>162.466667,-55.2,0 154.151667,-50.0045,0 146.716667,-44.833333,0 147.666667,-44.283333,0 155.143667,-49.391667,0 163.0,-54.273667,0 163.0,-54.818,0 162.466667,-55.2,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
-    </Placemark>
-    <Placemark>
-      <name>HYDROPAC 3794/26</name>
-      <description>211435Z DEC 26  HYDROPAC 3794/26.  SOUTH PACIFIC.  1. HAZARDOUS OPERATIONS, SPACE DEBRIS     232149Z TO 240227Z, 242134Z TO 250212Z,     252120Z TO 260158Z, 262105Z TO 270143Z,     272051Z TO 280129Z, 282037Z TO 290115Z     AND 292022Z TO 300100Z DEC IN AREA BOUND BY     27-59.00S 122-44.00W, 27-09.00S 120-43.00W,     38-21.00S 115-04.00W, 49-09.00S 107-22.00W,     59-09.00S 095-34.00W, 59-58.00S 099-05.00W,     44-34.00S 114-13.00W.  2. CANCEL HYDROPAC 3777/26.  3. CANCEL THIS MSG 300200Z DEC 2</description>
       <Polygon>
         <outerBoundaryIs>
           <LinearRing>
