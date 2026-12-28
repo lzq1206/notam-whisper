@@ -25,26 +25,6 @@
       </Polygon>
     </Placemark>
     <Placemark>
-      <name>NAVAREA IV 2028/26</name>
-      <description>180350Z DEC 26  NAVAREA IV 2028/26.  NORTH ATLANTIC.  1. HAZARDOUS OPERATIONS, ROCKET LAUNCHING     0844Z TO 1014Z DAILY 23 DEC THRU 22 JAN 27     IN AREAS BOUND BY:     A. 08-08.00N 049-20.00W, 08-06.00N 049-18.00W,        07-33.00N 049-57.00W, 07-35.00N 049-59.00W.     B. 18-13.00N 039-42.00W, 18-02.00N 039-30.00W,        15-46.00N 041-55.00W, 15-58.00N 042-07.00W.  2. CANCEL THIS MSG 221114Z JAN 27.</description>
-      <MultiGeometry>
-        <Polygon>
-          <outerBoundaryIs>
-            <LinearRing>
-              <coordinates>-49.333333,8.133333,0 -49.3,8.1,0 -49.95,7.55,0 -49.983333,7.583333,0 -49.333333,8.133333,0</coordinates>
-            </LinearRing>
-          </outerBoundaryIs>
-        </Polygon>
-        <Polygon>
-          <outerBoundaryIs>
-            <LinearRing>
-              <coordinates>-39.7,18.216667,0 -39.5,18.033333,0 -41.916667,15.766667,0 -42.116667,15.966667,0 -39.7,18.216667,0</coordinates>
-            </LinearRing>
-          </outerBoundaryIs>
-        </Polygon>
-      </MultiGeometry>
-    </Placemark>
-    <Placemark>
       <name>NAVAREA XII 907/26</name>
       <description>210216Z DEC 26  NAVAREA XII 907/26.  NORTH PACIFIC.  CALIFORNIA.  1. HAZARDOUS OPERATIONS, ROCKET LAUNCHING:     A. 280148Z TO 280611Z DEC, ALTERNATE        290134Z TO 290557Z, 300120Z TO 300543Z,        310106Z TO 310529Z DEC, 010052Z TO 010515Z,        020039Z TO 020502Z AND        030025Z TO 030448Z JAN 27 IN AREA BOUND BY        34-19.00N 120-34.00W, 34-27.00N 120-37.00W,        34-36.00N 120-39.00W, 34-40.00N 120-38.00W,        34-31.00N 120-18.00W, 34-12.00N 120-06.00W,        33-15.00N 11</description>
       <MultiGeometry>
@@ -148,37 +128,6 @@
       </Polygon>
     </Placemark>
     <Placemark>
-      <name>HYDROPAC 3783/26</name>
-      <description>210234Z DEC 26  HYDROPAC 3783/26.  SOUTH PACIFIC.  1. HAZARDOUS OPERATIONS, SPACE DEBRIS     0515Z TO 1500Z DAILY 26 DEC THRU 08 JAN 27     IN AREAS BOUND BY:     A. 36-48.00S 177-30.00W, 34-36.00S 172-06.00W,        35-36.00S 171-30.00W, 37-54.00S 176-54.00W.     B. 32-30.00S 164-36.00W, 31-06.00S 160-15.00W,       32-06.00S 159-48.00W, 33-30.00S 164-12.00W.  2. CANCEL HYDROPAC 3739/26.  3. CANCEL THIS MSG 081600Z JAN 27.</description>
-      <MultiGeometry>
-        <Polygon>
-          <outerBoundaryIs>
-            <LinearRing>
-              <coordinates>-177.5,-36.8,0 -172.1,-34.6,0 -171.5,-35.6,0 -176.9,-37.9,0 -177.5,-36.8,0</coordinates>
-            </LinearRing>
-          </outerBoundaryIs>
-        </Polygon>
-        <Polygon>
-          <outerBoundaryIs>
-            <LinearRing>
-              <coordinates>-164.6,-32.5,0 -160.25,-31.1,0 -159.8,-32.1,0 -164.2,-33.5,0 -164.6,-32.5,0</coordinates>
-            </LinearRing>
-          </outerBoundaryIs>
-        </Polygon>
-      </MultiGeometry>
-    </Placemark>
-    <Placemark>
-      <name>HYDROPAC 3782/26</name>
-      <description>210226Z DEC 26  HYDROPAC 3782/26.  SOUTH PACIFIC.  NEW ZEALAND.  1. HAZARDOUS OPERATIONS, ROCKET LAUNCHING     0515Z TO 1500Z DAILY 26 DEC THRU 08 JAN 27     IN AREA BOUND BY     39-15.00S 177-45.00E, 39-06.00S 178-03.00E,     39-06.00S 178-18.00E, 39-15.00S 178-18.00E,     39-24.00S 177-51.00E.  2. CANCEL THIS MSG 081600Z JAN 27.</description>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>177.75,-39.25,0 178.05,-39.1,0 178.3,-39.1,0 178.3,-39.25,0 177.85,-39.4,0 177.75,-39.25,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
-    </Placemark>
-    <Placemark>
       <name>HYDROPAC 3814/26</name>
       <description>210210Z DEC 26  HYDROPAC 3814/26.  SOUTH PACIFIC.  1. HAZARDOUS OPERATIONS, SPACE DEBRIS     280335Z TO 280813Z, 290321Z TO 290759Z,     300307Z TO 300745Z, 310253Z TO 310731Z DEC,     010239Z TO 010717Z, 020226Z TO 020704Z     AND 030212Z TO 030650Z JAN 27     IN AREA BOUND BY     27-59.00S 122-44.00W, 27-09.00S 120-43.00W,     38-21.00S 115-04.00W, 49-09.00S 107-22.00W,     59-09.00S 095-34.00W, 59-58.00S 099-05.00W,     44-34.00S 114-13.00W.  2. CANCEL THIS MSG 030750Z JAN 27.</description>
       <Polygon>
@@ -190,44 +139,15 @@
       </Polygon>
     </Placemark>
     <Placemark>
-      <name>HYDROPAC 3753/26</name>
-      <description>180350Z DEC 26  HYDROPAC 3753/26.  SOUTH PACIFIC.  1. HAZARDOUS OPERATIONS, ROCKET LAUNCHING     A. 1043Z TO 1159Z DAILY 23 DEC THRU 22 JAN 27        IN AREA BOUND BY        33-40.00S 112-40.00W, 34-28.00S 111-54.00W,        48-44.00S 150-12.00W, 47-49.00S 150-31.00W.     B. 1233Z TO 1349Z DAILY 23 DEC THRU 22 JAN 27        IN AREA BOUND BY        15-00.00S 117-46.00W, 15-46.00S 116-50.00W,        19-33.00S 120-14.00W, 18-46.00S 121-10.00W.  2.  CANCEL THIS MSG 230059Z JAN 27.</description>
-      <MultiGeometry>
-        <Polygon>
-          <outerBoundaryIs>
-            <LinearRing>
-              <coordinates>-112.666667,-33.666667,0 -111.9,-34.466667,0 -150.2,-48.733333,0 -150.516667,-47.816667,0 -112.666667,-33.666667,0</coordinates>
-            </LinearRing>
-          </outerBoundaryIs>
-        </Polygon>
-        <Polygon>
-          <outerBoundaryIs>
-            <LinearRing>
-              <coordinates>-117.766667,-15.0,0 -116.833333,-15.766667,0 -120.233333,-19.55,0 -121.166667,-18.766667,0 -117.766667,-15.0,0</coordinates>
-            </LinearRing>
-          </outerBoundaryIs>
-        </Polygon>
-      </MultiGeometry>
-    </Placemark>
-    <Placemark>
-      <name>HYDROPAC 3743/26</name>
-      <description>170939Z DEC 26  HYDROPAC 3743/26.  SOUTH PACIFIC.  1. HAZARDOUS OPERATIONS, SPACE DEBRIS     1043Z TO 1349Z DAILY 23 DEC THRU 22 JAN 27     IN AREAS BOUND BY:     A. 33-40.00S 112-40.00W, 34-28.00S 111-54.00W,        48-44.00S 150-12.00W, 47-49.00S 150-31.00W.     B. 15-00.00S 117-46.00W, 15-46.00S 116-50.00W,        19-33.00S 120-14.00W, 18-46.00S 121-10.00W.  2. CANCEL THIS MSG 221449Z JAN 27.</description>
-      <MultiGeometry>
-        <Polygon>
-          <outerBoundaryIs>
-            <LinearRing>
-              <coordinates>-112.666667,-33.666667,0 -111.9,-34.466667,0 -150.2,-48.733333,0 -150.516667,-47.816667,0 -112.666667,-33.666667,0</coordinates>
-            </LinearRing>
-          </outerBoundaryIs>
-        </Polygon>
-        <Polygon>
-          <outerBoundaryIs>
-            <LinearRing>
-              <coordinates>-117.766667,-15.0,0 -116.833333,-15.766667,0 -120.233333,-19.55,0 -121.166667,-18.766667,0 -117.766667,-15.0,0</coordinates>
-            </LinearRing>
-          </outerBoundaryIs>
-        </Polygon>
-      </MultiGeometry>
+      <name>HYDROARC 383/26</name>
+      <description>251732Z DEC 26  HYDROARC 383/26.  BARENTS SEA.  RUSSIA.  1. HAZARDOUS OPERATIONS, ROCKET LAUNCHING     0800Z TO 1200Z DAILY 02 THRU 29 JAN 27     IN AREA BOUND BY     74-14.06N 039-11.16E, 73-31.48N 044-22.53E,     69-17.38N 037-51.36E, 70-10.26N 032-40.00E.  2. CANCEL THIS MSG 291300Z JAN 27.</description>
+      <Polygon>
+        <outerBoundaryIs>
+          <LinearRing>
+            <coordinates>39.186,74.234333,0 44.3755,73.524667,0 37.856,69.289667,0 32.666667,70.171,0 39.186,74.234333,0</coordinates>
+          </LinearRing>
+        </outerBoundaryIs>
+      </Polygon>
     </Placemark>
     <Placemark>
       <name>HYDROARC 353/26</name>
