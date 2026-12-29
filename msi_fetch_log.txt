@@ -31490,3 +31490,56 @@ AttributeError: module 'datetime' has no attribute 'UTC'
 2026-12-29T12:46:22.910406 -   Got 44 items from SeaLagom (HYDROARC)
 2026-12-29T12:46:23.912143 - Fetching USCG NOTMAR supplement: https://raw.githubusercontent.com/Joey0609/notams/main/data_dict.json
 2026-12-29T12:46:23.964048 -   Got 4 active USCG space NOTMARs
+2026-12-29T22:15:05.607956 - Fetching TXT: https://msi.nga.mil/api/publications/download?type=view&key=16694640/SFH00000/DailyMemIV.txt
+2026-12-29T22:15:08.160417 -   HTTP 503
+2026-12-29T22:15:12.499581 -   HTTP 503
+2026-12-29T22:15:18.836013 -   HTTP 503
+2026-12-29T22:15:23.841797 - Fetching TXT: https://msi.nga.mil/api/publications/download?type=view&key=16694640/SFH00000/DailyMemXII.txt
+2026-12-29T22:15:26.119986 -   HTTP 503
+2026-12-29T22:15:30.515941 -   HTTP 503
+2026-12-29T22:15:36.835283 -   HTTP 503
+2026-12-29T22:15:41.841010 - Fetching TXT: https://msi.nga.mil/api/publications/download?type=view&key=16694640/SFH00000/DailyMemLAN.txt
+2026-12-29T22:15:44.023269 -   HTTP 503
+2026-12-29T22:15:48.231200 -   HTTP 503
+2026-12-29T22:15:54.551086 -   HTTP 503
+2026-12-29T22:15:59.556909 - Fetching TXT: https://msi.nga.mil/api/publications/download?type=view&key=16694640/SFH00000/DailyMemPAC.txt
+2026-12-29T22:16:01.888093 -   HTTP 503
+2026-12-29T22:16:06.304626 -   HTTP 503
+2026-12-29T22:16:12.581380 -   HTTP 503
+2026-12-29T22:16:17.585313 - Fetching TXT: https://msi.nga.mil/api/publications/download?type=view&key=16694640/SFH00000/DailyMemARC.txt
+2026-12-29T22:16:19.832203 -   HTTP 503
+2026-12-29T22:16:24.055598 -   HTTP 503
+2026-12-29T22:16:30.536542 -   HTTP 503
+2026-12-29T22:16:35.540297 - Fetching HTML: https://msi.nga.mil/queryResults?publications/smaps?navArea=4&status=active&category=14&output=html
+2026-12-29T22:16:38.111648 -   HTTP 503
+2026-12-29T22:16:42.409023 -   HTTP 503
+2026-12-29T22:16:48.741091 -   HTTP 503
+2026-12-29T22:16:53.746843 - Fetching HTML: https://msi.nga.mil/queryResults?publications/smaps?navArea=C&status=active&category=14&output=html
+2026-12-29T22:16:56.276976 -   HTTP 503
+2026-12-29T22:17:00.421510 -   HTTP 503
+2026-12-29T22:17:06.983998 -   HTTP 503
+2026-12-29T22:17:11.989760 - Fetching HTML: https://msi.nga.mil/queryResults?publications/smaps?navArea=12&status=active&category=14&output=html
+2026-12-29T22:17:14.197800 -   HTTP 503
+2026-12-29T22:17:18.782488 -   HTTP 503
+2026-12-29T22:17:25.006939 -   HTTP 503
+2026-12-29T22:17:30.012713 - Fetching HTML: https://msi.nga.mil/queryResults?publications/smaps?navArea=P&status=active&category=14&output=html
+2026-12-29T22:17:32.578403 -   HTTP 503
+2026-12-29T22:17:36.874437 -   HTTP 503
+2026-12-29T22:17:43.138341 -   HTTP 503
+2026-12-29T22:17:48.139796 - Fetching HTML: https://msi.nga.mil/queryResults?publications/smaps?navArea=A&status=active&category=14&output=html
+2026-12-29T22:17:50.709147 -   HTTP 503
+2026-12-29T22:17:55.050728 -   HTTP 503
+2026-12-29T22:18:01.265560 -   HTTP 503
+2026-12-29T22:18:06.271302 - Primary NGA MSI sources returned 0 records; falling back to SeaLagom feeds.
+2026-12-29T22:18:06.271408 - Fetching SeaLagom fallback (NAVAREA IV): https://www.sealagom.com/feeds/navarea/4.json
+2026-12-29T22:18:06.545892 -   Got 99 items from SeaLagom (NAVAREA IV)
+2026-12-29T22:18:07.547795 - Fetching SeaLagom fallback (NAVAREA XII): https://www.sealagom.com/feeds/navarea/12.json
+2026-12-29T22:18:07.737539 -   Got 21 items from SeaLagom (NAVAREA XII)
+2026-12-29T22:18:08.738447 - Fetching SeaLagom fallback (HYDROLANT): https://www.sealagom.com/feeds/coastal/14.json
+2026-12-29T22:18:08.930808 -   Got 87 items from SeaLagom (HYDROLANT)
+2026-12-29T22:18:09.932716 - Fetching SeaLagom fallback (HYDROPAC): https://www.sealagom.com/feeds/coastal/21.json
+2026-12-29T22:18:10.577253 -   Got 100 items from SeaLagom (HYDROPAC)
+2026-12-29T22:18:11.579163 - Fetching SeaLagom fallback (HYDROARC): https://www.sealagom.com/feeds/coastal/22.json
+2026-12-29T22:18:11.791694 -   Got 45 items from SeaLagom (HYDROARC)
+2026-12-29T22:18:12.793602 - Fetching USCG NOTMAR supplement: https://raw.githubusercontent.com/Joey0609/notams/main/data_dict.json
+2026-12-29T22:18:12.912934 -   Got 4 active USCG space NOTMARs
