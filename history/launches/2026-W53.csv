@@ -1,5 +1,5 @@
 Launch Date and Time (UTC),Launch Site (Abbrv.),Latitude,Longitude,Launch Vehicle,Official Payload Name,Success,Launch Site (Full)
-2026 DEC 28 0944,CSG,5.236,-52.775,Vega-C,IRIDE 1,,"Ariane Launch Area 1 (ELV) / Guiana Space Centre, French Guiana"
+2026 DEC 28 0944,CSG,5.236,-52.775,Vega-C,IRIDE 1,S,"Ariane Launch Area 1 (ELV) / Guiana Space Centre, French Guiana"
 2026 DEC 27 1356,LC-1,-39.262833,177.864469,Electron,The Fast And The Curious (BlackSky Gen-3 7),S,"Rocket Lab Launch Complex 1A / Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand"
 2026 DEC 27 1245,LC-1,-39.260881,177.865826,Electron,BlackSky Gen-3 7,,"Unknown Pad / Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand"
 2026 DEC 27 0051,YSLA,36.631333,121.198361,Smart Dragon 3,Geely Constellation Group 07,S,Haiyang offshore launch location / Haiyang Oriental Spaceport
@@ -7,6 +7,7 @@ Launch Date and Time (UTC),Launch Site (Abbrv.),Latitude,Longitude,Launch Vehicl
 2026 DEC 26 1140,JSLC,40.960482,100.298059,Long March 4B,Yaogan 56-04 to 09,S,"Launch Area 94 (SLS-2 / 603) / Jiuquan Satellite Launch Center, People's Republic of China"
 2026 DEC 26 0530,Plesetsk,62.92883,40.457098,Soyuz 2.1b Fregat,Soyuz 2.1b/Fregat | Kosmos (EKS 7/Tundra 7?),S,"43/4 (43R) / Plesetsk Cosmodrome, Russian Federation"
 2026 DEC 26 0330,Plesetsk,62.92883,40.457098,Soyuz 2.1b Fregat,Soyuz 2.1b/Fregat | Kosmos 2626? (EKS 7/Tundra 7),S,"43/4 (43R) / Plesetsk Cosmodrome, Russian Federation"
+2026 DEC 26 0306,Plesetsk,62.92883,40.457098,Soyuz 2.1b Fregat,Soyuz 2.1b/Fregat | Kosmos 2626? (EKS 7/Tundra 7),S,"43/4 (43R) / Plesetsk Cosmodrome, Russian Federation"
 2026 DEC 24 1427,XSLC,28.247059,102.029008,Long March 2C,Yaogan 51-01 to 03,S,"Launch Complex 3 (LC-3/LA-1) / Xichang Satellite Launch Center, People's Republic of China"
 2026 DEC 23 0516,LC-1,-39.262833,177.864469,Electron,LOX'd & Loaded (LOXSAT 1),S,"Rocket Lab Launch Complex 1B / Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand"
 2026 DEC 22 2100,Plesetsk,62.925556,40.577778,Soyuz 2.1b Fregat,Soyuz 2.1b/Fregat | Kosmos (EKS 7/Tundra 7?),,"Unknown Pad / Plesetsk Cosmodrome, Russian Federation"
@@ -206,6 +207,7 @@ Launch Date and Time (UTC),Launch Site (Abbrv.),Latitude,Longitude,Launch Vehicl
 2026 JUN 12 1237,CCSFS,28.56194122,-80.57735736,Falcon 9 Block 5,Starlink Group 10-54,S,"Space Launch Complex 40 / Cape Canaveral SFS, FL, USA"
 2026 JUN 12 0053,TNSC,30.400938,130.97564,H3-30,H3-30 Test Flight,S,"Yoshinobu Launch Complex LP-2 / Tanegashima Space Center, Japan"
 2026 JUN 11 1505,VSFB,34.632,-120.611,Falcon 9 Block 5,Starlink Group 17-44,S,"Space Launch Complex 4E / Vandenberg SFB, CA, USA"
+2026 JUN 11 0814,WFF,37.833262,-75.488235,Electron,HASTE | Need For Speed (Curveball),S,"Rocket Lab Launch Complex 2 (Launch Area 0 C) / Wallops Flight Facility, Virginia, USA"
 2026 JUN 11 0800,WFF,37.833262,-75.488235,Electron,HASTE | Curveball,S,"Rocket Lab Launch Complex 2 (Launch Area 0 C) / Wallops Flight Facility, Virginia, USA"
 2026 JUN 11 0730,WSLC,19.614334,110.951011,Long March 5,TJSW-25,S,"101 / Wenchang Space Launch Site, People's Republic of China"
 2026 JUN 09 0823,JSLC,40.91491,100.245488,Zhuque-2E Block 2,2 x SatNet DTC test satellites,S,"Launch Area 96A / Jiuquan Satellite Launch Center, People's Republic of China"
