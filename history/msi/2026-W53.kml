@@ -150,28 +150,6 @@
       </Polygon>
     </Placemark>
     <Placemark>
-      <name>HYDROARC 353/26</name>
-      <description>240142Z NOV 26  HYDROARC 353/26.  BARENTS SEA.  RUSSIA.  1. HAZARDOUS OPERATIONS, ROCKET LAUNCHING     0930Z TO 1100Z AND 1230Z TO 1400Z DAILY     28 NOV THRU 30 DEC IN AREA BOUND BY     74-14.06N 039-11.16E, 73-31.48N 044-22.53E,     69-17.38N 037-51.36E, 70-10.26N 032-40.00E.  2. CANCEL THIS MSG 301500Z DEC 26.</description>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>39.186,74.234333,0 44.3755,73.524667,0 37.856,69.289667,0 32.666667,70.171,0 39.186,74.234333,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
-    </Placemark>
-    <Placemark>
-      <name>HYDROARC 351/26</name>
-      <description>171729Z NOV 26  HYDROARC 351/26.  EAST SIBERIAN SEA.  RUSSIA.  1. HAZARDOUS OPERATIONS, ROCKET LAUNCHING     0930Z TO 1100Z AND 1230Z TO 1400Z DAILY     28 NOV THRU 30 DEC IN AREA BOUND BY     74-12.30N 157-26.27E, 76-48.34N 150-51.31E,     77-25.37N 155-33.18E, 74-58.21N 161-59.37E,     73-53.25N 161-19.49E.  2. CANCEL THIS MSG 301500Z DEC 26.</description>
-      <Polygon>
-        <outerBoundaryIs>
-          <LinearRing>
-            <coordinates>157.437833,74.205,0 150.855167,76.805667,0 155.553,77.422833,0 161.9895,74.970167,0 161.324833,73.8875,0 157.437833,74.205,0</coordinates>
-          </LinearRing>
-        </outerBoundaryIs>
-      </Polygon>
-    </Placemark>
-    <Placemark>
       <name>USCG NOTMAR 59523</name>
       <description>USCG NOTMAR 59523  A) USCG  E) Potential for space debris from the reentry of the Starship-Super Heavy Starship | Flight 16 | Starlink g31-3 Stage 2.    Hazardous operations space debris daily from December 20, 2026 to January 8, 2027 between 1032-1716 HST (2032-0316 UTC) and in an area bounded by the following coordinates:  09-09N 153-46E,   10-48N 156-18E,   14-04N 162-04E,   16-07N 165-35E,   20-38N 174-31E,   22-43N 179-15E,   24-51N 176-13W,   25-53N 173-20W,   26-04N 171-02W,   28-31N 161-</description>
       <Polygon>
