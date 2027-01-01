@@ -31871,3 +31871,66 @@ AttributeError: module 'datetime' has no attribute 'UTC'
 2026-12-31T16:33:02.110786 -   HTTP 401
 2026-12-31T16:33:03.112710 - Fetching USCG NOTMAR supplement: https://raw.githubusercontent.com/Joey0609/notams/main/data_dict.json
 2026-12-31T16:33:03.214590 -   Got 4 active USCG space NOTMARs
+2027-01-01T01:26:36.464588 - Fetching TXT: https://msi.nga.mil/api/publications/download?type=view&key=16694640/SFH00000/DailyMemIV.txt
+2027-01-01T01:26:38.598818 -   HTTP 503
+2027-01-01T01:26:42.922098 -   HTTP 503
+2027-01-01T01:26:48.996391 -   HTTP 503
+2027-01-01T01:26:54.002227 - Fetching TXT: https://msi.nga.mil/api/publications/download?type=view&key=16694640/SFH00000/DailyMemXII.txt
+2027-01-01T01:26:56.185045 -   HTTP 503
+2027-01-01T01:27:00.305710 -   HTTP 503
+2027-01-01T01:27:06.458524 -   HTTP 503
+2027-01-01T01:27:11.464855 - Fetching TXT: https://msi.nga.mil/api/publications/download?type=view&key=16694640/SFH00000/DailyMemLAN.txt
+2027-01-01T01:27:13.622764 -   HTTP 503
+2027-01-01T01:27:17.718029 -   HTTP 503
+2027-01-01T01:27:23.812491 -   HTTP 503
+2027-01-01T01:27:28.818424 - Fetching TXT: https://msi.nga.mil/api/publications/download?type=view&key=16694640/SFH00000/DailyMemPAC.txt
+2027-01-01T01:27:31.101187 -   HTTP 503
+2027-01-01T01:27:35.205992 -   HTTP 503
+2027-01-01T01:27:41.353362 -   HTTP 503
+2027-01-01T01:27:46.359097 - Fetching TXT: https://msi.nga.mil/api/publications/download?type=view&key=16694640/SFH00000/DailyMemARC.txt
+2027-01-01T01:27:48.444418 -   HTTP 503
+2027-01-01T01:27:52.628628 -   HTTP 503
+2027-01-01T01:27:58.934177 -   HTTP 503
+2027-01-01T01:28:03.940138 - Fetching HTML: https://msi.nga.mil/queryResults?publications/smaps?navArea=4&status=active&category=14&output=html
+2027-01-01T01:28:06.063866 -   HTTP 503
+2027-01-01T01:28:10.176041 -   HTTP 503
+2027-01-01T01:28:16.443612 -   HTTP 503
+2027-01-01T01:28:21.449353 - Fetching HTML: https://msi.nga.mil/queryResults?publications/smaps?navArea=C&status=active&category=14&output=html
+2027-01-01T01:28:23.611884 -   HTTP 503
+2027-01-01T01:28:27.937752 -   HTTP 503
+2027-01-01T01:28:34.141776 -   HTTP 503
+2027-01-01T01:28:39.147668 - Fetching HTML: https://msi.nga.mil/queryResults?publications/smaps?navArea=12&status=active&category=14&output=html
+2027-01-01T01:28:41.482356 -   HTTP 503
+2027-01-01T01:28:45.572096 -   HTTP 503
+2027-01-01T01:28:51.805760 -   HTTP 503
+2027-01-01T01:28:56.811672 - Fetching HTML: https://msi.nga.mil/queryResults?publications/smaps?navArea=P&status=active&category=14&output=html
+2027-01-01T01:28:58.965212 -   HTTP 503
+2027-01-01T01:29:03.120643 -   HTTP 503
+2027-01-01T01:29:09.229952 -   HTTP 503
+2027-01-01T01:29:14.235673 - Fetching HTML: https://msi.nga.mil/queryResults?publications/smaps?navArea=A&status=active&category=14&output=html
+2027-01-01T01:29:16.377037 -   HTTP 503
+2027-01-01T01:29:20.491189 -   HTTP 503
+2027-01-01T01:29:26.685715 -   HTTP 503
+2027-01-01T01:29:31.691552 - Primary NGA MSI sources returned 0 records; falling back to SeaLagom feeds.
+2027-01-01T01:29:31.691663 - Fetching SeaLagom fallback (NAVAREA IV): https://www.sealagom.com/feeds/navarea/4.json
+2027-01-01T01:29:31.838723 -   HTTP 401
+2027-01-01T01:29:34.149344 -   HTTP 401
+2027-01-01T01:29:38.279766 -   HTTP 401
+2027-01-01T01:29:39.281503 - Fetching SeaLagom fallback (NAVAREA XII): https://www.sealagom.com/feeds/navarea/12.json
+2027-01-01T01:29:39.604108 -   HTTP 401
+2027-01-01T01:29:41.733789 -   HTTP 401
+2027-01-01T01:29:45.919256 -   HTTP 401
+2027-01-01T01:29:46.921258 - Fetching SeaLagom fallback (HYDROLANT): https://www.sealagom.com/feeds/coastal/14.json
+2027-01-01T01:29:47.048080 -   HTTP 401
+2027-01-01T01:29:49.172349 -   HTTP 401
+2027-01-01T01:29:53.299727 -   HTTP 401
+2027-01-01T01:29:54.301685 - Fetching SeaLagom fallback (HYDROPAC): https://www.sealagom.com/feeds/coastal/21.json
+2027-01-01T01:29:54.440942 -   HTTP 401
+2027-01-01T01:29:56.582574 -   HTTP 401
+2027-01-01T01:30:00.734944 -   HTTP 401
+2027-01-01T01:30:01.736927 - Fetching SeaLagom fallback (HYDROARC): https://www.sealagom.com/feeds/coastal/22.json
+2027-01-01T01:30:01.875059 -   HTTP 401
+2027-01-01T01:30:04.023335 -   HTTP 401
+2027-01-01T01:30:08.170550 -   HTTP 401
+2027-01-01T01:30:09.172477 - Fetching USCG NOTMAR supplement: https://raw.githubusercontent.com/Joey0609/notams/main/data_dict.json
+2027-01-01T01:30:09.233282 -   Got 4 active USCG space NOTMARs
